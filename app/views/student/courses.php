@@ -16,33 +16,36 @@ require_once __DIR__ . '/../layouts/header.php';
 
         <main class="p-6 sm:p-8 space-y-6">
             
-            <!-- Header Banner (Modern Maritime Editorial Bento) -->
-            <div class="bg-gradient-to-r from-brand-950 via-brand-900 to-slate-900 rounded-2xl p-6 sm:p-7 text-white shadow-ambient border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
-                <div class="absolute right-0 top-0 w-80 h-full bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+            <!-- Header Banner (Luminous Liquid Glass Hero Banner) -->
+            <div class="rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/20 relative overflow-hidden bg-gradient-to-r from-slate-950/90 via-brand-950/85 to-indigo-950/90 backdrop-blur-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <!-- Floating Liquid Glow Sweeps Inside Banner -->
+                <div class="absolute -top-32 -left-32 w-64 h-64 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
 
                 <div class="space-y-2 relative z-10">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-takalarGold-500/20 text-takalarGold-400 border border-takalarGold-400/30 uppercase tracking-wider">
+                        <span class="px-3 py-1 rounded-full font-mono text-[10px] font-bold bg-takalarGold-500/20 text-takalarGold-400 border border-takalarGold-400/30 uppercase tracking-wider backdrop-blur-md">
                             Rombel <?= htmlspecialchars($studentProfile['class_name'] ?? 'XII TJKT 1') ?>
                         </span>
                         <span class="text-xs font-mono text-slate-300">TA 2026/2027 &bull; Semester Ganjil</span>
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 backdrop-blur-md">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                             Kurikulum Merdeka
                         </span>
                     </div>
 
-                    <h2 class="text-xl sm:text-2xl font-black tracking-tight leading-tight">
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
                         Daftar Mata Pelajaran & 16 Pertemuan
                     </h2>
 
-                    <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+                    <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
                         Pilih mata pelajaran untuk melihat silabus lengkap, presensi per sesi, materi ajar (PDF/Modul), kuis, dan pengumpulan tugas terstruktur 16 pertemuan.
                     </p>
                 </div>
 
                 <div class="flex items-center gap-3 relative z-10 shrink-0">
-                    <div class="p-3.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-xs text-right">
+                    <div class="p-4 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 text-xs text-right shadow-crisp">
                         <span class="text-[10px] text-takalarGold-400 font-mono font-bold block uppercase tracking-wider">Wali Kelas Anda</span>
                         <span class="font-extrabold text-white block mt-0.5"><?= htmlspecialchars($studentProfile['homeroom_teacher_name'] ?? 'Drs. Irwan Syahputra, M.T.') ?></span>
                         <span class="text-[10px] text-slate-300 font-mono block">NIP: <?= htmlspecialchars($studentProfile['homeroom_teacher_nip'] ?? '-') ?></span>
@@ -50,8 +53,8 @@ require_once __DIR__ . '/../layouts/header.php';
                 </div>
             </div>
 
-            <!-- Toolbar Pencarian & Filter Hari Jadwal -->
-            <div class="bg-white rounded-xl p-4 border border-slate-200/90 shadow-crisp flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+            <!-- Toolbar Pencarian & Filter Hari Jadwal (Frosted Liquid Glass) -->
+            <div class="card-bento rounded-2xl p-4 shadow-crisp flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                 <div class="relative flex-1">
                     <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
                     <input type="text" id="course-search-input" oninput="filterCourses()" placeholder="Cari nama mata pelajaran, kode, atau guru pengampu..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:bg-white transition-all">

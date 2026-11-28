@@ -36,22 +36,25 @@ require_once __DIR__ . '/../layouts/header.php';
                 </a>
             </div>
 
-            <!-- Course Header Banner -->
-            <div class="bg-gradient-to-r from-brand-950 via-brand-900 to-slate-900 rounded-2xl p-6 sm:p-7 text-white shadow-ambient border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden">
-                <div class="absolute right-0 top-0 w-80 h-full bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+            <!-- Course Header Banner (Luminous Liquid Glass Hero Banner) -->
+            <div class="rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/20 relative overflow-hidden bg-gradient-to-r from-slate-950/90 via-brand-950/85 to-indigo-950/90 backdrop-blur-2xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <!-- Floating Liquid Glow Sweeps Inside Banner -->
+                <div class="absolute -top-32 -left-32 w-64 h-64 bg-cyan-400/20 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-32 -right-32 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
 
                 <div class="space-y-2 relative z-10">
                     <div class="flex flex-wrap items-center gap-2">
-                        <span class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-takalarGold-500/20 text-takalarGold-400 border border-takalarGold-400/30 uppercase tracking-wider">
+                        <span class="px-3 py-1 rounded-full font-mono text-[10px] font-bold bg-takalarGold-500/20 text-takalarGold-400 border border-takalarGold-400/30 uppercase tracking-wider backdrop-blur-md">
                             <?= htmlspecialchars($course['course_code']) ?>
                         </span>
                         <span class="text-xs font-mono text-slate-300">&bull; Rombel <?= htmlspecialchars($course['class_name']) ?></span>
-                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 backdrop-blur-md">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                             Kurikulum Merdeka SMK
                         </span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white font-serif">
+                    <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
                         <?= htmlspecialchars($course['course_name']) ?>
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
@@ -60,15 +63,15 @@ require_once __DIR__ . '/../layouts/header.php';
                 </div>
 
                 <div class="flex items-center gap-3 relative z-10 shrink-0">
-                    <div class="px-4 py-2.5 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-center">
+                    <div class="px-5 py-3 rounded-2xl bg-white/10 backdrop-blur-xl border border-white/20 text-center shadow-crisp">
                         <span class="block text-[10px] font-mono uppercase tracking-wider text-slate-300">Total Sesi</span>
                         <span class="text-xl font-mono font-bold text-takalarGold-400">16 Pertemuan</span>
                     </div>
                 </div>
             </div>
 
-            <!-- Course Overview & Grading Contract Card -->
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-6">
+            <!-- Course Overview & Grading Contract Card (Frosted Liquid Glass) -->
+            <div class="card-bento rounded-3xl p-6 sm:p-7 space-y-6">
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                     
                     <!-- Left: Description & Teacher (7 Cols) -->
@@ -134,8 +137,8 @@ require_once __DIR__ . '/../layouts/header.php';
                 </div>
             </div>
 
-            <!-- Rekapitulasi Presensi 16 Pertemuan Siswa (Read-Only Portal) -->
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
+            <!-- Rekapitulasi Presensi 16 Pertemuan Siswa (Frosted Liquid Glass Card) -->
+            <div class="card-bento rounded-3xl p-6 sm:p-7 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 border border-sky-100">

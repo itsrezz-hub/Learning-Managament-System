@@ -86,33 +86,33 @@ $flash = getFlash();
 
         /* Liquid Glass iOS Aesthetic Utilities */
         .liquid-glass {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            background: rgba(255, 255, 255, 0.85);
-            border: 1px solid rgba(255, 255, 255, 0.7);
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            background: rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
         }
 
         .liquid-glass-dark {
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            background: rgba(15, 23, 42, 0.65);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
         }
 
         .card-bento {
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(255, 255, 255, 0.9);
-            border: 1px solid rgba(255, 255, 255, 0.8);
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
-            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            background: rgba(255, 255, 255, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
         }
         .card-bento:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 20px 40px -12px rgba(7, 40, 71, 0.1), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
-            border-color: rgba(0, 91, 181, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 24px 48px -12px rgba(14, 165, 233, 0.14), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+            border-color: rgba(56, 189, 248, 0.45);
         }
 
         .btn-press {
@@ -121,6 +121,66 @@ $flash = getFlash();
         .btn-press:active {
             transform: scale(0.97) translateY(1px);
         }
+
+        /* Ambient Fluid Aurora Animations (Living Canvas) */
+        @keyframes orbDrift1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(140px, 90px) scale(1.15); }
+            66% { transform: translate(-100px, 160px) scale(0.9); }
+        }
+        @keyframes orbDrift2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-160px, -110px) scale(1.18); }
+            66% { transform: translate(110px, -140px) scale(0.88); }
+        }
+        @keyframes orbDrift3 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(120px, -110px) scale(1.12); }
+        }
+        @keyframes orbDrift4 {
+            0%, 100% { transform: translate(0, 0) scale(0.92); }
+            50% { transform: translate(-110px, 130px) scale(1.16); }
+        }
+
+        .aurora-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(120px);
+            opacity: 0.5;
+            will-change: transform;
+            pointer-events: none;
+        }
+        .orb-sky {
+            width: 700px;
+            height: 700px;
+            top: -150px;
+            left: -100px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.6) 0%, rgba(14, 165, 233, 0.15) 70%, transparent 100%);
+            animation: orbDrift1 24s ease-in-out infinite;
+        }
+        .orb-indigo {
+            width: 750px;
+            height: 750px;
+            top: 25%;
+            right: -150px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.5) 0%, rgba(79, 70, 229, 0.12) 70%, transparent 100%);
+            animation: orbDrift2 28s ease-in-out infinite;
+        }
+        .orb-amber {
+            width: 650px;
+            height: 650px;
+            bottom: -150px;
+            left: 25%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.4) 0%, rgba(245, 158, 11, 0.08) 70%, transparent 100%);
+            animation: orbDrift3 26s ease-in-out infinite;
+        }
+        .orb-emerald {
+            width: 600px;
+            height: 600px;
+            bottom: 25%;
+            left: -120px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.4) 0%, rgba(5, 150, 105, 0.08) 70%, transparent 100%);
+            animation: orbDrift4 30s ease-in-out infinite;
         }
 
         @keyframes springPop {
@@ -155,7 +215,16 @@ $flash = getFlash();
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-slate-50/90 to-sky-50/30 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white relative">
+<body class="bg-[#f8fafc] text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white relative overflow-x-hidden">
+
+    <!-- Living Fluid Aurora Mesh Canvas (Fixed Underlay across ALL Pages) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden no-print">
+        <div class="aurora-orb orb-sky"></div>
+        <div class="aurora-orb orb-indigo"></div>
+        <div class="aurora-orb orb-amber"></div>
+        <div class="aurora-orb orb-emerald"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#0f172a08_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
     <!-- Flash Toast Notification with Spring Physics & Liquid Glass -->
     <?php if ($flash): ?>
     <div id="flash-toast" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lift backdrop-blur-xl border border-white/30 transition-all duration-300 animate-spring-pop <?= $flash['type'] === 'success' ? 'bg-emerald-600/95 text-white' : ($flash['type'] === 'error' ? 'bg-rose-600/95 text-white' : 'bg-brand-800/95 text-white') ?>">

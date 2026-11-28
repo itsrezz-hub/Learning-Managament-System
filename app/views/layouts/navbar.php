@@ -20,7 +20,7 @@ $roleBadge = [
     'PARENT' => ['label' => 'Wali Murid', 'class' => 'bg-purple-50 text-purple-800 border-purple-200/80'],
 ][$currentRole] ?? ['label' => 'Tamu', 'class' => 'bg-slate-50 text-slate-700 border-slate-200'];
 ?>
-<header class="h-16 bg-white/75 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_24px_rgba(15,23,42,0.03),inset_0_-1px_0_rgba(226,232,240,0.7)] px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 shrink-0 no-print z-30 sticky top-0">
+<header class="h-16 bg-white/60 backdrop-blur-3xl border-b border-white/60 shadow-[0_4px_24px_rgba(15,23,42,0.03),inset_0_-1px_0_rgba(255,255,255,0.8)] px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 shrink-0 no-print z-30 sticky top-0">
     <!-- Left: Mobile Hamburger Toggle & Page Title -->
     <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
         <!-- Hamburger Menu Button (Visible only on mobile/tablet < 1024px) -->
