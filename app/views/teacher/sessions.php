@@ -162,7 +162,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                         <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
                                         <span>Edit Jurnal / Sesi</span>
                                     </button>
-                                    <a href="index.php?page=teacher_attendance_class&course_id=<?= $course['id'] ?>&session_id=<?= $ses['session_number'] ?>" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors flex items-center gap-1.5">
+                                    <a href="index.php?page=teacher_attendance_class&course_id=<?= $course['id'] ?>&session_id=<?= $ses['id'] ?>" class="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 transition-colors flex items-center gap-1.5">
                                         <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
                                         <span>Absen Sesi Ini</span>
                                     </a>

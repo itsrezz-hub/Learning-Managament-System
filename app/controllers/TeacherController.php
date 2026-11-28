@@ -476,30 +476,129 @@ class TeacherController {
         $requestedCourseId = intval($_GET['course_id'] ?? 0);
         $course = $this->resolveTeacherCourse($teacherId, $requestedCourseId, $teacherCourses);
         $courseId = $course ? (int)$course['id'] : 0;
-        $sessionId = intval($_GET['session_id'] ?? 1);
 
         $sessions = [];
         $students = [];
+        $activeSession = null;
+        $sessionStats = [];
+        $currentSessionStats = [
+            'is_recorded' => false,
+            'present'     => 0,
+            'sick'        => 0,
+            'permission'  => 0,
+            'absent'      => 0,
+            'recorded_at' => null
+        ];
 
         if ($course) {
             // Sesi pertemuan (pastikan 16 sesi terinisialisasi)
             $sessions = ensureClassSessions($courseId);
 
-            // Siswa di kelas ini
+            // Cari sesi aktif: dukung parameter session_id (id PK atau session_number) atau session_number
+            $reqSession = intval($_GET['session_id'] ?? $_GET['session_number'] ?? 0);
+            if ($reqSession > 0) {
+                foreach ($sessions as $s) {
+                    if ((int)$s['id'] === $reqSession) {
+                        $activeSession = $s;
+                        break;
+                    }
+                }
+                if (!$activeSession) {
+                    foreach ($sessions as $s) {
+                        if ((int)$s['session_number'] === $reqSession) {
+                            $activeSession = $s;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            if (!$activeSession && !empty($sessions)) {
+                $activeSession = $sessions[0];
+            }
+
+            $sessionId = $activeSession ? (int)$activeSession['id'] : 0;
+            $sessionNumber = $activeSession ? (int)$activeSession['session_number'] : 1;
+
+            // Ambil statistik presensi per sesi untuk 16 sesi agar guru bisa melihat sesi mana yang sudah diabsen
+            $stmtAllAtt = $db->prepare("
+                SELECT cs.id as session_id, cs.session_number,
+                       COUNT(att.id) as total_recorded,
+                       SUM(CASE WHEN att.status = 'PRESENT' THEN 1 ELSE 0 END) as present_count,
+                       SUM(CASE WHEN att.status = 'SICK' THEN 1 ELSE 0 END) as sick_count,
+                       SUM(CASE WHEN att.status = 'PERMISSION' THEN 1 ELSE 0 END) as permission_count,
+                       SUM(CASE WHEN att.status = 'ABSENT' THEN 1 ELSE 0 END) as absent_count,
+                       MAX(att.date) as last_date
+                FROM class_sessions cs
+                LEFT JOIN attendances att ON (att.session_id = cs.id OR (att.session_id = cs.session_number AND att.class_course_id = cs.class_course_id))
+                                         AND att.class_course_id = cs.class_course_id
+                WHERE cs.class_course_id = ?
+                GROUP BY cs.id, cs.session_number
+            ");
+            $stmtAllAtt->execute([$courseId]);
+            $allAttRows = $stmtAllAtt->fetchAll();
+            foreach ($allAttRows as $ar) {
+                $sessionStats[$ar['session_id']] = $ar;
+                $sessionStats['num_' . $ar['session_number']] = $ar;
+                if ($ar['session_id'] == $sessionId) {
+                    $currentSessionStats = [
+                        'is_recorded' => ((int)$ar['total_recorded'] > 0),
+                        'present'     => (int)$ar['present_count'],
+                        'sick'        => (int)$ar['sick_count'],
+                        'permission'  => (int)$ar['permission_count'],
+                        'absent'      => (int)$ar['absent_count'],
+                        'recorded_at' => $ar['last_date']
+                    ];
+                }
+            }
+
+            // Siswa di kelas ini beserta status presensinya pada sesi terpilih
             $stmtStudents = $db->prepare("
                 SELECT sp.*, u.name, u.avatar_url,
-                       att.status as attendance_status, att.id as attendance_id
+                       (
+                           SELECT att.status 
+                           FROM attendances att 
+                           WHERE att.class_course_id = ? 
+                             AND (att.session_id = ? OR att.session_id = ?)
+                             AND att.student_id = sp.id
+                           ORDER BY (att.session_id = ?) DESC, att.id DESC 
+                           LIMIT 1
+                       ) as attendance_status,
+                       (
+                           SELECT att.id 
+                           FROM attendances att 
+                           WHERE att.class_course_id = ? 
+                             AND (att.session_id = ? OR att.session_id = ?)
+                             AND att.student_id = sp.id
+                           ORDER BY (att.session_id = ?) DESC, att.id DESC 
+                           LIMIT 1
+                       ) as attendance_id,
+                       (
+                           SELECT att.date 
+                           FROM attendances att 
+                           WHERE att.class_course_id = ? 
+                             AND (att.session_id = ? OR att.session_id = ?)
+                             AND att.student_id = sp.id
+                           ORDER BY (att.session_id = ?) DESC, att.id DESC 
+                           LIMIT 1
+                       ) as attendance_date
                 FROM student_profiles sp
                 JOIN users u ON sp.user_id = u.id
-                LEFT JOIN attendances att ON att.student_id = sp.id AND att.session_id = ? AND att.class_course_id = ?
                 WHERE sp.class_id = ? AND sp.status = 'AKTIF'
                 ORDER BY u.name ASC
             ");
-            $stmtStudents->execute([$sessionId, $courseId, $course['class_id']]);
+            $stmtStudents->execute([
+                $courseId, $sessionId, $sessionNumber, $sessionId,
+                $courseId, $sessionId, $sessionNumber, $sessionId,
+                $courseId, $sessionId, $sessionNumber, $sessionId,
+                $course['class_id']
+            ]);
             $students = $stmtStudents->fetchAll();
 
-            $pageTitle = "Presensi Kelas: {$course['course_name']} ({$course['class_name']}) - Sesi {$sessionId}";
+            $pageTitle = "Presensi Kelas: {$course['course_name']} ({$course['class_name']}) - Sesi {$sessionNumber}";
         } else {
+            $sessionId = 0;
+            $sessionNumber = 1;
             $pageTitle = "Presensi Kelas Siswa - Belum Ada Mapel";
         }
 
@@ -510,23 +609,61 @@ class TeacherController {
         requireRole('TEACHER');
         $db = getDB();
         $courseId = intval($_POST['course_id'] ?? 0);
-        $sessionId = intval($_POST['session_id'] ?? 1);
+        $rawSession = intval($_POST['session_id'] ?? 0);
         $attendances = $_POST['attendance'] ?? []; // student_id => status
 
-        if ($courseId > 0) {
-            $today = date('Y-m-d');
-            $stmtDel = $db->prepare("DELETE FROM attendances WHERE class_course_id = ? AND session_id = ?");
-            $stmtDel->execute([$courseId, $sessionId]);
+        if ($courseId > 0 && $rawSession > 0) {
+            // Temukan baris class_sessions yang valid (bisa dicari via PK id atau session_number)
+            $stmtFindSes = $db->prepare("SELECT id, session_number FROM class_sessions WHERE class_course_id = ? AND (id = ? OR session_number = ?) LIMIT 1");
+            $stmtFindSes->execute([$courseId, $rawSession, $rawSession]);
+            $targetSession = $stmtFindSes->fetch();
 
-            $stmtIn = $db->prepare("INSERT INTO attendances (class_course_id, session_id, student_id, date, status) VALUES (?, ?, ?, ?, ?)");
-            foreach ($attendances as $stId => $status) {
-                $stmtIn->execute([$courseId, $sessionId, $stId, $today, $status]);
+            if ($targetSession) {
+                $realSessionId = (int)$targetSession['id'];
+                $sessionNumber = (int)$targetSession['session_number'];
+            } else {
+                $realSessionId = $rawSession;
+                $sessionNumber = $rawSession;
             }
 
-            setFlash('success', 'Data presensi siswa berhasil disimpan oleh dewan guru.');
+            $today = date('Y-m-d');
+
+            // Hapus rekaman presensi lama untuk sesi ini (bersihkan rekaman lama dengan session_id = realSessionId maupun legacy session_number)
+            $stmtDel = $db->prepare("DELETE FROM attendances WHERE class_course_id = ? AND (session_id = ? OR session_id = ?)");
+            $stmtDel->execute([$courseId, $realSessionId, $sessionNumber]);
+
+            $stmtIn = $db->prepare("INSERT INTO attendances (class_course_id, session_id, student_id, date, status) VALUES (?, ?, ?, ?, ?)");
+            $countH = 0;
+            $countS = 0;
+            $countI = 0;
+            $countA = 0;
+
+            foreach ($attendances as $stId => $status) {
+                $statusUpper = strtoupper(trim($status));
+                if (!in_array($statusUpper, ['PRESENT', 'SICK', 'PERMISSION', 'ABSENT'])) {
+                    $statusUpper = 'PRESENT';
+                }
+                $stmtIn->execute([$courseId, $realSessionId, (int)$stId, $today, $statusUpper]);
+
+                if ($statusUpper === 'PRESENT') $countH++;
+                elseif ($statusUpper === 'SICK') $countS++;
+                elseif ($statusUpper === 'PERMISSION') $countI++;
+                elseif ($statusUpper === 'ABSENT') $countA++;
+            }
+
+            // Tandai sesi kelas sebagai selesai dilaksanakan
+            $stmtUpSes = $db->prepare("UPDATE class_sessions SET is_completed = 1 WHERE id = ?");
+            $stmtUpSes->execute([$realSessionId]);
+
+            $totalSiswa = count($attendances);
+            setFlash('success', "Presensi Sesi Ke-{$sessionNumber} berhasil disimpan! Rincian ({$totalSiswa} Siswa): {$countH} Hadir, {$countS} Sakit, {$countI} Izin, {$countA} Alpa.");
+
+            header("Location: index.php?page=teacher_attendance_class&course_id={$courseId}&session_id={$realSessionId}");
+            exit;
         }
 
-        header("Location: index.php?page=teacher_attendance_class&course_id={$courseId}&session_id={$sessionId}");
+        setFlash('error', 'Gagal memproses presensi: Data kelas atau sesi tidak valid.');
+        header("Location: index.php?page=teacher_attendance_class&course_id={$courseId}");
         exit;
     }
 

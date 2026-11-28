@@ -172,11 +172,16 @@ class StudentController {
         ensureClassSessions($courseId);
         $stmtSessions = $db->prepare("
             SELECT cs.*,
-                   att.status as attendance_status
+                   (
+                       SELECT att.status 
+                       FROM attendances att 
+                       WHERE att.class_course_id = cs.class_course_id 
+                         AND (att.session_id = cs.id OR att.session_id = cs.session_number)
+                         AND att.student_id = ?
+                       ORDER BY (att.session_id = cs.id) DESC, att.id DESC 
+                       LIMIT 1
+                   ) as attendance_status
             FROM class_sessions cs
-            LEFT JOIN attendances att ON att.session_id = cs.id 
-                                     AND att.class_course_id = cs.class_course_id 
-                                     AND att.student_id = ?
             WHERE cs.class_course_id = ?
             ORDER BY cs.session_number ASC
         ");
