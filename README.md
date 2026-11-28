@@ -196,22 +196,19 @@ cd Learning-Managament-System
    define('DB_USER', 'root');
    define('DB_PASS', '');
    ```
-4. Buat file `app/config/installed.lock` dan jalankan server `php -S 127.0.0.1:8000 -t public`.
-Jika menggunakan username/password MySQL selain `root` tanpa password, buat berkas `app/config/config.local.php`:
-```php
-<?php
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3306');
-define('DB_NAME', 'db_lms_sekolah');
-define('DB_USER', 'root');
-define('DB_PASS', '');
-```
-
-### 5. Jalankan Server Lokal
-```bash
-php -S 127.0.0.1:8000 -t public
-```
-Buka peramban dan akses: **`http://127.0.0.1:8000`**
+4. Buat file pengunci `app/config/installed.lock` (agar installer web tidak muncul lagi):
+   ```bash
+   # Windows (PowerShell):
+   New-Item -Path "app/config/installed.lock" -ItemType File -Force
+   
+   # Linux / macOS:
+   touch app/config/installed.lock
+   ```
+5. Jalankan Server Lokal:
+   ```bash
+   php -S 127.0.0.1:8000 -t public
+   ```
+   Buka peramban dan akses: **`http://127.0.0.1:8000`**
 
 ---
 
