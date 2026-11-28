@@ -184,19 +184,7 @@ Bagi pengembang yang ingin langsung menggunakan master dataset SMKN 1 Takalar ta
 
 ---
 
-## ☁️ Panduan Deployment ke InfinityFree (Free Cloud Hosting)
 
-1. **Daftar & Buat Akun:** Buka [InfinityFree](https://dash.infinityfree.com), daftarkan subdomain gratis (contoh: `edu-core-smkn-1-takalar.page.gd`).
-2. **Aktifkan Akun:** Buka menu **Control Panel (VistaPanel)** sekali untuk menginisialisasi server FTP.
-3. **Buat Database:** Di menu **MySQL Databases**, buat database baru (misal: `lms`, menghasilkan `if0_xxxx_lms`).
-4. **Unggah Berkas ke `/htdocs`:**
-   * Letakkan seluruh isi folder `public/` langsung di direktori remote `/htdocs/`.
-   * Letakkan folder `app/` di dalam `/htdocs/app/`.
-5. **Konfigurasi Database Produksi:**  
-   Buat berkas `/htdocs/app/config/config.local.php` yang mengarah ke host MySQL InfinityFree (misal: `sql302.infinityfree.com`).
-6. **Impor Data:** Impor dump database `smkn1takalar_db_export.sql` melalui phpMyAdmin di cPanel hosting Anda.
-
----
 
 ## 📂 Struktur Direktori Proyek
 
