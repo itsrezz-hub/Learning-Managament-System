@@ -63,3 +63,14 @@ function formatWhatsAppUrl(?string $phone, string $teacherName, string $studentN
 
     return "https://api.whatsapp.com/send?phone=" . urlencode($cleanPhone) . "&text=" . urlencode($message);
 }
+
+/**
+ * Memformat URL berkas upload (menghasilkan Signed URL otomatis jika tersimpan di Cloudflare R2 private)
+ */
+function formatFileUrl(?string $fileUrl): string {
+    if (empty($fileUrl)) return '#';
+    if (class_exists('StorageService')) {
+        return StorageService::getFileUrl($fileUrl);
+    }
+    return $fileUrl;
+}

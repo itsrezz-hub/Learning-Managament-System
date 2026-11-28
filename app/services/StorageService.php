@@ -333,4 +333,82 @@ class StorageService {
 
         return ['success' => false, 'error' => 'Gagal memindahkan berkas ke folder penyimpanan server.'];
     }
+
+    /**
+     * Dapatkan URL unduh / lihat berkas (Presigned URL otomatis jika bucket R2 private)
+     */
+    public static function getFileUrl(?string $storedUrl, int $expiresSeconds = 3600): string {
+        if (empty($storedUrl)) return '';
+
+        $cfg = self::getConfig();
+        $r2 = $cfg['r2'] ?? [];
+
+        // Jika URL tersimpan adalah R2 endpoint internal
+        if (strpos($storedUrl, 'r2.cloudflarestorage.com') !== false) {
+            // Jika ada domain publik R2.dev yang dikonfigurasi, arahkan ke sana
+            if (!empty($r2['public_url'])) {
+                $bucket = $r2['bucket_name'];
+                $pattern = "#https://[^/]+/{$bucket}/#";
+                return preg_replace($pattern, rtrim($r2['public_url'], '/') . '/', $storedUrl);
+            }
+
+            // Jika belum ada public URL, buat Presigned GET URL otomatis!
+            return self::createPresignedGetUrl($storedUrl, $expiresSeconds);
+        }
+
+        return $storedUrl;
+    }
+
+    /**
+     * Buat Presigned URL GET bertanda tangan AWS SigV4 untuk Cloudflare R2
+     */
+    public static function createPresignedGetUrl(string $r2Url, int $expiresSeconds = 3600): string {
+        $cfg = self::getConfig();
+        $r2 = $cfg['r2'] ?? [];
+
+        $accountId = $r2['account_id'] ?? '';
+        $accessKey = $r2['access_key_id'] ?? '';
+        $secretKey = $r2['secret_access_key'] ?? '';
+        $bucket = $r2['bucket_name'] ?? '';
+        $region = 'auto';
+
+        if (empty($accountId) || empty($accessKey) || empty($secretKey)) {
+            return $r2Url;
+        }
+
+        $parsed = parse_url($r2Url);
+        $path = $parsed['path'] ?? '';
+        $host = "{$accountId}.r2.cloudflarestorage.com";
+
+        $amzDate = gmdate('Ymd\THis\Z');
+        $dateStamp = gmdate('Ymd');
+
+        $credential = "{$accessKey}/{$dateStamp}/{$region}/s3/aws4_request";
+        $query = [
+            'X-Amz-Algorithm' => 'AWS4-HMAC-SHA256',
+            'X-Amz-Credential' => $credential,
+            'X-Amz-Date' => $amzDate,
+            'X-Amz-Expires' => $expiresSeconds,
+            'X-Amz-SignedHeaders' => 'host',
+        ];
+        ksort($query);
+        $canonicalQuery = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+
+        $canonicalHeaders = "host:{$host}\n";
+        $signedHeaders = "host";
+        $payloadHash = 'UNSIGNED-PAYLOAD';
+
+        $canonicalRequest = "GET\n{$path}\n{$canonicalQuery}\n{$canonicalHeaders}\n{$signedHeaders}\n{$payloadHash}";
+        $stringToSign = "AWS4-HMAC-SHA256\n{$amzDate}\n{$dateStamp}/{$region}/s3/aws4_request\n" . hash('sha256', $canonicalRequest);
+
+        $kSecret = 'AWS4' . $secretKey;
+        $kDate = hash_hmac('sha256', $dateStamp, $kSecret, true);
+        $kRegion = hash_hmac('sha256', $region, $kDate, true);
+        $kService = hash_hmac('sha256', 's3', $kRegion, true);
+        $kSigning = hash_hmac('sha256', 'aws4_request', $kService, true);
+
+        $signature = hash_hmac('sha256', $stringToSign, $kSigning);
+
+        return "https://{$host}{$path}?{$canonicalQuery}&X-Amz-Signature={$signature}";
+    }
 }
