@@ -287,49 +287,6 @@ require_once __DIR__ . '/../layouts/header.php';
                 <!-- Right Sidebar Widgets (4 Cols) -->
                 <div class="lg:col-span-4 space-y-6">
                     
-                    <!-- Download Center Widget ("Pusat Unduhan Materi") -->
-                    <div id="downloads" class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
-                            <div>
-                                <h3 class="text-sm font-bold text-slate-900">Pusat Unduhan Materi</h3>
-                                <p class="text-[11px] text-slate-500">Modul, draf praktikum, dan silabus</p>
-                            </div>
-                            <i data-lucide="folder-down" class="w-5 h-5 text-sky-600"></i>
-                        </div>
-
-                        <!-- Quick Search Materi -->
-                        <div class="relative">
-                            <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="materials-search" oninput="filterMaterials()" placeholder="Cari materi / modul..." class="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all">
-                        </div>
-
-                        <div id="student-materials-list" class="space-y-3">
-                            <?php foreach ($materials as $m): ?>
-                                <div class="student-material-card p-3 rounded-2xl bg-slate-50 hover:bg-sky-50/50 border border-slate-200/60 transition-all flex items-center justify-between gap-3"
-                                    data-title="<?= htmlspecialchars(strtolower($m['title'])) ?>"
-                                    data-type="<?= htmlspecialchars(strtolower($m['file_type'])) ?>">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0 text-sky-600 font-bold text-xs">
-                                            <?= htmlspecialchars($m['file_type']) ?>
-                                        </div>
-                                        <div class="truncate">
-                                            <p class="text-xs font-bold text-slate-900 truncate"><?= htmlspecialchars($m['title']) ?></p>
-                                            <span class="text-[10px] text-slate-400"><?= htmlspecialchars($m['file_size']) ?></span>
-                                        </div>
-                                    </div>
-                                    <a href="<?= htmlspecialchars($m['file_url']) ?>" download class="p-2 rounded-xl bg-white hover:bg-sky-600 hover:text-white text-slate-600 shadow-sm border border-slate-200 transition-colors shrink-0">
-                                        <i data-lucide="download" class="w-4 h-4"></i>
-                                    </a>
-                                </div>
-                            <?php endforeach; ?>
-
-                            <!-- Empty Search Item for Materials -->
-                            <div id="material-no-results" class="hidden py-4 text-center text-xs text-slate-400">
-                                Tidak ada materi yang cocok.
-                            </div>
-                        </div>
-                    </div>
-
                     <!-- Teacher Contact & Consultation Card -->
                     <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
                         <h3 class="text-sm font-bold text-slate-900">Wali Kelas & Konsultasi</h3>
@@ -606,32 +563,6 @@ function resetStudentTaskFilters() {
     if (filterStatus) filterStatus.value = 'ALL';
     if (filterCat) filterCat.value = 'ALL';
     filterStudentTasks();
-}
-
-function filterMaterials() {
-    const query = (document.getElementById('materials-search')?.value || '').toLowerCase().trim();
-    const cards = document.querySelectorAll('.student-material-card');
-    const noResults = document.getElementById('material-no-results');
-
-    let visibleCount = 0;
-    cards.forEach(card => {
-        const title = card.getAttribute('data-title') || '';
-        const type = card.getAttribute('data-type') || '';
-        if (!query || title.includes(query) || type.includes(query)) {
-            card.style.display = '';
-            visibleCount++;
-        } else {
-            card.style.display = 'none';
-        }
-    });
-
-    if (noResults) {
-        if (visibleCount === 0 && cards.length > 0) {
-            noResults.classList.remove('hidden');
-        } else {
-            noResults.classList.add('hidden');
-        }
-    }
 }
 </script>
 

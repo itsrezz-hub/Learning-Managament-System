@@ -64,11 +64,7 @@ class StudentController {
         $stmtTasks->execute([$studentId, $studentProfile['class_id'] ?? 1]);
         $upcomingTasks = $stmtTasks->fetchAll();
 
-        // 4. Modul & Materi Unduhan
-        $stmtMat = $db->query("SELECT * FROM materials ORDER BY id DESC LIMIT 5");
-        $materials = $stmtMat->fetchAll();
-
-        // 5. Statistik Akademik
+        // 4. Statistik Akademik
         $totalSessions = 16;
         $attendedCount = 12; // default realistic or calculate
         $stmtAtt = $db->prepare("SELECT COUNT(*) FROM attendances WHERE student_id = ? AND status = 'PRESENT'");

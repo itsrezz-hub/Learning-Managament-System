@@ -58,10 +58,6 @@ $roleBadges = [
                         <i data-lucide="check-square" class="w-4 h-4 text-slate-500"></i>
                         <span>Tugas & Praktikum</span>
                     </a>
-                    <a href="index.php?page=student_dashboard#downloads" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-900 hover:translate-x-0.5 transition-all">
-                        <i data-lucide="folder-down" class="w-4 h-4 text-slate-500"></i>
-                        <span>Pusat Unduhan Materi</span>
-                    </a>
                     <a href="index.php?page=print_report&student_id=1" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs font-bold text-emerald-700 hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200 transition-all mt-1">
                         <i data-lucide="printer" class="w-4 h-4 text-emerald-600"></i>
                         <span>Cetak Rapor Resmi</span>
