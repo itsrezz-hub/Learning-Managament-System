@@ -1,228 +1,628 @@
-# 🎓 EduCore LMS & Portal Informasi Sekolah Vokasi Terpadu
-### *Next-Gen Enterprise School Learning Management System & Digital Academic Portal*
-**Edisi Resmi:** SMK Negeri 1 Takalar &bull; **Versi:** v2.5.0 Production-Ready  
-**Domain Publik Live:** [http://edu-core-smkn-1-takalar.page.gd](http://edu-core-smkn-1-takalar.page.gd)
+# 🎓 EduCore LMS
+### Enterprise School Learning Management System & Digital Academic Portal
+
+<p align="center">
+  <strong>One Integrated Ecosystem. Every Academic Journey.</strong>
+  <br>
+  Sistem Informasi Akademik, Portal Sekolah, dan Learning Management System Terpadu.
+</p>
+
+<p align="center">
+  <a href="http://edu-core-smkn-1-takalar.page.gd">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-Visit_Website-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo">
+  </a>
+  <a href="https://github.com/itsrezz-hub/Learning-Managament-System">
+    <img src="https://img.shields.io/badge/GITHUB-Source_Code-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub">
+  </a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=flat-square&logo=php&logoColor=white">
+  <img src="https://img.shields.io/badge/MySQL-8.0%2B-4479A1?style=flat-square&logo=mysql&logoColor=white">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat-square&logo=tailwindcss&logoColor=white">
+  <img src="https://img.shields.io/badge/Storage-Cloudflare_R2-F38020?style=flat-square&logo=cloudflare&logoColor=white">
+  <img src="https://img.shields.io/badge/Architecture-MVC-64748B?style=flat-square">
+  <img src="https://img.shields.io/badge/Status-Production_Deployment-16A34A?style=flat-square">
+</p>
 
 ---
 
-[![PHP Version](https://img.shields.io/badge/PHP-8.2%2B-777BB4?style=for-the-badge&logo=php&logoColor=white)](https://www.php.net)
-[![Database](https://img.shields.io/badge/MySQL-8.0%20%2F%20MariaDB-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://www.mysql.com)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS%203.4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com)
-[![Object Storage](https://img.shields.io/badge/Cloudflare-R2%20Storage-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://www.cloudflare.com)
-[![Security Status](https://img.shields.io/badge/Security-Single--Session%20%7C%20Bcrypt-059669?style=for-the-badge&logo=shield&logoColor=white)](#-keamanan--session-guardian)
-[![Hosting](https://img.shields.io/badge/Deployment-InfinityFree%20Live-6366F1?style=for-the-badge)](http://edu-core-smkn-1-takalar.page.gd)
+## 📖 About EduCore
+
+**EduCore LMS** adalah platform digital pendidikan terpadu yang menggabungkan sistem informasi akademik, manajemen pembelajaran (*Learning Management System*), administrasi sekolah, dan portal informasi publik dalam satu ekosistem.
+
+Dirancang untuk kebutuhan operasional **Sekolah Menengah Kejuruan (SMK), SMA, dan institusi pendidikan lainnya**, EduCore menghadirkan pengalaman digital yang menghubungkan seluruh elemen pendidikan: administrator, tenaga pendidik, peserta didik, hingga orang tua.
+
+Dibangun menggunakan **Native PHP 8.2 dengan arsitektur MVC modern**, MySQL, dan Tailwind CSS 3.4. Sistem dirancang agar tetap ringan, modular, serta dapat dijalankan pada lingkungan lokal maupun layanan hosting berbasis PHP.
+
+### 🏫 Official Implementation
+
+| Informasi | Detail |
+|---|---|
+| Platform | EduCore LMS |
+| Institusi Implementasi | SMK Negeri 1 Takalar |
+| Versi | v2.5.0 |
+| Release Channel | Production Deployment |
+| Teknologi Backend | Native PHP 8.2+ |
+| Database | MySQL 8.0 / MariaDB 10.4+ |
+| Frontend | Tailwind CSS 3.4 |
+| Object Storage | Cloudflare R2 |
+| Hosting | InfinityFree |
+| Domain | [edu-core-smkn-1-takalar.page.gd](http://edu-core-smkn-1-takalar.page.gd) |
 
 ---
 
-## 📌 Sekilas Tentang Sistem
+## ✨ System Highlights
 
-**EduCore LMS & Portal Informasi** adalah ekosistem sistem informasi akademik, portal publik sekolah, dan manajemen pembelajaran digital (*Course & Learning Management System*) komprehensif yang dirancang untuk menjawab kebutuhan operasional **Sekolah Menengah Kejuruan (SMK)** dan **Sekolah Menengah Atas (SMA/MA)** modern.
+> A single platform to manage the entire school ecosystem.
 
-Dibangun dengan arsitektur **Pure Native PHP 8.2 (MVC Modern)** berkinerja tinggi tanpa dependensi berat, dipadukan dengan desain antarmuka **Apple Dark Liquid Glass** berbasis Tailwind CSS 3.4, sistem ini dapat berjalan sangat ringan di server lokal (XAMPP) maupun di hosting cloud publik 24/7.
-
-> 💡 **Dataset Riil Siap Pakai:**  
-> Repositori ini telah dilengkapi dengan data operasional riil dari **SMK Negeri 1 Takalar (Galesong, Sulawesi Selatan)**: 650 pengguna terdaftar, 628 profil siswa (605 siswa aktif Dapodik), 28 rombel kelas dari jenjang X s.d. XII, 12 program keahlian vokasi, dan 112 sesi kurikulum pembelajaran.
-
----
-
-## 📸 Galeri Antarmuka (Screenshots)
-
-### 1. Dashboard Admin Tata Usaha (TU) & Manajemen Terpadu
-> *Monitoring data 605 siswa aktif, 20 guru, 28 rombel, pantauan presensi guru real-time, dan kenaikan kelas otomatis.*
-![Dashboard Admin](docs/screenshots/admin_dashboard.png)
-
-### 2. Portal Publik & Amanat Kepala Sekolah
-> *Tampilan liquid-glass modern, running news ticker, sambutan kepala sekolah dinamis yang dapat diedit langsung via CMS.*
-![Portal Publik & Amanat Kepala Sekolah](docs/screenshots/landing_hero_principal.jpg)
-
-### 3. Slider Interaktif 12 Program Keahlian Vokasi
-> *Katalog keahlian Kemaritiman, Rekayasa Teknologi, Otomotif, dan Layanan Perhotelan dengan transisi halus dan responsif.*
-![Slider 12 Program Keahlian](docs/screenshots/landing_majors_slider.jpg)
-
-
-
----
-
-## ✨ Fitur-Fitur Utama
-
-### 🏛️ 1. Portal Publik & Profil Sekolah
-* **Running Ticker Berita (Marquee):** Menampilkan warta resmi, pengumuman PPDB 2026/2027, info akreditasi "A", NPSN, dan kontak TU yang bergerak dinamis di bagian atas layar.
-* **Katalog 12 Program Keahlian:** Disusun ke dalam 4 rumpun kejuruan (Kemaritiman & Kelautan, TIK, Rekayasa & Otomotif, Bisnis & Pariwisata) dilengkapi tab navigasi dan kontrol geser (slider).
-* **Amanat Kepala Sekolah Terintegrasi:** Kutipan amanat, foto profil pimpinan, NIP, dan jabatan yang dapat disunting sewaktu-waktu oleh Admin melalui menu CMS.
-* **Warta & Pengumuman Sekolah:** Kartu berita responsif dengan pop-up modal detail, counter jumlah pembaca (*views count*), dan tautan unduh dokumen edaran resmi.
-* **Kalender Akademik Vokasi:** Menampilkan 11 agenda resmi tahun ajaran 2026/2027 (MPLS, KBM Efektif, PTS, PKL Maritim, PAS, UKK Sertifikasi LSP).
-
-### 🛠️ 2. Panel Administrator Tata Usaha (TU) & Super Admin
-* **Master Pengguna Terpusat:** Pengelolaan data akun Admin, Guru, Siswa, dan Wali Murid dengan pencarian instan dan filter status.
-* **Manajemen 28 Rombongan Belajar (Kelas):** Pembagian kelas X, XI, dan XII pada seluruh program keahlian lengkap dengan penunjukan Wali Kelas.
-* **Kenaikan Kelas Massal Otomatis (*Class Promotion Engine*):** Memindahkan seluruh siswa kelas X ke XI, XI ke XII, dan meluluskan kelas XII menjadi alumni hanya dengan 1 klik.
-* **Pemantauan Presensi Guru Harian:** Rekapitulasi waktu check-in seluruh dewan guru secara real-time setiap hari.
-* **CMS Berita & Informasi Instansi:** Pengelolaan artikel, warta sekolah, lampiran berkas resmi, dan pengaturan sambutan kepala sekolah.
-
-### 👨‍🏫 3. Portal Akademik Dewan Guru
-* **Presensi Mandiri Guru (Check-In Harian):** Pencatatan kehadiran mengajar mandiri dengan stempel waktu WIB akurat dan input catatan ruangan/kegiatan.
-* **Struktur 16 Sesi Pertemuan KBM:** Setiap mata pelajaran otomatis dilengkapi 16 sesi terstruktur (materi, jobsheet praktikum, tugas, dan evaluasi).
-* **Manajemen Kontrak Kuliah & Modul Ajar:** Unggah dokumen silabus dan materi pendukung ke cloud storage.
-* **Buku Nilai & Input Nilai Rapor:** Rekapitulasi nilai tugas, UTS, UAS, dan generate e-rapor siswa.
-* **Rekap Presensi Siswa Kelas:** Pencatatan absensi siswa (Hadir, Sakit, Izin, Alpha) per pertemuan.
-
-### 🎓 4. Portal Siswa & Ruang Belajar Digital
-* **Jadwal Pelajaran Real-Time:** Tampilan jadwal mata pelajaran mingguan dengan informasi guru pengampu dan ruangan kelas.
-* **Unduh Jobsheet & Materi Ajar:** Akses modul materi teori dan instruksi kerja praktikum laboratorium / bengkel.
-* **Pengumpulan Tugas Online:** Siswa dapat mengunggah berkas lembar kerja / laporan PKL dalam format PDF/ZIP.
-* **Rapor Nilai Digital & Transkrip:** Kartu nilai per semester dan sertifikat kelulusan bagi alumni.
-
-### 👨‍👩‍👧 5. Portal Orang Tua / Wali Murid
-* **Monitoring Kehadiran Anak:** Pemantauan status kehadiran harian siswa secara transparan dari ponsel orang tua.
-* **Pantauan Nilai Akademik:** Melihat kemajuan belajar putra-putri tanpa perlu menunggu buku rapor fisik akhir semester.
+<table>
+<tr>
+<td width="50%">
+<h3>🏛️ Public School Portal</h3>
+Portal informasi sekolah dengan profil institusi, berita, pengumuman, kalender akademik, dan katalog program keahlian.
+</td>
+<td width="50%">
+<h3>⚙️ Administration Center</h3>
+Panel administrasi terpadu untuk pengelolaan pengguna, kelas, rombongan belajar, data akademik, dan CMS.
+</td>
+</tr>
+<tr>
+<td width="50%">
+<h3>👨‍🏫 Teacher Workspace</h3>
+Ruang kerja guru untuk presensi, pengelolaan pembelajaran, distribusi materi, tugas, dan penilaian.
+</td>
+<td width="50%">
+<h3>🎓 Student Learning Space</h3>
+Portal siswa untuk mengakses jadwal, materi, jobsheet, mengumpulkan tugas, dan memantau hasil belajar.
+</td>
+</tr>
+<tr>
+<td width="50%">
+<h3>👨‍👩‍👧 Parent Monitoring</h3>
+Fasilitas bagi orang tua untuk memantau kehadiran dan perkembangan akademik peserta didik.
+</td>
+<td width="50%">
+<h3>☁️ Cloud File Infrastructure</h3>
+Integrasi Cloudflare R2 untuk pengelolaan dokumen pembelajaran, lampiran, dan berkas unggahan.
+</td>
+</tr>
+</table>
 
 ---
 
-## 🔒 Keamanan & Infrastruktur Tingkat Tinggi
+## 📸 Interface Showcase
 
-1. **Enterprise Single-Session Concurrency:**  
-   Setiap kali pengguna login, token unik di-generate di database. Jika akun dibuka di perangkat lain (misalnya saat ujian online), sesi lama otomatis terputus dan memunculkan dialog peringatan interseptor.
-2. **Auto-Logout Inactivity (15 Menit):**  
-   Melindungi sesi akademik jika perangkat ditinggalkan tanpa pengawasan.
-3. **Cloudflare R2 Object Storage Integration:**  
-   Penyimpanan berkas gambar cover, tugas siswa, modul ajar, dan lampiran pengumuman tersimpan di Cloudflare R2 (S3-compatible) berlatensi ultra-rendah dan hemat kuota server hosting.
-4. **Pencegahan Akses Berkas Sensitif via `.htaccess`:**  
-   Direktori sistem (`app/`, `database/`, `.env`, file `.sql`, `.log`) terlindungi 100% dari akses langsung peramban dengan respons 403 Forbidden.
+Visualisasi beberapa bagian utama EduCore.
 
----
+### 01. Administration Dashboard
 
-## 🌐 Akses Server Produksi (Live Demo)
+Monitoring data akademik dan aktivitas operasional sekolah dalam satu dashboard.
 
-Website telah di-deploy dan aktif 24 jam di cloud hosting gratis InfinityFree:  
-🔗 **[http://edu-core-smkn-1-takalar.page.gd](http://edu-core-smkn-1-takalar.page.gd)**
+![Admin Dashboard](docs/screenshots/admin_dashboard.png)
 
-### Kredensial Akun Pengujian:
+### 02. Public Information Portal
 
-| Peran (Role) | Username / Email | Password Default | Keterangan |
-| :--- | :--- | :--- | :--- |
-| **Super Admin / TU** | `admin@smkn1takalar.sch.id` | `password123` | Akses penuh seluruh panel kontrol & CMS |
-| **Dewan Guru** | `guru@smkn1takalar.sch.id` | `password123` | Guru Kejuruan (Check-In & 16 Pertemuan) |
-| **Siswa Aktif** | *NISN Siswa* (misal: `0081234567`) | `password123` | Dashboard siswa, jadwal, tugas & nilai |
+Landing page sekolah dengan desain modern, informasi institusi, berita, dan sambutan kepala sekolah.
+
+![Public Portal](docs/screenshots/landing_hero_principal.jpg)
+
+### 03. Vocational Programs
+
+Katalog interaktif 12 program keahlian yang dikelompokkan berdasarkan rumpun kompetensi kejuruan.
+
+![Vocational Programs](docs/screenshots/landing_majors_slider.jpg)
 
 ---
 
-## 🚀 Panduan Instalasi Lokal (Localhost Development)
+## 🧩 Core Modules & Features
 
-### Prasyarat Sistem:
-* **PHP:** Versi 8.2 atau lebih tinggi (ekstensi `pdo_mysql`, `curl`, `mbstring`, `openssl`).
-* **Web Server:** Apache (XAMPP / Laragon) atau PHP Built-in Server.
-* **Database:** MySQL 8.0+ atau MariaDB 10.4+.
+### 01 — Public Information Portal
+
+Pusat informasi digital yang dapat diakses masyarakat tanpa harus masuk ke sistem.
+
+**Features:**
+- Dynamic school profile and institutional information.
+- Running news ticker untuk informasi penting.
+- Katalog 12 program keahlian vokasi.
+- Informasi akreditasi, NPSN, dan kontak sekolah.
+- Sambutan kepala sekolah melalui CMS.
+- Berita, artikel, dan pengumuman sekolah.
+- Detail berita melalui interactive modal.
+- News views counter.
+- Unduhan dokumen dan surat edaran.
+- Kalender akademik tahun ajaran 2026/2027.
+
+### 02 — Administration & Super Admin
+
+Pusat kendali seluruh aktivitas administrasi dan pengelolaan sistem.
+
+**Features:**
+- Centralized user management.
+- Role-based account management.
+- Pengelolaan data siswa, guru, admin, dan wali murid.
+- Manajemen 28 rombongan belajar.
+- Pengaturan wali kelas.
+- Student enrollment management.
+- Automatic class promotion engine.
+- Graduation and alumni management.
+- Monitoring presensi guru.
+- School CMS management.
+- Institutional configuration.
+
+### 03 — Teacher Academic Portal
+
+Ruang kerja digital bagi tenaga pendidik untuk mengelola aktivitas pembelajaran.
+
+**Features:**
+- Teacher daily check-in.
+- Automatic attendance timestamp.
+- Activity and classroom notes.
+- 16 structured learning sessions per subject.
+- Learning materials management.
+- Syllabus and teaching module uploads.
+- Practical worksheets (Jobsheet).
+- Student attendance management.
+- Assignment management.
+- Digital grading system.
+- UTS, UAS, and assignment scores.
+- Electronic report card generation.
+
+### 04 — Student Learning Portal
+
+Ruang belajar digital yang memungkinkan siswa mengakses kebutuhan akademik secara terpusat.
+
+**Features:**
+- Personal academic dashboard.
+- Weekly class schedules.
+- Teacher and classroom information.
+- Digital learning materials.
+- Jobsheet downloads.
+- Online assignment submission.
+- PDF and ZIP file uploads.
+- Internship / PKL report submission.
+- Digital academic records.
+- Semester report cards.
+- Alumni academic documents.
+
+### 05 — Parent & Guardian Portal
+
+Transparansi informasi akademik antara sekolah dan orang tua.
+
+**Features:**
+- Student attendance monitoring.
+- Daily attendance records.
+- Academic progress monitoring.
+- Student grade information.
+- Parent access to student academic records.
 
 ---
 
-### 🌟 Metode 1: Web Installer Otomatis / GUI Setup Wizard (Sangat Direkomendasikan)
+## 🔐 Security & Infrastructure
 
-Sistem EduCore dilengkapi dengan fitur **Auto-Detect Fresh Installation**. Karena berkas penanda `app/config/installed.lock` dan `config.local.php` sengaja diabaikan oleh Git (`.gitignore`), maka **setiap pengguna baru yang mengkloning repositori ini akan langsung dialihkan secara otomatis ke wizard instalasi visual (`install.php`) saat pertama kali membuka web**.
+EduCore mengimplementasikan sejumlah mekanisme keamanan untuk melindungi sesi pengguna, akses sistem, dan pengelolaan dokumen.
 
-1. **Clone Repositori:**
-   ```bash
-   git clone https://github.com/itsrezz-hub/Learning-Managament-System.git
-   cd Learning-Managament-System
-   ```
+| Security Layer | Implementation |
+|---|---|
+| Authentication | Secure password hashing with Bcrypt |
+| Session Guardian | Single-session token validation |
+| Session Timeout | Automatic logout after 15 minutes of inactivity |
+| Database | PDO prepared statements |
+| Access Protection | `.htaccess` directory restrictions |
+| File Storage | Cloudflare R2 integration |
+| Configuration | Separated local configuration |
+| Application Structure | Public web root separation |
 
-2. **Jalankan Server Lokal:**
-   ```bash
-   php -S 127.0.0.1:8000 -t public
-   ```
+### Single-Session Protection
 
-3. **Buka Browser:**
-   Akses **`http://127.0.0.1:8000`**. Sistem akan mendeteksi instalasi baru dan langsung membuka **Interactive Setup Wizard**:
-   * **Langkah 1 (Cek Sistem):** Memeriksa versi PHP 8.2+ dan ekstensi PDO/cURL/OpenSSL.
-   * **Langkah 2 (Koneksi Database):** Masukkan host (`127.0.0.1`), user (`root`), password, & nama database. Dilengkapi tombol *Tes Koneksi* otomatis.
-   * **Langkah 3 (Profil Sekolah):** Masukkan nama sekolah, NPSN, akreditasi, dan nama Kepala Sekolah.
-   * **Langkah 4 (Akun Super Admin TU):** Buat akun username, email, dan password administrator baru sesuai preferensi Anda.
-   * **Langkah 5 (Pilihan Mode Data):**
-     * **Mode Sample Data:** Menyertakan 627 data siswa Dapodik, 28 rombel, dan 20 guru SMKN 1 Takalar siap pakai.
-     * **Mode Bersih (Clean Slate):** Menyiapkan tabel bersih untuk langsung dipakai sekolah Anda dari nol.
-   * Klik **"Mulai Instalasi Sistem"** &mdash; sistem akan membuat database, konfigurasi `config.local.php`, mengunci status instalasi (`installed.lock`), dan langsung mengarahkan Anda ke Dashboard!
+Sistem menggunakan token sesi unik yang divalidasi terhadap database.
 
----
+Ketika akun yang sama melakukan login melalui perangkat lain, sesi sebelumnya dapat dinonaktifkan dan pengguna akan menerima notifikasi.
 
-### ⚡ Metode 2: Manual Developer Import (CLI Quick Start)
+### Automatic Inactivity Logout
 
-Bagi pengembang yang ingin langsung menggunakan master dataset SMKN 1 Takalar tanpa melalui wizard:
+Sistem menerapkan batas waktu aktivitas selama 15 menit untuk mengurangi risiko penyalahgunaan akun ketika perangkat ditinggalkan.
 
-1. **Buat Database MySQL:**
-   ```sql
-   CREATE DATABASE db_lms_sekolah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-   ```
+### Cloudflare R2 Integration
 
-2. **Impor Basis Data Master:**
-   ```bash
-   mysql -u root -p db_lms_sekolah < backups/smkn1takalar_db_export.sql
-   ```
+Penyimpanan objek berbasis S3-compatible untuk mendukung pengelolaan:
 
-3. **Buat File Konfigurasi Lokal:**
-   Salin atau buat file `app/config/config.local.php`:
-   ```php
-   <?php
-   define('DB_HOST', '127.0.0.1');
-   define('DB_PORT', '3306');
-   define('DB_NAME', 'db_lms_sekolah');
-   define('DB_USER', 'root');
-   define('DB_PASS', '');
-   ```
+- Learning materials.
+- Student assignments.
+- Teaching modules.
+- News attachments.
+- School images and documents.
 
-4. **Kunci Status Instalasi:**
-   Buat file kosong `app/config/installed.lock` agar sistem tidak mengarahkan ke halaman instalasi:
-   ```bash
-   # Windows PowerShell
-   New-Item -ItemType File app/config/installed.lock
-   # Linux / macOS
-   touch app/config/installed.lock
-   ```
+### Protected Application Directories
 
-5. **Jalankan Server:**
-   ```bash
-   php -S 127.0.0.1:8000 -t public
-   ```
+Direktori dan file sensitif seperti konfigurasi aplikasi, database, file `.env`, file SQL, dan log tidak ditujukan untuk akses langsung melalui browser.
+
+**Catatan:** Konfigurasi keamanan tetap harus diuji pada lingkungan hosting sebenarnya. Penggunaan `.htaccess` saja tidak menjamin seluruh risiko akses file dapat dicegah.
 
 ---
 
+## 📊 Deployment Dataset
 
+Implementasi EduCore untuk SMK Negeri 1 Takalar dilengkapi dataset operasional yang digunakan sebagai data awal sistem.
 
-## 📂 Struktur Direktori Proyek
+| Dataset | Jumlah |
+|---|---:|
+| Total Registered Users | 650 |
+| Student Profiles | 628 |
+| Active Dapodik Students | 605 |
+| Class Groups (Rombel) | 28 |
+| Vocational Programs | 12 |
+| Curriculum Learning Sessions | 112 |
+| Teacher Accounts | 20 |
+
+<sub>Data di atas merupakan keterangan dataset implementasi yang disertakan dalam proyek. Jumlah data dapat berubah mengikuti pembaruan database.</sub>
+
+---
+
+## 🛠️ Technology Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Backend | PHP 8.2+ | Application logic |
+| Architecture | Native MVC | Application organization |
+| Database | MySQL 8.0+ | Relational data management |
+| Alternative DB | MariaDB 10.4+ | Database compatibility |
+| Frontend | Tailwind CSS 3.4 | Interface styling |
+| JavaScript | Vanilla JavaScript | Interactive components |
+| Storage | Cloudflare R2 | Cloud object storage |
+| Web Server | Apache | HTTP server and rewrite |
+| Local Development | XAMPP / Laragon | Local environment |
+| Deployment | InfinityFree | Public hosting |
+
+**Development Philosophy:**
+- Native PHP without heavy backend frameworks.
+- Modular MVC architecture.
+- Lightweight application structure.
+- Responsive user interface.
+- Centralized database management.
+- External object storage integration.
+
+---
+
+## 🏗️ Application Architecture
+
+EduCore menggunakan pendekatan MVC (Model-View-Controller) untuk memisahkan tanggung jawab aplikasi.
 
 ```text
-├── app/
-│   ├── config/              # Konfigurasi database, auth, profil sekolah & storage
-│   │   ├── auth.php         # Single-session token guardian & verifikasi login
-│   │   ├── database.php     # PDO connection engine & session auto-seeder
-│   │   ├── school.php       # Profil identitas sekolah & amanat kepala sekolah
-│   │   └── storage.php      # Integrasi Cloudflare R2 & fallback lokal
-│   ├── controllers/         # Controller MVC (Admin, Auth, Home, Teacher, Student, dll.)
-│   ├── models/              # Model data interaksi tabel
-│   ├── services/            # Service penyimpanan berkas (StorageService.php)
-│   └── views/               # Template antarmuka tampilan (Tailwind Dark Liquid Glass)
-│       ├── admin/           # Dashboard TU, CMS, Kenaikan Kelas, Master User
-│       ├── auth/            # Halaman login modern
-│       ├── home/            # Landing page publik, running ticker, 12 jurusan
-│       ├── layouts/         # Header, navbar, sidebar, modal, footer
-│       ├── print/           # Cetak buku rapor, kartu hasil studi, SKL
-│       ├── student/         # Portal belajar & jadwal siswa
-│       └── teacher/         # Presensi mandiri guru, 16 sesi KBM, buku nilai
-├── backups/
-│   └── smkn1takalar_db_export.sql  # Database master lengkap siap pakai
-├── bin/                     # Skrip utilitas CLI & portabel
-├── docs/
-│   └── screenshots/         # Dokumentasi tangkapan layar tampilan sistem
-├── public/                  # Web root direktori publik
-│   ├── assets/              # Aset CSS transisi, JS, font, dan logo sekolah
-│   ├── uploads/             # Direktori berkas unggahan lokal
-│   ├── .htaccess            # Konfigurasi Apache URL rewrite & security headers
-│   └── index.php            # Unified Front Controller & Application Router
-├── .gitignore               # Konfigurasi pengabaian berkas Git
-└── README.md                # Dokumentasi utama repositori
+          USER / BROWSER
+                 |
+                 v
+        PUBLIC FRONT CONTROLLER
+                 |
+                 v
+          APPLICATION ROUTER
+                 |
+                 v
+        +-------------------+
+        |     CONTROLLER    |
+        +-------------------+
+                 |
+          +------+------+
+          |             |
+          v             v
+       MODEL          SERVICE
+          |             |
+          v             v
+       DATABASE     CLOUD STORAGE
+          |
+          v
+       MYSQL DB
+
+          CONTROLLER
+               |
+               v
+             VIEW
+               |
+               v
+        USER INTERFACE
 ```
 
 ---
 
-## 📝 Lisensi & Hak Cipta
+## 📂 Project Structure
 
-Dikembangkan untuk kemajuan pendidikan vokasi di Indonesia.  
-Hak Cipta &copy; 2026 **UPT SMK Negeri 1 Takalar & EduCore Systems**. Seluruh hak cipta dilindungi undang-undang.
+```text
+Learning-Managament-System/
+│
+├── app/
+│   ├── config/
+│   │   ├── auth.php
+│   │   ├── database.php
+│   │   ├── school.php
+│   │   └── storage.php
+│   │
+│   ├── controllers/
+│   │   ├── AdminController.php
+│   │   ├── AuthController.php
+│   │   ├── HomeController.php
+│   │   ├── TeacherController.php
+│   │   └── StudentController.php
+│   │
+│   ├── models/
+│   ├── services/
+│   │   └── StorageService.php
+│   │
+│   └── views/
+│       ├── admin/
+│       ├── auth/
+│       ├── home/
+│       ├── layouts/
+│       ├── print/
+│       ├── student/
+│       └── teacher/
+│
+├── backups/
+│   └── smkn1takalar_db_export.sql
+│
+├── bin/
+│
+├── docs/
+│   └── screenshots/
+│
+├── public/
+│   ├── assets/
+│   ├── uploads/
+│   ├── .htaccess
+│   └── index.php
+│
+├── .gitignore
+└── README.md
+```
+
+---
+
+## 🚀 Installation Guide
+
+EduCore menyediakan dua metode instalasi: melalui GUI Setup Wizard atau konfigurasi manual.
+
+### System Requirements
+
+| Component | Minimum Requirement |
+|---|---|
+| PHP | 8.2+ |
+| MySQL | 8.0+ |
+| MariaDB | 10.4+ |
+| Web Server | Apache |
+| PHP Extensions | PDO, PDO MySQL, cURL, mbstring, OpenSSL |
+| Storage | Local storage / Cloudflare R2 |
+
+### Method 01 — Automatic Web Installer
+
+**Recommended for new installations.**
+
+**Step 1. Clone Repository**
+
+```bash
+git clone https://github.com/itsrezz-hub/Learning-Managament-System.git
+
+cd Learning-Managament-System
+```
+
+**Step 2. Start Development Server**
+
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+
+**Step 3. Open Browser**
+
+```text
+http://127.0.0.1:8000
+```
+
+Sistem akan mendeteksi instalasi baru dan mengarahkan pengguna menuju `install.php`.
+
+**Step 4. Complete Setup Wizard**
+
+Wizard instalasi menyediakan lima tahapan:
+
+1. **System Requirements** — Memeriksa versi PHP dan ekstensi yang dibutuhkan.
+2. **Database Configuration** — Mengatur host, port, username, password, dan database.
+3. **School Profile** — Mengisi identitas dan informasi institusi.
+4. **Super Admin Account** — Membuat akun administrator utama.
+5. **Installation Mode** — Memilih Sample Data atau Clean Slate.
+
+**Step 5. Initialize Installation**
+
+Klik tombol **Mulai Instalasi Sistem** untuk menjalankan proses instalasi, membuat konfigurasi lokal, menginisialisasi database, dan membuat installation lock.
+
+### Method 02 — Manual Database Installation
+
+Untuk developer yang ingin mengimpor database secara langsung.
+
+**Step 1. Create Database**
+
+```sql
+CREATE DATABASE db_lms_sekolah
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+**Step 2. Import Database**
+
+```bash
+mysql -u root -p db_lms_sekolah < backups/smkn1takalar_db_export.sql
+```
+
+**Step 3. Create Local Configuration**
+
+Buat file:
+
+```text
+app/config/config.local.php
+```
+
+Isi konfigurasi:
+
+```php
+<?php
+
+define('DB_HOST', '127.0.0.1');
+define('DB_PORT', '3306');
+define('DB_NAME', 'db_lms_sekolah');
+define('DB_USER', 'root');
+define('DB_PASS', '');
+```
+
+**Step 4. Create Installation Lock**
+
+Windows PowerShell:
+
+```powershell
+New-Item -ItemType File app/config/installed.lock
+```
+
+Linux / macOS:
+
+```bash
+touch app/config/installed.lock
+```
+
+**Step 5. Run Application**
+
+```bash
+php -S 127.0.0.1:8000 -t public
+```
+
+Buka:
+
+```text
+http://127.0.0.1:8000
+```
+
+---
+
+## 🌐 Live Deployment
+
+<p align="center">
+  <a href="http://edu-core-smkn-1-takalar.page.gd">
+    <img src="https://img.shields.io/badge/EDUCORE-LIVE_APPLICATION-2563EB?style=for-the-badge&logo=googlechrome&logoColor=white">
+  </a>
+</p>
+
+**Production URL:**
+
+http://edu-core-smkn-1-takalar.page.gd
+
+Platform telah di-deploy menggunakan layanan hosting InfinityFree.
+
+### Demo Account Information
+
+Untuk kebutuhan pengujian, gunakan akun demo yang disiapkan oleh administrator.
+
+| Role | Username | Password |
+|---|---|---|
+| Super Admin / TU | `admin@smkn1takalar.sch.id` | `password123` |
+| Teacher | `guru@smkn1takalar.sch.id` | `password123` |
+| Student | NISN akun demo | `password123` |
+
+> ⚠️ **Security Notice:** Kredensial di atas hanya untuk demonstrasi. Jangan gunakan password default untuk akun produksi. Pastikan akun demo dibatasi, data siswa dilindungi, dan kredensial diganti sebelum sistem digunakan secara operasional.
+
+---
+
+## 🧪 Development & Customization
+
+EduCore dirancang agar dapat dikembangkan lebih lanjut sesuai kebutuhan masing-masing institusi.
+
+Beberapa area pengembangan yang dapat dilakukan:
+
+- Penambahan modul akademik.
+- Integrasi sistem PPDB.
+- Pengembangan dashboard statistik.
+- Integrasi notifikasi WhatsApp.
+- Pengembangan API akademik.
+- Integrasi sistem pembayaran sekolah.
+- Pengembangan mobile application.
+- Integrasi sistem sertifikasi kompetensi.
+- Pengembangan laporan dan analitik pendidikan.
+
+---
+
+## 🔒 Data Privacy & Deployment Checklist
+
+Sebelum melakukan deployment publik atau distribusi repositori:
+
+- [ ] Hapus atau anonimisasi data pribadi siswa.
+- [ ] Jangan mengunggah NISN, nomor telepon, dan informasi sensitif.
+- [ ] Jangan menyimpan password produksi dalam repository.
+- [ ] Pastikan file konfigurasi lokal masuk `.gitignore`.
+- [ ] Batasi akses database dan backup SQL.
+- [ ] Periksa izin akses file dan direktori.
+- [ ] Gunakan HTTPS pada domain produksi.
+- [ ] Nonaktifkan installer setelah instalasi selesai.
+- [ ] Ganti seluruh kredensial akun demonstrasi.
+- [ ] Uji keamanan autentikasi dan otorisasi setiap role.
+
+---
+
+## 🗺️ Project Roadmap
+
+Pengembangan EduCore dapat diarahkan pada beberapa tahap berikut.
+
+| Module | Development Direction |
+|---|---|
+| Academic System | Advanced academic analytics |
+| Learning Management | Interactive learning tools |
+| Teacher Portal | Teaching activity reporting |
+| Student Portal | Improved learning experience |
+| Parent Portal | Integrated notifications |
+| Infrastructure | Improved cloud deployment |
+| Mobile | Progressive Web App |
+| Integration | External academic APIs |
+
+---
+
+## 🤝 Contributing
+
+Kontribusi pengembangan sangat terbuka untuk membantu meningkatkan kualitas EduCore.
+
+Developer yang ingin berkontribusi dapat mengikuti alur berikut:
+
+1. Fork repository.
+2. Buat branch pengembangan baru.
+3. Implementasikan perubahan.
+4. Lakukan pengujian.
+5. Submit Pull Request.
+
+```bash
+git checkout -b feature/new-module
+
+git add .
+
+git commit -m "feat: add new academic module"
+
+git push origin feature/new-module
+```
+
+---
+
+## 📄 License & Copyright
+
+**EduCore LMS — School Digital Ecosystem**
+
+Dikembangkan untuk mendukung transformasi digital pendidikan vokasi di Indonesia.
+
+Copyright © 2026 EduCore Systems Development.
+
+Seluruh hak cipta dilindungi undang-undang.
+
+Ketentuan penggunaan, distribusi, dan modifikasi mengikuti lisensi yang ditetapkan oleh pemilik repositori.
+
+---
+
+<p align="center">
+  <strong>EDUCORE LMS</strong>
+  <br>
+  <sub>Empowering Education Through Integrated Technology.</sub>
+  <br><br>
+  <a href="http://edu-core-smkn-1-takalar.page.gd">Live Application</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/itsrezz-hub/Learning-Managament-System">GitHub Repository</a>
+  <br><br>
+  <sub>Built for the Future of Vocational Education 🇮🇩</sub>
+</p>
