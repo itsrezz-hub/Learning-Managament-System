@@ -131,18 +131,20 @@ Masuk sebagai **Admin** ke dashboard, lalu buka menu **Konsentrasi Keahlian / Ro
 │   ├── assets/              # CSS, JS, Gambar, Logo Sekolah
 │   ├── uploads/             # Berkas tugas dan jobsheet siswa
 │   ├── presentation.html    # Slide deck presentasi interaktif (10 Slide)
+│   ├── install.php          # Interactive Setup & Installation Wizard (Zero-Code)
 │   ├── index.php            # Front Controller & Unified Router
 │   └── .htaccess            # Aturan rewrite Apache / LiteSpeed
 ├── database_lms_smkn1takalar.sql # Dump SQL sampel riil (20 tabel aktif)
 ├── DEPLOYMENT_GUIDE_SMKN1_TAKALAR.md # Panduan instalasi Ubuntu Nginx & cPanel
 ├── KREDENSIAL_AKUN_SMKN1_TAKALAR.md  # Kredensial pengujian seluruh role
 ├── PITCH_DECK_LMS_SMKN1_TAKALAR.md   # Slide presentasi Marp / PowerPoint Ready
+├── install.php              # Root installer forwarder
 └── README.md
 ```
 
 ---
 
-## 🚀 Panduan Instalasi Lokal (Quick Start)
+## 🚀 Panduan Instalasi Cepat (Quick Start)
 
 ### 1. Prasyarat Sistem
 * **PHP:** Versi 8.2 atau lebih baru (ekstensi aktif: `pdo_mysql`, `mbstring`, `curl`, `gd`, `zip`).
@@ -155,19 +157,46 @@ git clone https://github.com/itsrezz-hub/Learning-Managament-System.git
 cd Learning-Managament-System
 ```
 
-### 3. Buat Database & Restore Data Awal
-Buat database baru di MySQL / phpMyAdmin:
-```sql
-CREATE DATABASE db_lms_sekolah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-```
+---
 
-Jalankan pemulihan data instan via CLI:
-```bash
-php bin/restore_database.php
-```
-*(Atau impor berkas `database_lms_smkn1takalar.sql` langsung via menu Import phpMyAdmin).*
+### 🌟 Metode A: Menggunakan Interactive Setup Wizard (Paling Mudah — Tanpa Koding)
+*Dirancang khusus untuk pengguna baru agar tidak perlu menyentuh kode program sama sekali.*
 
-### 4. Konfigurasi Database (Jika Berbeda dari Default)
+1. Jalankan server lokal:
+   ```bash
+   php -S 127.0.0.1:8000 -t public
+   ```
+2. Buka peramban dan akses: **`http://127.0.0.1:8000`**
+3. Anda akan **otomatis disambut oleh Setup Wizard (`/install.php`)**:
+   * **Langkah 1:** Pemeriksaan otomatis kesiapan modul PHP & izin tulis folder.
+   * **Langkah 2:** Masukkan host, username, dan password MySQL Anda (dilengkapi tombol *Uji Koneksi*).
+   * **Langkah 3:** Masukkan identitas sekolah Anda sendiri (Nama Sekolah, NPSN, Akreditasi, Kepala Sekolah).
+   * **Langkah 4:** Tentukan username & password akun Administrator Tata Usaha (TU) Anda.
+   * **Langkah 5:** Pilih mode data: pasang dataset sampel atau mulai bersih.
+4. Klik **"Mulai Instalasi Sekarang"** — Sistem akan membuat database, migrasi tabel, dan mengonfigurasi aplikasi secara otomatis 100%!
+
+---
+
+### ⚙️ Metode B: Instalasi Manual via CLI (Untuk Administrator Berpengalaman)
+
+1. Buat database di MySQL:
+   ```sql
+   CREATE DATABASE db_lms_sekolah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
+2. Jalankan pemulihan data instan via CLI:
+   ```bash
+   php bin/restore_database.php
+   ```
+3. Konfigurasikan file `app/config/config.local.php`:
+   ```php
+   <?php
+   define('DB_HOST', '127.0.0.1');
+   define('DB_PORT', '3306');
+   define('DB_NAME', 'db_lms_sekolah');
+   define('DB_USER', 'root');
+   define('DB_PASS', '');
+   ```
+4. Buat file `app/config/installed.lock` dan jalankan server `php -S 127.0.0.1:8000 -t public`.
 Jika menggunakan username/password MySQL selain `root` tanpa password, buat berkas `app/config/config.local.php`:
 ```php
 <?php

@@ -6,6 +6,15 @@ define('APP_INIT', true);
 
 $appPath = is_dir(__DIR__ . '/../app') ? __DIR__ . '/../app' : (is_dir(__DIR__ . '/app') ? __DIR__ . '/app' : __DIR__);
 
+// Auto-detect fresh installation for new users
+if (!file_exists($appPath . '/config/installed.lock') && file_exists(__DIR__ . '/install.php')) {
+    $reqUri = $_SERVER['REQUEST_URI'] ?? '';
+    if (!str_contains($reqUri, 'install.php') && !str_contains($reqUri, 'assets/')) {
+        header('Location: install.php');
+        exit;
+    }
+}
+
 require_once $appPath . '/config/database.php';
 require_once $appPath . '/config/auth.php';
 require_once $appPath . '/config/school.php';
