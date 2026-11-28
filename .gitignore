@@ -23,5 +23,6 @@ app/config/config.local.php
 app/config/installed.lock
 .env
 
-# System Logs
+# System Logs & Local DB
 *.log
+*.sqlite

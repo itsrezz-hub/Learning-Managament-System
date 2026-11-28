@@ -967,7 +967,13 @@
                         <!-- Cover Image / Fallback Header -->
                         <div class="relative w-full h-48 bg-slate-900/80 overflow-hidden border-b border-white/10">
                             <?php if (!empty($p['cover_image_url'])): ?>
-                                <img src="<?= htmlspecialchars($p['cover_image_url']) ?>" alt="<?= htmlspecialchars($p['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                                <img src="<?= htmlspecialchars($p['cover_image_url']) ?>" alt="<?= htmlspecialchars($p['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.classList.add('hidden'); if(this.nextElementSibling) this.nextElementSibling.classList.remove('hidden');">
+                                <div class="hidden w-full h-full bg-gradient-to-br from-brand-900/50 via-slate-900 to-indigo-950/60 flex flex-col items-center justify-center p-6 text-center space-y-2">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-takalarGold-400 shadow-inner">
+                                        <i data-lucide="<?= $p['category'] === 'ANNOUNCEMENT' ? 'bell' : ($p['category'] === 'AGENDA' ? 'calendar' : 'newspaper') ?>" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Portal Informasi SMKN 1 Takalar</span>
+                                </div>
                             <?php else: ?>
                                 <div class="w-full h-full bg-gradient-to-br from-brand-900/50 via-slate-900 to-indigo-950/60 flex flex-col items-center justify-center p-6 text-center space-y-2">
                                     <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-takalarGold-400 shadow-inner">
@@ -1381,6 +1387,7 @@
             const coverContainer = document.getElementById('news-modal-cover-container');
             const coverImg = document.getElementById('news-modal-cover-img');
             if (post.cover_image_url) {
+                coverImg.onerror = () => coverContainer.classList.add('hidden');
                 coverImg.src = post.cover_image_url;
                 coverContainer.classList.remove('hidden');
             } else {
