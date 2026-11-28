@@ -51,11 +51,11 @@ $roleBadges = [
                         <span>Dashboard Siswa</span>
                     </a>
                     <a href="index.php?page=student_courses" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'student_courses' || $currentPage === 'course_detail') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
-                        <i data-lucide="book-open-check" class="w-4 h-4 <?= ($currentPage === 'student_courses' || $currentPage === 'course_detail') ? 'text-sky-300' : 'text-slate-400' ?>"></i>
+                        <i data-lucide="book-open-check" class="w-4 h-4 <?= ($currentPage === 'student_courses' || $currentPage === 'course_detail') ? 'text-sky-300' : 'text-indigo-400' ?>"></i>
                         <span>Mata Pelajaran & 16 Sesi</span>
                     </a>
                     <a href="index.php?page=student_dashboard#tasks" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5 transition-all">
-                        <i data-lucide="check-square" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="check-square" class="w-4 h-4 text-amber-400"></i>
                         <span>Tugas & Praktikum</span>
                     </a>
                     <a href="index.php?page=print_report&student_id=1" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-400 hover:bg-emerald-500/10 border border-transparent hover:border-emerald-400/30 transition-all mt-1">
@@ -89,7 +89,7 @@ $roleBadges = [
                         <span>Gradebook & Penilaian</span>
                     </a>
                     <a href="index.php?page=teacher_contract" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'teacher_contract') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
-                        <i data-lucide="sliders" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="sliders" class="w-4 h-4 text-amber-400"></i>
                         <span>Kontrak Bobot Nilai</span>
                     </a>
                     <a href="index.php?page=teacher_homeroom_reports" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'teacher_homeroom_reports') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
@@ -111,15 +111,15 @@ $roleBadges = [
                         <span>Sesi & Semester Aktif</span>
                     </a>
                     <a href="index.php?page=admin_classes" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'admin_classes' || $currentPage === 'admin_class_detail') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
-                        <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="layers" class="w-4 h-4 text-indigo-400"></i>
                         <span>Kelola Kelas & Rombel</span>
                     </a>
                     <a href="index.php?page=admin_courses" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'admin_courses') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
-                        <i data-lucide="book-open" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="book-open" class="w-4 h-4 text-cyan-400"></i>
                         <span>Mata Pelajaran & Guru</span>
                     </a>
                     <a href="index.php?page=admin_users" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'admin_users') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
-                        <i data-lucide="users" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="users" class="w-4 h-4 text-amber-400"></i>
                         <span>Master Akun Sekolah</span>
                     </a>
                     <a href="index.php?page=admin_promotion" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all <?= ($currentPage === 'admin_promotion') ? 'bg-brand-600/30 text-sky-300 border border-brand-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]' : 'text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5' ?>">
@@ -141,11 +141,11 @@ $roleBadges = [
                         <span>Dashboard Monitoring</span>
                     </a>
                     <a href="index.php?page=parent_dashboard#grades" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5 transition-all">
-                        <i data-lucide="file-text" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="file-text" class="w-4 h-4 text-indigo-400"></i>
                         <span>Rincian Nilai Anak</span>
                     </a>
                     <a href="index.php?page=parent_dashboard#invoices" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white hover:translate-x-0.5 transition-all">
-                        <i data-lucide="credit-card" class="w-4 h-4 text-slate-400"></i>
+                        <i data-lucide="credit-card" class="w-4 h-4 text-amber-400"></i>
                         <span>Status Pembayaran SPP</span>
                     </a>
                     <a href="index.php?page=print_report&student_id=2" target="_blank" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-emerald-400 hover:bg-emerald-500/10 border border-transparent hover:border-emerald-400/30 transition-all mt-1">
@@ -181,8 +181,8 @@ $roleBadges = [
                     </span>
                 </div>
             </div>
-            <a href="index.php?action=logout" title="Keluar Akun" class="btn-press text-slate-400 hover:text-rose-400 p-2 rounded-xl hover:bg-rose-500/10 transition-colors">
-                <i data-lucide="log-out" class="w-4 h-4"></i>
+            <a href="index.php?action=logout" title="Keluar Akun" class="btn-press text-rose-400 hover:text-rose-300 p-2 rounded-xl hover:bg-rose-500/15 transition-colors border border-rose-500/20">
+                <i data-lucide="log-out" class="w-4 h-4 text-rose-400"></i>
             </a>
         </div>
     </div>

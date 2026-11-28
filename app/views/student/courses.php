@@ -81,75 +81,75 @@ require_once __DIR__ . '/../layouts/header.php';
             <!-- Grid Mata Pelajaran Siswa -->
             <div id="courses-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 <?php if (empty($enrolledCourses)): ?>
-                    <div class="col-span-full p-12 text-center bg-white rounded-2xl border border-dashed border-slate-300 space-y-2">
-                        <i data-lucide="book-x" class="w-10 h-10 text-slate-400 mx-auto"></i>
-                        <h4 class="font-bold text-sm text-slate-700">Belum Ada Mata Pelajaran yang Terdaftar</h4>
-                        <p class="text-xs text-slate-400">Silakan hubungi bagian Tata Usaha atau Wali Kelas Anda untuk pengecekan jadwal kurikulum.</p>
+                    <div class="col-span-full p-12 text-center liquid-glass-dark rounded-3xl border border-dashed border-white/20 space-y-3">
+                        <i data-lucide="book-x" class="w-10 h-10 text-sky-400 mx-auto"></i>
+                        <h4 class="font-bold text-sm text-white">Belum Ada Mata Pelajaran yang Terdaftar</h4>
+                        <p class="text-xs text-slate-300">Silakan hubungi bagian Tata Usaha atau Wali Kelas Anda untuk pengecekan jadwal kurikulum.</p>
                     </div>
                 <?php else: ?>
                     <?php foreach ($enrolledCourses as $c): ?>
-                        <div class="course-card card-bento p-6 rounded-xl flex flex-col justify-between"
+                        <div class="course-card card-bento p-6 rounded-3xl flex flex-col justify-between border border-white/12 hover:border-sky-400/40 transition-all shadow-xl"
                              data-title="<?= htmlspecialchars(strtolower($c['course_name'])) ?>"
                              data-code="<?= htmlspecialchars(strtolower($c['course_code'])) ?>"
                              data-teacher="<?= htmlspecialchars(strtolower($c['teacher_name'])) ?>"
                              data-day="<?= htmlspecialchars($c['schedule_day']) ?>">
                             
-                            <div class="space-y-3">
+                            <div class="space-y-3.5">
                                 <!-- Top Badges -->
                                 <div class="flex items-center justify-between gap-2">
-                                    <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-brand-50 text-brand-800 border border-brand-200">
+                                    <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-takalarGold-400 border border-white/15 shadow-2xs">
                                         <?= htmlspecialchars($c['course_code'] ?: 'MAPEL') ?>
                                     </span>
-                                    <span class="inline-flex items-center gap-1 font-mono text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                                        <i data-lucide="calendar" class="w-3 h-3 text-emerald-600"></i>
+                                    <span class="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold text-emerald-300 bg-emerald-500/20 px-2.5 py-1 rounded-lg border border-emerald-400/30">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400"></i>
                                         <?= htmlspecialchars($c['schedule_day']) ?>
                                     </span>
                                 </div>
 
                                 <!-- Course Title -->
                                 <div>
-                                    <h3 class="font-black text-base text-slate-900 leading-snug hover:text-brand-700 transition-colors">
+                                    <h3 class="font-black text-base text-white leading-snug hover:text-sky-300 transition-colors">
                                         <a href="index.php?page=course_detail&id=<?= $c['id'] ?>">
                                             <?= htmlspecialchars($c['course_name']) ?>
                                         </a>
                                     </h3>
-                                    <p class="text-xs text-slate-500 leading-relaxed mt-1 line-clamp-2">
+                                    <p class="text-xs text-slate-300 leading-relaxed mt-1.5 line-clamp-2">
                                         <?= htmlspecialchars($c['description'] ?: 'Mata pelajaran kejuruan Kurikulum Merdeka UPT SMK Negeri 1 Takalar dengan capaian pembelajaran terstruktur.') ?>
                                     </p>
                                 </div>
 
-                                <!-- Teacher Info Pill -->
-                                <div class="p-3 rounded-lg bg-slate-50/80 border border-slate-200/70 flex items-center gap-3">
-                                    <div class="w-8 h-8 rounded-lg bg-brand-800 text-takalarGold-400 font-black text-xs flex items-center justify-center shrink-0 border border-brand-700 shadow-crisp">
+                                <!-- Teacher Info Pill (Dark Liquid Glass Container) -->
+                                <div class="p-3.5 rounded-2xl bg-white/[0.05] border border-white/10 flex items-center gap-3 backdrop-blur-md">
+                                    <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-900 via-brand-800 to-sky-700 text-takalarGold-400 font-black text-xs flex items-center justify-center shrink-0 border border-white/20 shadow-crisp">
                                         <?= strtoupper(substr(preg_replace('/^(Drs\.|Dr\.|Hj\.|H\.|Ir\.)\s*/i', '', $c['teacher_name']), 0, 1)) ?>
                                     </div>
                                     <div class="min-w-0">
-                                        <p class="text-xs font-bold text-slate-900 truncate leading-none"><?= htmlspecialchars($c['teacher_name']) ?></p>
-                                        <p class="text-[10px] text-slate-400 font-mono mt-0.5 truncate">NIP: <?= htmlspecialchars($c['teacher_nip'] ?: '-') ?></p>
+                                        <p class="text-xs font-bold text-white truncate leading-none"><?= htmlspecialchars($c['teacher_name']) ?></p>
+                                        <p class="text-[10px] text-slate-300 font-mono mt-1 truncate">NIP: <?= htmlspecialchars($c['teacher_nip'] ?: '-') ?></p>
                                     </div>
                                 </div>
 
                                 <!-- Schedule & Room Details -->
-                                <div class="grid grid-cols-2 gap-2 text-[11px] font-mono text-slate-600 pt-1">
+                                <div class="grid grid-cols-2 gap-2 text-[11px] font-mono text-slate-300 pt-1">
                                     <div class="flex items-center gap-1.5">
-                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i>
                                         <span><?= substr($c['start_time'] ?? '08:00', 0, 5) ?> - <?= substr($c['end_time'] ?? '10:00', 0, 5) ?></span>
                                     </div>
                                     <div class="flex items-center gap-1.5 truncate">
-                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                                         <span class="truncate"><?= htmlspecialchars($c['room'] ?: 'Ruang Teori') ?></span>
                                     </div>
                                 </div>
                             </div>
 
                             <!-- Bottom CTA -->
-                            <div class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                                <span class="text-[11px] font-bold text-slate-400 flex items-center gap-1.5">
-                                    <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-600"></i>
+                            <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                                <span class="text-[11px] font-bold text-slate-300 flex items-center gap-1.5">
+                                    <i data-lucide="layers" class="w-3.5 h-3.5 text-sky-400"></i>
                                     <span>16 Pertemuan</span>
                                 </span>
                                 
-                                <a href="index.php?page=course_detail&id=<?= $c['id'] ?>" class="btn-press px-4 py-2 bg-brand-800 hover:bg-brand-900 text-white rounded-lg text-xs font-black shadow-ambient flex items-center gap-1.5 border border-brand-700">
+                                <a href="index.php?page=course_detail&id=<?= $c['id'] ?>" class="btn-press px-4 py-2.5 bg-gradient-to-r from-brand-600 via-indigo-600 to-sky-500 hover:from-brand-500 hover:to-sky-400 text-white rounded-xl text-xs font-black shadow-[0_10px_25px_-5px_rgba(37,99,235,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] flex items-center gap-2 border border-white/20 transition-all">
                                     <span>Buka 16 Pertemuan</span>
                                     <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                                 </a>
@@ -161,13 +161,14 @@ require_once __DIR__ . '/../layouts/header.php';
             </div>
 
             <!-- No Search Results Warning -->
-            <div id="no-search-results" class="hidden p-12 text-center bg-white rounded-2xl border border-dashed border-slate-300 space-y-2">
-                <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto"></i>
-                <h4 class="font-bold text-sm text-slate-700">Tidak Ada Mata Pelajaran yang Cocok</h4>
-                <p class="text-xs text-slate-400">Silakan periksa kata kunci pencarian atau ubah pilihan filter hari Anda.</p>
-                <button onclick="resetCourseFilters()" class="btn-press mt-2 px-3.5 py-1.5 rounded-lg bg-brand-50 text-brand-800 text-xs font-bold border border-brand-200">
+            <div id="no-search-results" class="hidden p-12 text-center liquid-glass-dark rounded-3xl border border-dashed border-white/20 space-y-3">
+                <i data-lucide="search-x" class="w-10 h-10 text-sky-400 mx-auto"></i>
+                <h4 class="font-bold text-sm text-white">Tidak Ada Mata Pelajaran yang Cocok</h4>
+                <p class="text-xs text-slate-300">Silakan periksa kata kunci pencarian atau ubah pilihan filter hari Anda.</p>
+                <button onclick="resetCourseFilters()" class="btn-press mt-2 px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold border border-white/20">
                     Reset Filter
                 </button>
+            </div>
             </div>
 
         </main>

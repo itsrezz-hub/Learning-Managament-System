@@ -73,13 +73,13 @@ require_once __DIR__ . '/../layouts/header.php';
                 <!-- Card 1: Attendance Rate -->
                 <div class="card-bento rounded-3xl p-6 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">Presensi Hadir</span>
-                        <h3 class="text-3xl font-black text-slate-900 mt-0.5 font-mono"><?= $stats['attendance_rate'] ?>%</h3>
-                        <p class="text-[11px] text-emerald-600 font-bold mt-1 flex items-center gap-1">
+                        <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest block font-mono">Presensi Hadir</span>
+                        <h3 class="text-3xl font-black text-white mt-0.5 font-mono"><?= $stats['attendance_rate'] ?>%</h3>
+                        <p class="text-[11px] text-emerald-400 font-bold mt-1 flex items-center gap-1">
                             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Verifikasi Guru Sah
                         </p>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 text-emerald-700 flex items-center justify-center shrink-0 border border-emerald-400/30 shadow-inner">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 border border-emerald-400/30 shadow-inner">
                         <i data-lucide="user-check" class="w-6 h-6"></i>
                     </div>
                 </div>
@@ -87,11 +87,11 @@ require_once __DIR__ . '/../layouts/header.php';
                 <!-- Card 2: Tasks Progress -->
                 <div class="card-bento rounded-3xl p-6 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">Penyelesaian Tugas</span>
-                        <h3 class="text-3xl font-black text-brand-700 mt-0.5 font-mono"><?= $stats['task_progress'] ?>%</h3>
-                        <p class="text-[11px] text-slate-500 font-medium mt-1">7 dari 10 tugas tuntas</p>
+                        <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest block font-mono">Penyelesaian Tugas</span>
+                        <h3 class="text-3xl font-black text-sky-400 mt-0.5 font-mono"><?= $stats['task_progress'] ?>%</h3>
+                        <p class="text-[11px] text-slate-300 font-medium mt-1">7 dari 10 tugas tuntas</p>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-brand-500/10 text-brand-700 flex items-center justify-center shrink-0 border border-brand-400/30 shadow-inner">
+                    <div class="w-12 h-12 rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 border border-sky-400/30 shadow-inner">
                         <i data-lucide="check-circle-2" class="w-6 h-6"></i>
                     </div>
                 </div>
@@ -99,11 +99,11 @@ require_once __DIR__ . '/../layouts/header.php';
                 <!-- Card 3: Grade Average -->
                 <div class="card-bento rounded-3xl p-6 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">Indeks Prestasi</span>
-                        <h3 class="text-3xl font-black text-takalarGold-600 mt-0.5 font-mono"><?= $stats['average_score'] ?></h3>
-                        <p class="text-[11px] text-emerald-600 font-bold mt-1">Predikat A (Sangat Baik)</p>
+                        <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest block font-mono">Indeks Prestasi</span>
+                        <h3 class="text-3xl font-black text-takalarGold-400 mt-0.5 font-mono"><?= $stats['average_score'] ?></h3>
+                        <p class="text-[11px] text-emerald-400 font-bold mt-1">Predikat A (Sangat Baik)</p>
                     </div>
-                    <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-takalarGold-600 flex items-center justify-center shrink-0 border border-amber-400/30 shadow-inner">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-takalarGold-400 flex items-center justify-center shrink-0 border border-amber-400/30 shadow-inner">
                         <i data-lucide="award" class="w-6 h-6"></i>
                     </div>
                 </div>
@@ -111,16 +111,16 @@ require_once __DIR__ . '/../layouts/header.php';
                 <!-- Card 4: Circular Gauge / Total Semester Progress -->
                 <div class="card-bento rounded-3xl p-6 flex items-center justify-between">
                     <div>
-                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block font-mono">Progres Semester</span>
-                        <h3 class="text-3xl font-black text-slate-900 mt-0.5 font-mono"><?= $stats['total_progress'] ?>%</h3>
-                        <p class="text-[11px] text-slate-500 font-medium mt-1">Menuju Ujian PAS</p>
+                        <span class="text-[10px] font-bold text-slate-300 uppercase tracking-widest block font-mono">Progres Semester</span>
+                        <h3 class="text-3xl font-black text-white mt-0.5 font-mono"><?= $stats['total_progress'] ?>%</h3>
+                        <p class="text-[11px] text-slate-300 font-medium mt-1">Menuju Ujian PAS</p>
                     </div>
                     <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
                         <svg class="w-14 h-14 transform -rotate-90">
-                            <circle cx="28" cy="28" r="22" stroke="#e2e8f0" stroke-width="4.5" fill="none" />
-                            <circle cx="28" cy="28" r="22" stroke="#005bb5" stroke-width="4.5" fill="none" stroke-dasharray="138" stroke-dashoffset="<?= 138 - (138 * $stats['total_progress'] / 100) ?>" stroke-linecap="round" />
+                            <circle cx="28" cy="28" r="22" stroke="rgba(255,255,255,0.12)" stroke-width="4.5" fill="none" />
+                            <circle cx="28" cy="28" r="22" stroke="#38bdf8" stroke-width="4.5" fill="none" stroke-dasharray="138" stroke-dashoffset="<?= 138 - (138 * $stats['total_progress'] / 100) ?>" stroke-linecap="round" />
                         </svg>
-                        <span class="absolute text-xs font-mono font-bold text-slate-800"><?= $stats['total_progress'] ?>%</span>
+                        <span class="absolute text-xs font-mono font-bold text-white"><?= $stats['total_progress'] ?>%</span>
                     </div>
                 </div>
             </div>
@@ -133,16 +133,16 @@ require_once __DIR__ . '/../layouts/header.php';
 
                     <!-- Daftar Mata Pelajaran Kelas (Frosted Liquid Glass Container) -->
                     <div class="card-bento rounded-3xl p-6 sm:p-7 space-y-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/60">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] font-bold bg-brand-500/10 text-brand-800 border border-brand-400/30">
-                                        <i data-lucide="book-marked" class="w-3 h-3 text-brand-600"></i>
+                                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-mono text-[10px] font-bold bg-brand-500/20 text-sky-300 border border-brand-400/30">
+                                        <i data-lucide="book-marked" class="w-3 h-3 text-sky-400"></i>
                                         Kurikulum Merdeka SMK
                                     </span>
-                                    <span class="text-xs text-slate-400">&bull; Rombel <?= htmlspecialchars($className) ?></span>
+                                    <span class="text-xs text-slate-300 font-mono">&bull; Rombel <?= htmlspecialchars($className) ?></span>
                                 </div>
-                                <h3 class="text-base sm:text-lg font-black text-slate-900 tracking-tight mt-1">Mata Pelajaran & 16 Pertemuan Akademik</h3>
+                                <h3 class="text-base sm:text-lg font-black text-white tracking-tight mt-1">Mata Pelajaran & 16 Pertemuan Akademik</h3>
                             </div>
                             <a href="index.php?page=student_courses" class="btn-press inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white rounded-2xl text-xs font-bold transition-all shadow-crisp self-start sm:self-auto border border-white/20">
                                 <span>Lihat Semua (<?= count($enrolledCourses) ?> Mapel)</span>
@@ -151,7 +151,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         </div>
 
                         <?php if (empty($enrolledCourses)): ?>
-                            <div class="text-center py-8 text-slate-500 text-xs">
+                            <div class="text-center py-8 text-slate-400 text-xs">
                                 Belum ada mata pelajaran yang dijadwalkan untuk kelas ini. Hubungi Admin Tata Usaha.
                             </div>
                         <?php else: ?>
@@ -163,7 +163,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                                 <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-white/10 border border-white/15 text-takalarGold-400 shadow-2xs">
                                                     <?= htmlspecialchars($c['course_code']) ?>
                                                 </span>
-                                                <span class="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
+                                                <span class="text-[10px] font-semibold text-slate-300 flex items-center gap-1 font-mono">
                                                     <i data-lucide="calendar" class="w-3 h-3 text-sky-400"></i>
                                                     <?= htmlspecialchars($c['schedule_day'] ?? 'Senin') ?>
                                                 </span>
@@ -171,14 +171,14 @@ require_once __DIR__ . '/../layouts/header.php';
                                             <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-sky-300 transition-colors line-clamp-1">
                                                 <?= htmlspecialchars($c['course_name']) ?>
                                             </h4>
-                                            <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
-                                                <i data-lucide="user-check" class="w-3 h-3 text-slate-400"></i>
+                                            <p class="text-[11px] text-slate-300 flex items-center gap-1.5 font-mono">
+                                                <i data-lucide="user-check" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                                                 <span class="truncate"><?= htmlspecialchars($c['teacher_name'] ?? 'Guru Pengampu') ?></span>
                                             </p>
                                         </div>
 
                                         <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
-                                            <span class="font-mono text-[10px] text-slate-400">
+                                            <span class="font-mono text-[10px] text-slate-300">
                                                 <?= htmlspecialchars($c['start_time'] ? substr($c['start_time'], 0, 5) : '08:00') ?> - <?= htmlspecialchars($c['end_time'] ? substr($c['end_time'], 0, 5) : '10:00') ?> WITA
                                             </span>
                                             <a href="index.php?page=course_detail&id=<?= $c['id'] ?>" class="font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
@@ -194,22 +194,22 @@ require_once __DIR__ . '/../layouts/header.php';
 
                     <!-- Upcoming Tasks & Assignments (Frosted Liquid Glass To-Do List) -->
                     <div id="tasks" class="card-bento rounded-3xl p-6 sm:p-7 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200/60">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                             <div>
                                 <div class="flex items-center gap-2">
-                                    <h3 class="text-base font-bold text-slate-900">Daftar Tugas & Praktikum (To-do List)</h3>
-                                    <span id="student-task-count-badge" class="text-xs font-semibold bg-white/80 text-slate-600 px-3 py-0.5 rounded-full border border-slate-200/80 shadow-2xs">
+                                    <h3 class="text-base font-bold text-white">Daftar Tugas & Praktikum (To-do List)</h3>
+                                    <span id="student-task-count-badge" class="text-xs font-semibold bg-white/10 text-sky-300 px-3 py-0.5 rounded-full border border-white/15 shadow-2xs">
                                         Menampilkan <?= count($upcomingTasks) ?> tugas
                                     </span>
                                 </div>
-                                <p class="text-xs text-slate-500 mt-0.5">Selesaikan penugasan sebelum batas tenggat waktu untuk penilaian maksimal</p>
+                                <p class="text-xs text-slate-300 mt-0.5">Selesaikan penugasan sebelum batas tenggat waktu untuk penilaian maksimal</p>
                             </div>
                         </div>
 
                         <!-- Search Bar & Multi-Type Filters for Tasks (Dark Liquid Glass) -->
                         <div class="flex flex-wrap items-center gap-2.5 pt-1">
                             <div class="relative flex-1 min-w-[200px]">
-                                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <i data-lucide="search" class="w-4 h-4 text-sky-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
                                 <input type="text" id="student-task-search" oninput="filterStudentTasks()" placeholder="Cari judul tugas atau mata pelajaran..." class="w-full pl-9 pr-8 py-2.5 bg-white/[0.06] border border-white/15 rounded-2xl text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 transition-all backdrop-blur-md">
                                 <button id="student-task-search-clear" onclick="clearStudentTaskSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10">
                                     <i data-lucide="x" class="w-3.5 h-3.5"></i>
@@ -243,14 +243,14 @@ require_once __DIR__ . '/../layouts/header.php';
                                     data-status="<?= htmlspecialchars($statusVal) ?>">
                                     <div class="space-y-1">
                                         <div class="flex items-center gap-2">
-                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold <?= $task['category'] === 'TASK' ? 'bg-sky-100 text-sky-700 border border-sky-200' : 'bg-purple-100 text-purple-700 border border-purple-200' ?>">
+                                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold <?= $task['category'] === 'TASK' ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : 'bg-purple-500/20 text-purple-300 border border-purple-400/30' ?>">
                                                 <?= $task['category'] === 'TASK' ? 'Tugas Praktikum' : 'Kuis Online' ?>
                                             </span>
-                                            <span class="text-xs text-slate-500 font-medium"><?= htmlspecialchars($task['course_name']) ?></span>
+                                            <span class="text-xs text-slate-300 font-medium"><?= htmlspecialchars($task['course_name']) ?></span>
                                         </div>
-                                        <h4 class="text-sm font-bold text-slate-900"><?= htmlspecialchars($task['title']) ?></h4>
-                                        <p class="text-xs text-slate-500 flex items-center gap-1.5">
-                                            <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+                                        <h4 class="text-sm font-bold text-white"><?= htmlspecialchars($task['title']) ?></h4>
+                                        <p class="text-xs text-slate-300 flex items-center gap-1.5 font-mono">
+                                            <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i>
                                             <span>Tenggat: <?= date('d M Y, H:i', strtotime($task['due_date'])) ?> WIB</span>
                                         </p>
                                     </div>
@@ -258,12 +258,12 @@ require_once __DIR__ . '/../layouts/header.php';
                                     <div class="flex items-center gap-3">
                                         <?php if ($task['submission_status'] === 'GRADED'): ?>
                                             <div class="text-right">
-                                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-200 shadow-2xs">
+                                                <span class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30 shadow-2xs font-mono">
                                                     Dinilai: <?= $task['score'] ?> / <?= $task['max_score'] ?>
                                                 </span>
                                             </div>
                                         <?php elseif ($task['submission_status'] === 'SUBMITTED'): ?>
-                                            <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold border border-amber-200 shadow-2xs">
+                                            <span class="inline-block px-3 py-1 rounded-full bg-amber-500/20 text-takalarGold-300 text-xs font-bold border border-amber-400/30 shadow-2xs">
                                                 Menunggu Penilaian
                                             </span>
                                         <?php else: ?>
@@ -277,13 +277,13 @@ require_once __DIR__ . '/../layouts/header.php';
                             <?php endforeach; ?>
 
                             <!-- Empty Search Results Card -->
-                            <div id="student-task-no-results" class="hidden p-8 rounded-2xl border border-dashed border-slate-200 text-center space-y-2 bg-white/40 backdrop-blur-md">
-                                <div class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mx-auto">
+                            <div id="student-task-no-results" class="hidden p-8 rounded-2xl border border-dashed border-white/20 text-center space-y-2 bg-white/[0.04] backdrop-blur-md">
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-sky-400 mx-auto">
                                     <i data-lucide="search-x" class="w-5 h-5"></i>
                                 </div>
-                                <p class="text-xs font-bold text-slate-700">Tidak ada penugasan yang sesuai</p>
-                                <p class="text-[11px] text-slate-400">Coba ubah kata kunci pencarian atau ganti filter status & kategori.</p>
-                                <button onclick="resetStudentTaskFilters()" class="mt-1 px-3 py-1 bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-lg text-xs font-bold transition-all">
+                                <p class="text-xs font-bold text-white">Tidak ada penugasan yang sesuai</p>
+                                <p class="text-[11px] text-slate-300">Coba ubah kata kunci pencarian atau ganti filter status & kategori.</p>
+                                <button onclick="resetStudentTaskFilters()" class="mt-1 px-3 py-1 bg-sky-500/20 text-sky-300 hover:bg-sky-500/30 rounded-lg text-xs font-bold transition-all border border-sky-400/30">
                                     Reset Filter
                                 </button>
                             </div>
@@ -298,9 +298,9 @@ require_once __DIR__ . '/../layouts/header.php';
                     <!-- Teacher Contact & Consultation Card (Frosted Liquid Glass) -->
                     <div class="card-bento rounded-3xl p-6 space-y-4">
                         <div class="flex items-center justify-between">
-                            <h3 class="text-sm font-bold text-slate-900">Wali Kelas & Konsultasi</h3>
-                            <span class="inline-flex items-center gap-1 text-[10px] bg-emerald-500/15 text-emerald-800 font-bold px-2.5 py-0.5 rounded-full border border-emerald-300">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> WhatsApp Aktif
+                            <h3 class="text-sm font-bold text-white">Wali Kelas & Konsultasi</h3>
+                            <span class="inline-flex items-center gap-1.5 text-[10px] bg-emerald-500/20 text-emerald-300 font-bold px-2.5 py-0.5 rounded-full border border-emerald-400/30 backdrop-blur-md">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> WhatsApp Aktif
                             </span>
                         </div>
                         <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/10 text-white">
@@ -309,7 +309,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             </div>
                             <div class="min-w-0 flex-1">
                                 <h4 class="text-xs font-bold text-white leading-tight truncate"><?= htmlspecialchars($homeroomName) ?></h4>
-                                <p class="text-[11px] text-slate-400">Wali Kelas <?= htmlspecialchars($className) ?></p>
+                                <p class="text-[11px] text-slate-300">Wali Kelas <?= htmlspecialchars($className) ?></p>
                                 <p class="text-[11px] font-mono text-emerald-400 font-semibold mt-0.5 flex items-center gap-1">
                                     <i data-lucide="phone" class="w-3 h-3 text-emerald-400"></i>
                                     <span><?= htmlspecialchars($homeroomPhone ?: 'Nomor belum diatur') ?></span>
@@ -348,31 +348,31 @@ require_once __DIR__ . '/../layouts/header.php';
 <!-- ==================== MODALS ==================== -->
 
 <!-- 1. Modal: Submit Assignment -->
-<div id="modal-submit-task" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<div id="modal-submit-task" class="fixed inset-0 bg-slate-950/85 backdrop-blur-2xl z-50 hidden items-center justify-center p-4">
+    <div class="liquid-glass-dark rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-white/20 text-white backdrop-blur-3xl animate-spring-pop">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
             <div>
-                <h3 class="text-base font-bold text-slate-900">Pengumpulan Tugas Siswa</h3>
-                <p id="modal-task-title" class="text-xs text-sky-600 font-semibold mt-0.5"></p>
+                <h3 class="text-base font-bold text-white">Pengumpulan Tugas Siswa</h3>
+                <p id="modal-task-title" class="text-xs text-sky-400 font-semibold mt-0.5"></p>
             </div>
-            <button onclick="closeModal('modal-submit-task')" class="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+            <button onclick="closeModal('modal-submit-task')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
         <!-- Banner Dinamis Wajib File vs Opsional -->
-        <div id="modal-submit-alert-required" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-start gap-2.5">
-            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+        <div id="modal-submit-alert-required" class="p-3.5 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex items-start gap-2.5 backdrop-blur-md">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-takalarGold-400 shrink-0 mt-0.5"></i>
             <div>
-                <span class="font-bold block">Tugas Ini Mewajibkan Lampiran Berkas!</span>
-                <span class="text-[11px] text-amber-800 leading-tight block mt-0.5">Guru mewajibkan berkas dokumen tugas (PDF / ZIP / DOCX). Anda tidak dapat mengirimkan tugas tanpa memilih file.</span>
+                <span class="font-bold block text-takalarGold-300">Tugas Ini Mewajibkan Lampiran Berkas!</span>
+                <span class="text-[11px] text-amber-200/90 leading-tight block mt-0.5">Guru mewajibkan berkas dokumen tugas (PDF / ZIP / DOCX). Anda tidak dapat mengirimkan tugas tanpa memilih file.</span>
             </div>
         </div>
-        <div id="modal-submit-alert-optional" class="hidden p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950 flex items-start gap-2.5">
-            <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+        <div id="modal-submit-alert-optional" class="hidden p-3.5 rounded-2xl bg-sky-950/40 border border-sky-500/40 text-xs text-sky-200 flex items-start gap-2.5 backdrop-blur-md">
+            <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
             <div>
-                <span class="font-bold block">Lampiran Berkas Bersifat Opsional</span>
-                <span class="text-[11px] text-sky-800 leading-tight block mt-0.5">Tugas ini tidak mewajibkan file. Anda dapat mengisi catatan atau tautan link pengerjaan proyek.</span>
+                <span class="font-bold block text-sky-300">Lampiran Berkas Bersifat Opsional</span>
+                <span class="text-[11px] text-sky-200/90 leading-tight block mt-0.5">Tugas ini tidak mewajibkan file. Anda dapat mengisi catatan atau tautan link pengerjaan proyek.</span>
             </div>
         </div>
 
@@ -382,63 +382,63 @@ require_once __DIR__ . '/../layouts/header.php';
             <input type="hidden" id="modal-requires-file-flag" value="1">
 
             <div>
-                <label id="modal-task-file-label" class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                <label id="modal-task-file-label" class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
                     <span>Unggah Berkas Tugas (PDF / ZIP / DOCX)</span>
-                    <span id="modal-file-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">Wajib Diunggah</span>
+                    <span id="modal-file-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Wajib Diunggah</span>
                 </label>
-                <input type="file" name="task_file" id="modal-task-file-input" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 border border-slate-200 rounded-xl cursor-pointer">
+                <input type="file" name="task_file" id="modal-task-file-input" required class="w-full text-xs text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30 border border-white/15 bg-white/[0.04] rounded-xl cursor-pointer">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                <label class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
                     <span>Atau Tautan Repositori GitHub / Cloud Drive</span>
-                    <span class="text-[10px] font-normal text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">Opsional</span>
+                    <span class="text-[10px] font-normal text-slate-400 bg-white/10 px-2 py-0.5 rounded-md">Opsional</span>
                 </label>
-                <input type="text" name="file_url" id="modal-task-url-input" placeholder="https://github.com/username/project-repo" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="text" name="file_url" id="modal-task-url-input" placeholder="https://github.com/username/project-repo" class="w-full px-3.5 py-2.5 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:outline-none">
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                <label class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
                     <span>Catatan Siswa / Kendala Pengerjaan</span>
-                    <span class="text-[10px] font-normal text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">Opsional</span>
+                    <span class="text-[10px] font-normal text-slate-400 bg-white/10 px-2 py-0.5 rounded-md">Opsional</span>
                 </label>
-                <textarea name="notes" id="modal-task-notes-input" rows="3" placeholder="Tuliskan catatan teknis atau cara menjalankan kode..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+                <textarea name="notes" id="modal-task-notes-input" rows="3" placeholder="Tuliskan catatan teknis atau cara menjalankan kode..." class="w-full px-3.5 py-2.5 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:outline-none"></textarea>
             </div>
 
-            <div class="flex items-center justify-end gap-3 pt-2">
-                <button type="button" onclick="closeModal('modal-submit-task')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-600/20">Kirim Tugas Sekarang</button>
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+                <button type="button" onclick="closeModal('modal-submit-task')" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white text-xs font-bold shadow-md shadow-sky-600/30 border border-white/20 transition-all">Kirim Tugas Sekarang</button>
             </div>
         </form>
     </div>
 </div>
 
 <!-- 2. Modal: WhatsApp Konsultasi Guru / Wali Kelas -->
-<div id="modal-whatsapp-consultation" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<div id="modal-whatsapp-consultation" class="fixed inset-0 bg-slate-950/85 backdrop-blur-2xl z-50 hidden items-center justify-center p-4">
+    <div class="liquid-glass-dark rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-white/20 text-white backdrop-blur-3xl animate-spring-pop">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center border border-emerald-200">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center border border-emerald-400/30 shadow-inner">
                     <?= $homeroomInitials ?: 'IS' ?>
                 </div>
                 <div>
-                    <h3 class="text-sm font-bold text-slate-900"><?= htmlspecialchars($homeroomName) ?></h3>
-                    <p class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                    <h3 class="text-sm font-bold text-white"><?= htmlspecialchars($homeroomName) ?></h3>
+                    <p class="text-[11px] text-emerald-400 font-medium flex items-center gap-1 font-mono">
                         <i data-lucide="message-square" class="w-3 h-3"></i>
                         <span>Wali Kelas &bull; <?= htmlspecialchars($homeroomPhone ?: 'Nomor HP Sinkron Database') ?></span>
                     </p>
                 </div>
             </div>
-            <button onclick="closeModal('modal-whatsapp-consultation')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all">
+            <button onclick="closeModal('modal-whatsapp-consultation')" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-all">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
-        <div class="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl text-xs text-emerald-950 flex items-start gap-2.5">
-            <i data-lucide="info" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+        <div class="p-3.5 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl text-xs text-emerald-200 flex items-start gap-2.5 backdrop-blur-md">
+            <i data-lucide="info" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
             <div>
-                <span class="font-bold block">Pengalihan Langsung ke WhatsApp Resmi Guru</span>
-                <span class="text-[11px] text-emerald-800 leading-relaxed block mt-0.5">
+                <span class="font-bold block text-emerald-300">Pengalihan Langsung ke WhatsApp Resmi Guru</span>
+                <span class="text-[11px] text-emerald-200/90 leading-relaxed block mt-0.5">
                     Sistem secara otomatis menyusun identitas lengkap (Nama, NISN, Kelas) dan perihal konsultasi sehingga dewan guru dapat langsung mengenali dan merespons pertanyaan Anda.
                 </span>
             </div>
@@ -446,8 +446,8 @@ require_once __DIR__ . '/../layouts/header.php';
 
         <div class="space-y-3.5 text-xs">
             <div>
-                <label class="block font-bold text-slate-700 mb-1.5">Pilih Perihal / Topik Konsultasi</label>
-                <select id="wa-topic-select" onchange="updateWhatsAppMessage()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                <label class="block font-bold text-slate-200 mb-1.5">Pilih Perihal / Topik Konsultasi</label>
+                <select id="wa-topic-select" onchange="updateWhatsAppMessage()" class="w-full px-3.5 py-2.5 bg-slate-900/90 border border-white/15 rounded-xl text-xs font-medium text-white focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 focus:outline-none">
                     <option value="Konsultasi Nilai & Tugas Pembelajaran">Konsultasi Nilai & Tugas Pembelajaran</option>
                     <option value="Pemberitahuan Izin / Sakit / Kendala Presensi">Pemberitahuan Izin / Sakit / Kendala Presensi</option>
                     <option value="Bimbingan Wali Kelas & Catatan Karakter">Bimbingan Wali Kelas & Catatan Karakter</option>
@@ -457,25 +457,25 @@ require_once __DIR__ . '/../layouts/header.php';
             </div>
 
             <div>
-                <label class="block font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                <label class="block font-bold text-slate-200 mb-1.5 flex items-center justify-between">
                     <span>Rincian Pertanyaan / Catatan Tambahan</span>
                     <span class="text-[10px] text-slate-400 font-normal">Opsional</span>
                 </label>
-                <textarea id="wa-topic-notes" oninput="updateWhatsAppMessage()" rows="2" placeholder="Contoh: Saya ingin menanyakan materi modul pertemuan 5 mengenai routing..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                <textarea id="wa-topic-notes" oninput="updateWhatsAppMessage()" rows="2" placeholder="Contoh: Saya ingin menanyakan materi modul pertemuan 5 mengenai routing..." class="w-full px-3.5 py-2 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-400 focus:outline-none"></textarea>
             </div>
 
             <div>
-                <label class="block font-bold text-slate-700 mb-1">Pratinjau Pesan yang Akan Terkirim</label>
-                <div id="wa-preview-box" class="p-3 bg-slate-900 text-slate-100 rounded-xl text-[11px] font-mono leading-relaxed max-h-36 overflow-y-auto whitespace-pre-line border border-slate-800 custom-scrollbar select-all">
+                <label class="block font-bold text-slate-200 mb-1">Pratinjau Pesan yang Akan Terkirim</label>
+                <div id="wa-preview-box" class="p-3 bg-black/40 text-emerald-300 rounded-xl text-[11px] font-mono leading-relaxed max-h-36 overflow-y-auto whitespace-pre-line border border-white/10 custom-scrollbar select-all">
                 </div>
             </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
-            <button type="button" onclick="closeModal('modal-whatsapp-consultation')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+            <button type="button" onclick="closeModal('modal-whatsapp-consultation')" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">
                 Tutup
             </button>
-            <a id="wa-direct-btn" href="<?= htmlspecialchars($defaultWaUrl) ?>" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2">
+            <a id="wa-direct-btn" href="<?= htmlspecialchars($defaultWaUrl) ?>" target="_blank" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white text-xs font-black shadow-[0_10px_25px_-5px_rgba(16,185,129,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] transition-all flex items-center gap-2 border border-white/20">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Buka WhatsApp Sekarang</span>
             </a>
@@ -504,7 +504,7 @@ function openSubmitModal(id, title, requiresFile) {
         alertOpt?.classList.add('hidden');
         if (fileBadge) {
             fileBadge.textContent = 'Wajib Diunggah';
-            fileBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700';
+            fileBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30';
         }
         if (fileInput) fileInput.required = true;
     } else {
@@ -512,7 +512,7 @@ function openSubmitModal(id, title, requiresFile) {
         alertOpt?.classList.remove('hidden');
         if (fileBadge) {
             fileBadge.textContent = 'Opsional';
-            fileBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-600';
+            fileBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-slate-300 border border-white/15';
         }
         if (fileInput) fileInput.required = false;
     }

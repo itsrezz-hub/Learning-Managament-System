@@ -14,11 +14,11 @@ try {
 } catch (Exception $e) {}
 
 $roleBadge = [
-    'ADMIN' => ['label' => 'Admin TU', 'class' => 'bg-amber-50 text-amber-800 border-amber-200/80'],
-    'TEACHER' => ['label' => 'Dewan Guru', 'class' => 'bg-emerald-50 text-emerald-800 border-emerald-200/80'],
-    'STUDENT' => ['label' => 'Siswa Aktif', 'class' => 'bg-sky-50 text-sky-800 border-sky-200/80'],
-    'PARENT' => ['label' => 'Wali Murid', 'class' => 'bg-purple-50 text-purple-800 border-purple-200/80'],
-][$currentRole] ?? ['label' => 'Tamu', 'class' => 'bg-slate-50 text-slate-700 border-slate-200'];
+    'ADMIN' => ['label' => 'Admin TU', 'class' => 'bg-amber-500/20 text-takalarGold-300 border-amber-400/30 backdrop-blur-md'],
+    'TEACHER' => ['label' => 'Dewan Guru', 'class' => 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30 backdrop-blur-md'],
+    'STUDENT' => ['label' => 'Siswa Aktif', 'class' => 'bg-sky-500/20 text-sky-300 border-sky-400/30 backdrop-blur-md'],
+    'PARENT' => ['label' => 'Wali Murid', 'class' => 'bg-purple-500/20 text-purple-300 border-purple-400/30 backdrop-blur-md'],
+][$currentRole] ?? ['label' => 'Tamu', 'class' => 'bg-white/10 text-slate-300 border-white/15'];
 ?>
 <header class="h-16 bg-[#030914]/80 backdrop-blur-3xl border-b border-white/10 shadow-2xl px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 shrink-0 no-print z-30 sticky top-0 text-white">
     <!-- Left: Mobile Hamburger Toggle & Page Title -->
@@ -31,7 +31,7 @@ $roleBadge = [
         <div class="min-w-0">
             <div class="flex items-center gap-2">
                 <h2 class="text-xs sm:text-sm font-extrabold text-white tracking-tight leading-none truncate"><?= htmlspecialchars($pageTitle ?? 'Portal Akademik') ?></h2>
-                <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider <?= $roleBadge['class'] ?>">
+                <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border text-[10px] font-bold uppercase tracking-wider <?= $roleBadge['class'] ?>">
                     <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
                     <?= $roleBadge['label'] ?>
                 </span>
@@ -45,7 +45,7 @@ $roleBadge = [
         <a href="index.php" target="_blank" class="btn-press flex items-center gap-2 px-3 py-1.5 rounded-xl border border-white/15 hover:border-brand-400/50 bg-white/5 hover:bg-white/10 text-xs font-semibold text-slate-300 hover:text-white shadow-crisp transition-all backdrop-blur-md">
             <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
             <span>Portal Sekolah</span>
-            <i data-lucide="external-link" class="w-3 h-3 text-slate-400"></i>
+            <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
         </a>
     </div>
 
@@ -54,7 +54,7 @@ $roleBadge = [
         <!-- Notification Dropdown -->
         <div class="relative">
             <button id="notif-toggle-btn" onclick="toggleNotifPopover()" aria-label="Buka Notifikasi" class="btn-press relative p-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
-                <i data-lucide="bell" class="w-4 h-4"></i>
+                <i data-lucide="bell" class="w-4 h-4 text-takalarGold-400"></i>
                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-takalarGold-400 ring-2 ring-slate-900 shadow-[0_0_8px_rgba(251,191,36,0.6)]"></span>
             </button>
 

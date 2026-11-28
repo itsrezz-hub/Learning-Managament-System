@@ -104,32 +104,32 @@ require_once __DIR__ . '/../layouts/header.php';
                     </div>
 
                     <!-- Right: Flexible Course Contract (Bobot Penilaian Guru) (5 Cols) -->
-                    <div class="md:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3">
+                    <div class="md:col-span-5 bg-white/[0.04] rounded-2xl p-5 border border-white/10 space-y-3 backdrop-blur-md">
                         <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-                                <i data-lucide="scale" class="w-4 h-4 text-sky-600"></i> Kontrak Belajar Bobot Nilai
+                            <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                                <i data-lucide="scale" class="w-4 h-4 text-sky-400"></i> Kontrak Belajar Bobot Nilai
                             </span>
-                            <span class="text-[10px] bg-sky-100 text-sky-700 font-bold px-2 py-0.5 rounded-full">Total: 100%</span>
+                            <span class="text-[10px] bg-sky-500/20 text-sky-300 font-bold px-2.5 py-0.5 rounded-full border border-sky-400/30">Total: 100%</span>
                         </div>
-                        <p class="text-[11px] text-slate-500 leading-normal">
+                        <p class="text-[11px] text-slate-300 leading-normal">
                             Dikonfigurasi mandiri oleh dewan guru pengampu sesuai silabus akademik:
                         </p>
                         <div class="grid grid-cols-4 gap-2 text-center pt-1">
-                            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                                <span class="text-[10px] text-slate-400 block font-semibold">Tugas</span>
-                                <span class="text-sm font-black text-sky-600"><?= $course['weight_tasks'] ?>%</span>
+                            <div class="bg-white/[0.06] p-2.5 rounded-xl border border-white/10 shadow-2xs">
+                                <span class="text-[10px] text-slate-300 block font-semibold">Tugas</span>
+                                <span class="text-sm font-black text-sky-400"><?= $course['weight_tasks'] ?>%</span>
                             </div>
-                            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                                <span class="text-[10px] text-slate-400 block font-semibold">Kuis</span>
-                                <span class="text-sm font-black text-indigo-600"><?= $course['weight_quiz'] ?>%</span>
+                            <div class="bg-white/[0.06] p-2.5 rounded-xl border border-white/10 shadow-2xs">
+                                <span class="text-[10px] text-slate-300 block font-semibold">Kuis</span>
+                                <span class="text-sm font-black text-indigo-400"><?= $course['weight_quiz'] ?>%</span>
                             </div>
-                            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                                <span class="text-[10px] text-slate-400 block font-semibold">UTS</span>
-                                <span class="text-sm font-black text-amber-600"><?= $course['weight_mid_exam'] ?>%</span>
+                            <div class="bg-white/[0.06] p-2.5 rounded-xl border border-white/10 shadow-2xs">
+                                <span class="text-[10px] text-slate-300 block font-semibold">UTS</span>
+                                <span class="text-sm font-black text-takalarGold-400"><?= $course['weight_mid_exam'] ?>%</span>
                             </div>
-                            <div class="bg-white p-2 rounded-xl border border-slate-200 shadow-2xs">
-                                <span class="text-[10px] text-slate-400 block font-semibold">UAS</span>
-                                <span class="text-sm font-black text-emerald-600"><?= $course['weight_final_exam'] ?>%</span>
+                            <div class="bg-white/[0.06] p-2.5 rounded-xl border border-white/10 shadow-2xs">
+                                <span class="text-[10px] text-slate-300 block font-semibold">UAS</span>
+                                <span class="text-sm font-black text-emerald-400"><?= $course['weight_final_exam'] ?>%</span>
                             </div>
                         </div>
                     </div>
@@ -139,61 +139,61 @@ require_once __DIR__ . '/../layouts/header.php';
 
             <!-- Rekapitulasi Presensi 16 Pertemuan Siswa (Frosted Liquid Glass Card) -->
             <div class="card-bento rounded-3xl p-6 sm:p-7 space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                     <div class="flex items-center gap-2.5">
-                        <div class="w-9 h-9 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0 border border-sky-100">
+                        <div class="w-10 h-10 rounded-2xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 border border-sky-400/30">
                             <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                         </div>
                         <div>
-                            <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+                            <h3 class="text-sm font-black text-white flex items-center gap-2">
                                 <span>Rekapitulasi Presensi 16 Pertemuan</span>
-                                <span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[10px] font-bold flex items-center gap-1 border border-slate-200" title="Data presensi dicatat resmi oleh dewan guru dan terkunci (Read-Only) bagi siswa">
-                                    <i data-lucide="lock" class="w-2.5 h-2.5 text-slate-400"></i> Mode Pantau (Read-Only)
+                                <span class="px-2.5 py-0.5 rounded-full bg-white/10 text-slate-300 text-[10px] font-bold flex items-center gap-1 border border-white/15" title="Data presensi dicatat resmi oleh dewan guru dan terkunci (Read-Only) bagi siswa">
+                                    <i data-lucide="lock" class="w-3 h-3 text-sky-400"></i> Mode Pantau (Read-Only)
                                 </span>
                             </h3>
-                            <p class="text-[11px] text-slate-500">Status kehadiran Anda pada setiap pertemuan yang diverifikasi langsung oleh guru pengampu saat jam pelajaran.</p>
+                            <p class="text-[11px] text-slate-300 mt-0.5">Status kehadiran Anda pada setiap pertemuan yang diverifikasi langsung oleh guru pengampu saat jam pelajaran.</p>
                         </div>
                     </div>
                     
                     <!-- Rate Gauge -->
-                    <div class="flex items-center gap-2 self-start sm:self-auto bg-slate-50 px-3 py-1.5 rounded-2xl border border-slate-200/80">
-                        <span class="text-xs text-slate-500 font-medium">Tingkat Kehadiran:</span>
-                        <span class="text-xs font-black <?= ($attSummary['rate'] ?? 100) >= 75 ? 'text-emerald-700' : 'text-amber-700' ?>">
+                    <div class="flex items-center gap-2 self-start sm:self-auto bg-white/[0.05] px-3.5 py-2 rounded-2xl border border-white/10 backdrop-blur-md">
+                        <span class="text-xs text-slate-300 font-medium">Tingkat Kehadiran:</span>
+                        <span class="text-xs font-black <?= ($attSummary['rate'] ?? 100) >= 75 ? 'text-emerald-400' : 'text-takalarGold-400' ?>">
                             <?= $attSummary['rate'] ?? 100 ?>%
                         </span>
                     </div>
                 </div>
 
                 <!-- Metrics Summary Pills -->
-                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs">
-                    <div class="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-100/80">
-                        <span class="text-[10px] font-bold text-emerald-600 block uppercase">Hadir</span>
-                        <span class="text-base font-black text-emerald-800"><?= $attSummary['present'] ?? 0 ?> <span class="text-[10px] font-normal text-emerald-600">Sesi</span></span>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center text-xs">
+                    <div class="p-2.5 rounded-2xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">
+                        <span class="text-[10px] font-bold text-emerald-400 block uppercase">Hadir</span>
+                        <span class="text-base font-black text-white"><?= $attSummary['present'] ?? 0 ?> <span class="text-[10px] font-normal text-emerald-300">Sesi</span></span>
                     </div>
-                    <div class="p-2.5 rounded-2xl bg-sky-50 border border-sky-100/80">
-                        <span class="text-[10px] font-bold text-sky-600 block uppercase">Izin</span>
-                        <span class="text-base font-black text-sky-800"><?= $attSummary['permission'] ?? 0 ?> <span class="text-[10px] font-normal text-sky-600">Sesi</span></span>
+                    <div class="p-2.5 rounded-2xl bg-sky-500/20 border border-sky-400/30 text-sky-300">
+                        <span class="text-[10px] font-bold text-sky-400 block uppercase">Izin</span>
+                        <span class="text-base font-black text-white"><?= $attSummary['permission'] ?? 0 ?> <span class="text-[10px] font-normal text-sky-300">Sesi</span></span>
                     </div>
-                    <div class="p-2.5 rounded-2xl bg-amber-50 border border-amber-100/80">
-                        <span class="text-[10px] font-bold text-amber-600 block uppercase">Sakit</span>
-                        <span class="text-base font-black text-amber-800"><?= $attSummary['sick'] ?? 0 ?> <span class="text-[10px] font-normal text-amber-600">Sesi</span></span>
+                    <div class="p-2.5 rounded-2xl bg-amber-500/20 border border-amber-400/30 text-takalarGold-300">
+                        <span class="text-[10px] font-bold text-takalarGold-400 block uppercase">Sakit</span>
+                        <span class="text-base font-black text-white"><?= $attSummary['sick'] ?? 0 ?> <span class="text-[10px] font-normal text-takalarGold-300">Sesi</span></span>
                     </div>
-                    <div class="p-2.5 rounded-2xl bg-rose-50 border border-rose-100/80">
-                        <span class="text-[10px] font-bold text-rose-600 block uppercase">Alpha</span>
-                        <span class="text-base font-black text-rose-800"><?= $attSummary['absent'] ?? 0 ?> <span class="text-[10px] font-normal text-rose-600">Sesi</span></span>
+                    <div class="p-2.5 rounded-2xl bg-rose-500/20 border border-rose-400/30 text-rose-300">
+                        <span class="text-[10px] font-bold text-rose-400 block uppercase">Alpha</span>
+                        <span class="text-base font-black text-white"><?= $attSummary['absent'] ?? 0 ?> <span class="text-[10px] font-normal text-rose-300">Sesi</span></span>
                     </div>
-                    <div class="col-span-2 sm:col-span-1 p-2.5 rounded-2xl bg-slate-50 border border-slate-200/80">
-                        <span class="text-[10px] font-bold text-slate-500 block uppercase">Belum Diabsen</span>
-                        <span class="text-base font-black text-slate-700"><?= $attSummary['unrecorded'] ?? 0 ?> <span class="text-[10px] font-normal text-slate-500">Sesi</span></span>
+                    <div class="col-span-2 sm:col-span-1 p-2.5 rounded-2xl bg-white/[0.05] border border-white/10 text-slate-300">
+                        <span class="text-[10px] font-bold text-slate-400 block uppercase">Belum Diabsen</span>
+                        <span class="text-base font-black text-white"><?= $attSummary['unrecorded'] ?? 0 ?> <span class="text-[10px] font-normal text-slate-400">Sesi</span></span>
                     </div>
                 </div>
 
                 <!-- 16-Meeting Visual Attendance Matrix (Read-Only) -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Matriks Kehadiran Pertemuan 1 s.d. 16:</span>
+                        <span class="text-[11px] font-bold text-slate-300 uppercase tracking-wider">Matriks Kehadiran Pertemuan 1 s.d. 16:</span>
                         <span class="text-[10px] text-slate-400 italic flex items-center gap-1">
-                            <i data-lucide="shield" class="w-3 h-3 text-sky-500"></i> Terverifikasi Sistem Presensi Guru
+                            <i data-lucide="shield" class="w-3.5 h-3.5 text-sky-400"></i> Terverifikasi Sistem Presensi Guru
                         </span>
                     </div>
                     <div class="grid grid-cols-4 sm:grid-cols-8 md:grid-cols-16 gap-1.5 text-center">

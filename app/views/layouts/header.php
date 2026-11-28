@@ -120,25 +120,33 @@ $flash = getFlash();
         }
         .card-bento .text-slate-900,
         .card-bento .text-slate-800 {
-            color: #f8fafc;
+            color: #f8fafc !important;
         }
         .card-bento .text-slate-700,
         .card-bento .text-slate-600 {
-            color: #e2e8f0;
+            color: #e2e8f0 !important;
         }
         .card-bento .text-slate-500,
         .card-bento .text-slate-400 {
-            color: #94a3b8;
+            color: #94a3b8 !important;
         }
         .card-bento .border-slate-200,
         .card-bento .border-slate-100 {
-            border-color: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.1) !important;
         }
         .card-bento .bg-slate-50,
-        .card-bento .bg-slate-100 {
-            background-color: rgba(255, 255, 255, 0.06);
-            border-color: rgba(255, 255, 255, 0.12);
-            color: #f8fafc;
+        .card-bento .bg-slate-100,
+        .card-bento [class*="bg-slate-50"],
+        .card-bento [class*="bg-slate-100"],
+        .card-bento [class*="bg-gray-50"],
+        .card-bento [class*="bg-gray-100"] {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+            border-color: rgba(255, 255, 255, 0.1) !important;
+            color: #f8fafc !important;
+        }
+        .card-bento svg.text-slate-400,
+        .card-bento [data-lucide].text-slate-400 {
+            color: #38bdf8 !important;
         }
         .card-bento input,
         .card-bento select {
@@ -284,29 +292,29 @@ $flash = getFlash();
 
     <!-- Modal Popup Interceptor Keamanan Sesi (Auto-Logout & Login Ganda / Concurrent Login) -->
     <?php if (!empty($currentUser)): ?>
-    <div id="session-security-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[9999] hidden items-center justify-center p-4 select-none">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 text-center space-y-5 shadow-2xl animate-spring-pop border border-slate-200">
-            <div id="session-modal-icon-bg" class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto shadow-crisp">
+    <div id="session-security-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-2xl z-[9999] hidden items-center justify-center p-4 select-none">
+        <div class="liquid-glass-dark rounded-3xl max-w-md w-full p-6 sm:p-7 text-center space-y-5 shadow-2xl animate-spring-pop border border-white/20 text-white backdrop-blur-3xl">
+            <div id="session-modal-icon-bg" class="w-16 h-16 rounded-2xl bg-amber-500/20 text-takalarGold-400 border border-amber-400/30 flex items-center justify-center mx-auto shadow-[0_0_20px_rgba(251,191,36,0.25)]">
                 <i id="session-modal-icon" data-lucide="shield-alert" class="w-8 h-8"></i>
             </div>
             
             <div class="space-y-2">
-                <span id="session-modal-badge" class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 uppercase tracking-wider">
+                <span id="session-modal-badge" class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 uppercase tracking-wider">
                     Keamanan Sesi Terpadu
                 </span>
-                <h3 id="session-modal-title" class="text-xl font-black text-slate-900 tracking-tight">
+                <h3 id="session-modal-title" class="text-xl font-black text-white tracking-tight">
                     Sesi Berakhir di Perangkat Ini
                 </h3>
-                <p id="session-modal-desc" class="text-xs text-slate-600 leading-relaxed">
+                <p id="session-modal-desc" class="text-xs text-slate-300 leading-relaxed">
                     Akun Anda baru saja terdeteksi masuk dari perangkat atau jendela peramban lain. Sesuai standar keamanan SMKN 1 Takalar, sesi pada perangkat ini telah dihentikan secara otomatis.
                 </p>
             </div>
 
-            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] font-mono text-slate-500">
+            <div class="p-3 bg-white/[0.05] rounded-2xl border border-white/10 text-[11px] font-mono text-slate-300">
                 <span id="session-countdown-text">Dialihkan ke halaman login dalam 5 detik...</span>
             </div>
 
-            <a id="session-modal-btn" href="index.php?page=login" class="btn-press block w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all shadow-crisp">
+            <a id="session-modal-btn" href="index.php?page=login" class="btn-press block w-full py-3 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white rounded-2xl text-xs font-bold transition-all shadow-lg border border-white/20">
                 Keluar & Masuk Ulang
             </a>
         </div>
