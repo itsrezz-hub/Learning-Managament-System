@@ -40,9 +40,6 @@ Dibangun dengan arsitektur **Pure Native PHP 8.2 (MVC Modern)** berkinerja tingg
 ![Slider 12 Program Keahlian](docs/screenshots/landing_majors_slider.jpg)
 
 
-### 5. Dialog Publikasi CMS Berita & Pengumuman
-> *Formulir publikasi berita resmi, unggah cover gambar, dan lampiran dokumen PDF yang terintegrasi ke Cloudflare R2.*
-![Dialog Publikasi CMS](docs/screenshots/admin_cms_publisher.jpg)
 
 ---
 
