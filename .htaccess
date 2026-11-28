@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Blokir akses langsung ke berkas dan folder sensitif jika di-deploy ke root htdocs
+    RewriteRule ^(app|bin|backups|scratch|storage|\.git|\.env) - [F,L]
+    RewriteRule \.(sql|md|log|sh|bat)$ - [F,L]
+
+    # Lewatkan berkas atau direktori statis yang memang ada
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Arahkan seluruh rute ke index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+Options -Indexes

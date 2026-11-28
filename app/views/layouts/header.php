@@ -1,0 +1,278 @@
+<?php
+// app/views/layouts/header.php
+if (!defined('APP_INIT')) die('Direct access not permitted');
+$currentUser = currentUser();
+$role = $currentUser['role'] ?? 'GUEST';
+$flash = getFlash();
+?>
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= htmlspecialchars($pageTitle ?? 'Portal LMS & CMS') ?> - SMK Negeri 1 Takalar</title>
+    <link rel="icon" type="image/png" href="assets/img/logo_smkn1takalar.png">
+    <!-- Smooth Page Transition Styles & Script -->
+    <link rel="stylesheet" href="assets/css/page_transition.css">
+    <script src="assets/js/page_transition.js" defer></script>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0f7ff',
+                            100: '#e0effe',
+                            200: '#bae0fd',
+                            300: '#7cc2fb',
+                            400: '#38a0f7',
+                            500: '#0c82ea',
+                            600: '#005bb5', // Takalar Ocean Cobalt
+                            700: '#004791',
+                            800: '#072847', // Deep Nautical Navy
+                            900: '#04172c',
+                            950: '#020d1a',
+                        },
+                        takalarRed: {
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            500: '#ef4444',
+                            600: '#dc2626', // Gear Crimson
+                            700: '#b91c1c',
+                        },
+                        takalarGold: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b', // Maritime Brass Gold
+                            600: '#d97706',
+                            700: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                    },
+                    boxShadow: {
+                        'crisp': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
+                        'ambient': '0 12px 32px -8px rgba(7, 40, 71, 0.08), 0 4px 12px -2px rgba(7, 40, 71, 0.04)',
+                        'lift': '0 20px 40px -12px rgba(7, 40, 71, 0.14), 0 8px 16px -4px rgba(7, 40, 71, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* Tactile Micro-Physics & Animations */
+        .card-bento {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+        }
+        .card-bento:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 36px -10px rgba(7, 40, 71, 0.1), 0 4px 12px -2px rgba(7, 40, 71, 0.04);
+            border-color: rgba(0, 91, 181, 0.35);
+        }
+
+        .btn-press {
+            transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.97) translateY(1px);
+        }
+
+        @keyframes springPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(6px); }
+            70% { opacity: 1; transform: scale(1.01) translateY(-1px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-spring-pop {
+            animation: springPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes staggerFadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-up {
+            animation: staggerFadeUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.35); opacity: 0.6; }
+        }
+        .animate-pulse-dot {
+            animation: pulseDot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50/70 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
+    <!-- Flash Toast Notification with Spring Physics -->
+    <?php if ($flash): ?>
+    <div id="flash-toast" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-ambient border border-white/20 transition-all duration-300 animate-spring-pop <?= $flash['type'] === 'success' ? 'bg-emerald-600 text-white' : ($flash['type'] === 'error' ? 'bg-rose-600 text-white' : 'bg-brand-800 text-white') ?>">
+        <i data-lucide="<?= $flash['type'] === 'success' ? 'check-circle-2' : ($flash['type'] === 'error' ? 'alert-triangle' : 'info') ?>" class="w-5 h-5 shrink-0"></i>
+        <span class="text-xs font-semibold tracking-wide"><?= htmlspecialchars($flash['message']) ?></span>
+        <button onclick="dismissToast()" class="text-white/80 hover:text-white ml-2 p-1 rounded-lg hover:bg-white/10 transition-colors">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+    </div>
+    <script>
+        function dismissToast() {
+            const el = document.getElementById('flash-toast');
+            if (el) {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-10px) scale(0.95)';
+                setTimeout(() => el?.remove(), 250);
+            }
+        }
+        setTimeout(dismissToast, 4500);
+    </script>
+    <?php endif; ?>
+
+    <!-- Modal Popup Interceptor Keamanan Sesi (Auto-Logout & Login Ganda / Concurrent Login) -->
+    <?php if (!empty($currentUser)): ?>
+    <div id="session-security-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-[9999] hidden items-center justify-center p-4 select-none">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 text-center space-y-5 shadow-2xl animate-spring-pop border border-slate-200">
+            <div id="session-modal-icon-bg" class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto shadow-crisp">
+                <i id="session-modal-icon" data-lucide="shield-alert" class="w-8 h-8"></i>
+            </div>
+            
+            <div class="space-y-2">
+                <span id="session-modal-badge" class="px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 uppercase tracking-wider">
+                    Keamanan Sesi Terpadu
+                </span>
+                <h3 id="session-modal-title" class="text-xl font-black text-slate-900 tracking-tight">
+                    Sesi Berakhir di Perangkat Ini
+                </h3>
+                <p id="session-modal-desc" class="text-xs text-slate-600 leading-relaxed">
+                    Akun Anda baru saja terdeteksi masuk dari perangkat atau jendela peramban lain. Sesuai standar keamanan SMKN 1 Takalar, sesi pada perangkat ini telah dihentikan secara otomatis.
+                </p>
+            </div>
+
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-[11px] font-mono text-slate-500">
+                <span id="session-countdown-text">Dialihkan ke halaman login dalam 5 detik...</span>
+            </div>
+
+            <a id="session-modal-btn" href="index.php?page=login" class="btn-press block w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all shadow-crisp">
+                Keluar & Masuk Ulang
+            </a>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        let heartbeatInterval = null;
+        let isRedirecting = false;
+
+        async function verifySessionHealth() {
+            if (isRedirecting) return;
+            try {
+                const res = await fetch('index.php?action=check_session_health', {
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                });
+                const data = await res.json();
+
+                if (data.status === 'kicked' || data.status === 'timeout' || data.status === 'disabled') {
+                    triggerSecurityKick(data.status, data.title, data.message);
+                }
+            } catch (err) {
+                // Abaikan kesalahan sementara jaringan
+            }
+        }
+
+        function triggerSecurityKick(reason, title, message) {
+            if (isRedirecting) return;
+            isRedirecting = true;
+            if (heartbeatInterval) clearInterval(heartbeatInterval);
+
+            const modal = document.getElementById('session-security-modal');
+            const titleEl = document.getElementById('session-modal-title');
+            const descEl = document.getElementById('session-modal-desc');
+            const badgeEl = document.getElementById('session-modal-badge');
+            const iconBg = document.getElementById('session-modal-icon-bg');
+            const btnEl = document.getElementById('session-modal-btn');
+            const countdownEl = document.getElementById('session-countdown-text');
+
+            if (titleEl && title) titleEl.textContent = title;
+            if (descEl && message) descEl.textContent = message;
+
+            let redirectUrl = 'index.php?page=login&reason=' + encodeURIComponent(reason);
+
+            if (reason === 'kicked') {
+                if (badgeEl) {
+                    badgeEl.textContent = 'Login Ganda Terdeteksi';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-rose-50 text-rose-800 border border-rose-200 uppercase tracking-wider';
+                }
+                if (iconBg) {
+                    iconBg.className = 'w-16 h-16 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto shadow-crisp';
+                }
+                if (btnEl) btnEl.textContent = 'Masuk Ulang di Perangkat Ini';
+            } else if (reason === 'timeout') {
+                if (badgeEl) {
+                    badgeEl.textContent = 'Batas Waktu Inaktivitas (15 Menit)';
+                    badgeEl.className = 'px-2.5 py-0.5 rounded font-mono text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 uppercase tracking-wider';
+                }
+                if (iconBg) {
+                    iconBg.className = 'w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto shadow-crisp';
+                }
+                if (btnEl) btnEl.textContent = 'Masuk Kembali';
+            }
+
+            if (btnEl) btnEl.href = redirectUrl;
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            let countdown = 60;
+            const timer = setInterval(() => {
+                countdown--;
+                if (countdownEl) {
+                    countdownEl.textContent = `Dialihkan ke halaman login dalam ${countdown} detik...`;
+                }
+                if (countdown <= 0) {
+                    clearInterval(timer);
+                    window.location.href = redirectUrl;
+                }
+            }, 1000);
+        }
+
+        // Jalankan heartbeat polling setiap 8 detik
+        heartbeatInterval = setInterval(verifySessionHealth, 8000);
+
+        // Periksa segera ketika jendela browser mendapatkan fokus kembali
+        window.addEventListener('focus', verifySessionHealth);
+    })();
+    </script>
+    <?php endif; ?>

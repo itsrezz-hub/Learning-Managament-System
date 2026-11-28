@@ -1,0 +1,25 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Blokir akses langsung ke berkas dan folder sensitif
+    RewriteRule ^(app|bin|backups|scratch|storage|\.git|\.env) - [F,L]
+    RewriteRule \.(sql|md|log|sh|bat)$ - [F,L]
+
+    # Lewatkan berkas atau direktori statis yang memang ada (css, js, images, presentation.html)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Arahkan seluruh rute ke index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+# Matikan penelusuran direktori (Directory Browsing)
+Options -Indexes
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-XSS-Protection "1; mode=block"
+</IfModule>

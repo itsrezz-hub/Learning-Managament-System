@@ -1,0 +1,26 @@
+# Git & Cloudflare Portable Binaries
+/bin/cmd/
+/bin/mingw64/
+/bin/usr/
+/bin/etc/
+/bin/share/
+/bin/LICENSE.txt
+/bin/mingit.zip
+/bin/cloudflared.exe
+*.zip
+*.tar
+*.gz
+
+# Local Dev Scratch & Artifacts
+/scratch/
+/.idea/
+/.vscode/
+Thumbs.db
+.DS_Store
+
+# Local Configuration Overrides
+app/config/config.local.php
+.env
+
+# System Logs
+*.log

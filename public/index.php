@@ -1,0 +1,345 @@
+<?php
+// public/index.php
+// Front Controller & Unified Router
+
+define('APP_INIT', true);
+
+$appPath = is_dir(__DIR__ . '/../app') ? __DIR__ . '/../app' : (is_dir(__DIR__ . '/app') ? __DIR__ . '/app' : __DIR__);
+
+require_once $appPath . '/config/database.php';
+require_once $appPath . '/config/auth.php';
+require_once $appPath . '/config/school.php';
+
+// Controllers
+require_once $appPath . '/controllers/AuthController.php';
+require_once $appPath . '/controllers/StudentController.php';
+require_once $appPath . '/controllers/TeacherController.php';
+require_once $appPath . '/controllers/AdminController.php';
+require_once $appPath . '/controllers/ParentController.php';
+require_once $appPath . '/controllers/PrintController.php';
+require_once $appPath . '/controllers/HomeController.php';
+
+$action = $_GET['action'] ?? '';
+$page = $_GET['page'] ?? '';
+
+if ($page === 'logout') {
+    $action = 'logout';
+}
+
+// Pemetaan URL Bersih (Clean URLs) seperti /admin, /login, /teacher, /student
+if (empty($page) && empty($action)) {
+    $requestPath = trim(parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    $cleanPath = preg_replace('/^index\.php\/?/', '', $requestPath);
+    if ($cleanPath === 'admin' || $cleanPath === 'admin_dashboard') {
+        $page = 'admin_dashboard';
+    } elseif ($cleanPath === 'login') {
+        $page = 'login';
+    } elseif ($cleanPath === 'logout') {
+        $action = 'logout';
+    } elseif ($cleanPath === 'teacher' || $cleanPath === 'teacher_dashboard') {
+        $page = 'teacher_dashboard';
+    } elseif ($cleanPath === 'student' || $cleanPath === 'student_dashboard') {
+        $page = 'student_dashboard';
+    } elseif ($cleanPath === 'courses' || $cleanPath === 'student_courses') {
+        $page = 'student_courses';
+    } elseif ($cleanPath === 'parent' || $cleanPath === 'parent_dashboard') {
+        $page = 'parent_dashboard';
+    }
+}
+
+// 1. Action Routing (POST / State Changes)
+if (!empty($action)) {
+    switch ($action) {
+        case 'check_session_health':
+            header('Content-Type: application/json');
+            $uid = (int)($_SESSION['user']['id'] ?? 0);
+            $localToken = $_SESSION['session_token'] ?? '';
+            
+            if ($uid <= 0 || empty($localToken)) {
+                echo json_encode(['status' => 'unauthenticated', 'message' => 'Belum login.']);
+                exit;
+            }
+
+            // 1. Cek batas inaktif sesi (15 Menit)
+            if (isset($_SESSION['last_activity']) && (time() - $_SESSION['last_activity'] > SESSION_IDLE_TIMEOUT)) {
+                logoutUser();
+                echo json_encode([
+                    'status' => 'timeout',
+                    'title' => 'Sesi Kedaluwarsa',
+                    'message' => 'Sesi Anda telah berakhir secara otomatis karena tidak ada aktivitas selama 15 menit.'
+                ]);
+                exit;
+            }
+
+            // 2. Cek apakah ada perangkat kedua yang login (Single Session Concurrency)
+            try {
+                $db = getDB();
+                $stmt = $db->prepare("SELECT current_session_token, is_active FROM users WHERE id = ? LIMIT 1");
+                $stmt->execute([$uid]);
+                $dbUser = $stmt->fetch(PDO::FETCH_ASSOC);
+
+                if (!$dbUser || (int)$dbUser['is_active'] !== 1) {
+                    logoutUser();
+                    echo json_encode([
+                        'status' => 'disabled',
+                        'title' => 'Akun Dinonaktifkan',
+                        'message' => 'Status akun Anda tidak valid atau dinonaktifkan.'
+                    ]);
+                    exit;
+                }
+
+                $dbToken = $dbUser['current_session_token'] ?? '';
+                if (!empty($dbToken) && !hash_equals($dbToken, $localToken)) {
+                    // Sesi telah diambil alih oleh perangkat kedua!
+                    logoutUser();
+                    echo json_encode([
+                        'status' => 'kicked',
+                        'title' => 'Sesi Berakhir di Perangkat Ini',
+                        'message' => 'Akun Anda baru saja masuk dari perangkat atau peramban lain. Sesi di perangkat ini telah diakhiri otomatis demi keamanan.'
+                    ]);
+                    exit;
+                }
+
+                // Sesi valid: perbarui aktivitas
+                $_SESSION['last_activity'] = time();
+                echo json_encode(['status' => 'active', 'remaining' => SESSION_IDLE_TIMEOUT]);
+                exit;
+            } catch (Exception $e) {
+                echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);
+                exit;
+            }
+            break;
+        case 'login':
+            (new AuthController())->handleLogin();
+            break;
+        case 'logout':
+            (new AuthController())->handleLogout();
+            break;
+        case 'switch_role':
+            (new AuthController())->handleSwitchRole($_GET['role'] ?? 'STUDENT');
+            break;
+        case 'submit_task':
+            (new StudentController())->submitTask();
+            break;
+        case 'grade_submission':
+            (new TeacherController())->gradeSubmission();
+            break;
+        case 'quick_grade':
+            (new TeacherController())->quickGrade();
+            break;
+        case 'teacher_attendance_self':
+            (new TeacherController())->handleAttendanceSelf();
+            break;
+        case 'reset_teacher_attendance':
+            (new TeacherController())->resetAttendanceSelf();
+            break;
+        case 'teacher_attendance_class':
+            (new TeacherController())->handleAttendanceClass();
+            break;
+        case 'teacher_contract':
+            (new TeacherController())->handleContract();
+            break;
+        case 'update_student_grades':
+            (new TeacherController())->updateStudentGrades();
+            break;
+        case 'create_assignment':
+            (new TeacherController())->createAssignment();
+            break;
+        case 'upload_material':
+            (new TeacherController())->uploadMaterial();
+            break;
+        case 'delete_material':
+            (new TeacherController())->deleteMaterial();
+            break;
+        case 'update_session_journal':
+            (new TeacherController())->updateSessionJournal();
+            break;
+        case 'save_post':
+            (new AdminController())->handleSavePost();
+            break;
+        case 'delete_post':
+            (new AdminController())->handleDeletePost();
+            break;
+        case 'create_user':
+            (new AdminController())->handleCreateUser();
+            break;
+        case 'edit_user':
+            (new AdminController())->handleEditUser();
+            break;
+        case 'toggle_user_status':
+            (new AdminController())->handleToggleUserStatus();
+            break;
+        case 'create_course':
+            (new AdminController())->handleCreateCourse();
+            break;
+        case 'edit_course':
+            (new AdminController())->handleEditCourse();
+            break;
+        case 'delete_course':
+            (new AdminController())->handleDeleteCourse();
+            break;
+        case 'start_academic_session':
+            (new AdminController())->handleStartAcademicSession();
+            break;
+        case 'close_academic_session':
+            (new AdminController())->handleCloseAcademicSession();
+            break;
+        case 'create_class':
+            (new AdminController())->handleCreateClass();
+            break;
+        case 'edit_class':
+            (new AdminController())->handleEditClass();
+            break;
+        case 'delete_class':
+            (new AdminController())->handleDeleteClass();
+            break;
+        case 'assign_class_students':
+            (new AdminController())->handleAssignClassStudents();
+            break;
+        case 'remove_class_student':
+            (new AdminController())->handleRemoveClassStudent();
+            break;
+        case 'assign_class_course':
+            (new AdminController())->handleAssignClassCourse();
+            break;
+        case 'update_tracer_study':
+            (new StudentController())->updateTracerStudy();
+            break;
+        case 'graduate_final_students':
+            (new AdminController())->handleGraduateFinalStudents();
+            break;
+        case 'promote_lower_students':
+            (new AdminController())->handlePromoteLowerStudents();
+            break;
+        case 'admin_promotion':
+            (new AdminController())->handlePromotion();
+            break;
+        case 'import_students':
+            (new AdminController())->handleImportStudents();
+            break;
+        case 'import_teachers':
+            (new AdminController())->handleImportTeachers();
+            break;
+        case 'download_student_template':
+            (new AdminController())->downloadStudentTemplate();
+            break;
+        case 'download_teacher_template':
+            (new AdminController())->downloadTeacherTemplate();
+            break;
+        case 'save_report_note':
+            (new TeacherController())->saveReportNote();
+            break;
+        default:
+            header("Location: index.php");
+            exit;
+    }
+    exit;
+}
+
+// 2. Page Routing (Views)
+switch ($page) {
+    case 'login':
+        (new AuthController())->showLogin();
+        break;
+
+    // Siswa
+    case 'student':
+    case 'student_dashboard':
+        (new StudentController())->index();
+        break;
+    case 'student_courses':
+        (new StudentController())->courses();
+        break;
+    case 'course_detail':
+        (new StudentController())->courseDetail();
+        break;
+
+    // Guru
+    case 'teacher':
+    case 'teacher_dashboard':
+        (new TeacherController())->index();
+        break;
+    case 'teacher_submissions':
+        (new TeacherController())->submissionsList();
+        break;
+    case 'teacher_sessions':
+        (new TeacherController())->manageSessions();
+        break;
+    case 'teacher_attendance_self':
+        (new TeacherController())->attendanceSelf();
+        break;
+    case 'teacher_attendance_class':
+        (new TeacherController())->attendanceClass();
+        break;
+    case 'teacher_contract':
+        (new TeacherController())->contract();
+        break;
+    case 'teacher_gradebook':
+        (new TeacherController())->gradebook();
+        break;
+    case 'teacher_homeroom_reports':
+        (new TeacherController())->homeroomReports();
+        break;
+
+    // Admin & TU
+    case 'admin':
+    case 'admin_dashboard':
+        (new AdminController())->index();
+        break;
+    case 'admin_sessions':
+        (new AdminController())->academicSessions();
+        break;
+    case 'admin_classes':
+        (new AdminController())->classes();
+        break;
+    case 'admin_class_detail':
+        (new AdminController())->classDetail();
+        break;
+    case 'admin_courses':
+        (new AdminController())->courses();
+        break;
+    case 'admin_cms':
+        (new AdminController())->cms();
+        break;
+    case 'admin_users':
+        (new AdminController())->users();
+        break;
+    case 'admin_promotion':
+        (new AdminController())->promotion();
+        break;
+    case 'admin_teacher_attendance':
+        (new AdminController())->teacherAttendanceMonitor();
+        break;
+
+    // Wali Murid
+    case 'parent':
+    case 'parent_dashboard':
+        (new ParentController())->index();
+        break;
+
+    // Cetak Dokumen Resmi
+    case 'print_report':
+        (new PrintController())->printReport();
+        break;
+    case 'print_attendance':
+        (new PrintController())->printAttendance();
+        break;
+    case 'print_skl':
+        (new PrintController())->printSKL();
+        break;
+    case 'print_transcript':
+        (new PrintController())->printTranscript();
+        break;
+
+    // Halaman Landing Page Publik (Default Web App)
+    case '':
+    case 'home':
+    case 'landing':
+        (new HomeController())->index();
+        break;
+
+    // Default Entry (Jika route tidak ditemukan, tampilkan landing page)
+    default:
+        (new HomeController())->index();
+        break;
+}
