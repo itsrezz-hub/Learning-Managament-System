@@ -53,16 +53,21 @@ $roleBadge = [
     <div class="flex items-center gap-2 sm:gap-3 shrink-0">
         <!-- Notification Dropdown -->
         <div class="relative">
-            <button id="notif-toggle-btn" onclick="toggleNotifPopover()" class="btn-press relative p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors">
+            <button id="notif-toggle-btn" onclick="toggleNotifPopover()" aria-label="Buka Notifikasi" class="btn-press relative p-2 rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition-colors">
                 <i data-lucide="bell" class="w-4 h-4"></i>
                 <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-takalarGold-500 ring-2 ring-white"></span>
             </button>
 
-            <!-- Popover -->
-            <div id="notif-popover" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-lift border border-slate-200/90 py-3 z-50 animate-spring-pop">
+            <!-- Popover (Responsive: Full-width card with padding on mobile, right-anchored popover on desktop) -->
+            <div id="notif-popover" class="hidden fixed inset-x-3 top-16 max-w-sm mx-auto sm:max-w-none sm:mx-0 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-white rounded-2xl shadow-lift border border-slate-200/90 py-3 z-50 animate-spring-pop">
                 <div class="px-4 pb-2.5 border-b border-slate-100 flex items-center justify-between">
-                    <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Notifikasi Terkini</h3>
-                    <span class="text-[10px] bg-sky-50 text-brand-700 font-bold px-2 py-0.5 rounded-full border border-brand-200/60">Sistem Aktif</span>
+                    <div class="flex items-center gap-2">
+                        <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Notifikasi Terkini</h3>
+                        <span class="text-[10px] bg-sky-50 text-brand-700 font-bold px-2 py-0.5 rounded-full border border-brand-200/60">Sistem Aktif</span>
+                    </div>
+                    <button type="button" onclick="toggleNotifPopover()" aria-label="Tutup Notifikasi" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                        <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                    </button>
                 </div>
                 <div class="divide-y divide-slate-100 max-h-72 overflow-y-auto custom-scrollbar">
                     <?php if (empty($unreadNotifs)): ?>
@@ -70,8 +75,8 @@ $roleBadge = [
                     <?php else: ?>
                         <?php foreach ($unreadNotifs as $n): ?>
                             <div class="px-4 py-3 hover:bg-slate-50/80 transition-colors cursor-pointer">
-                                <p class="text-xs font-bold text-slate-800 leading-snug"><?= htmlspecialchars($n['title']) ?></p>
-                                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2"><?= htmlspecialchars($n['message']) ?></p>
+                                <p class="text-xs font-bold text-slate-800 leading-snug break-words"><?= htmlspecialchars($n['title']) ?></p>
+                                <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2 break-words"><?= htmlspecialchars($n['message']) ?></p>
                                 <span class="text-[9px] font-mono text-slate-400 mt-1 inline-block"><?= date('d M Y, H:i', strtotime($n['created_at'])) ?></span>
                             </div>
                         <?php endforeach; ?>
@@ -102,7 +107,10 @@ $roleBadge = [
 <script>
 function toggleNotifPopover() {
     const pop = document.getElementById('notif-popover');
-    if (pop) pop.classList.toggle('hidden');
+    if (pop) {
+        pop.classList.toggle('hidden');
+        if (window.lucide) lucide.createIcons();
+    }
 }
 document.addEventListener('click', function(e) {
     const pop = document.getElementById('notif-popover');
