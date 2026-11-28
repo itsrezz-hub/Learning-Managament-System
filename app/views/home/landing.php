@@ -133,10 +133,20 @@
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-slate-50 via-slate-50/90 to-sky-50/30 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-[#030914] text-slate-100 antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden min-h-screen">
+
+    <!-- Global Fluid Aurora Mesh Underlay (Seamless across the ENTIRE Landing Page) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="w-[700px] h-[700px] bg-cyan-500/15 blur-[150px] rounded-full absolute -top-40 -right-20"></div>
+        <div class="w-[650px] h-[650px] bg-indigo-600/20 blur-[160px] rounded-full absolute top-1/4 -left-32"></div>
+        <div class="w-[600px] h-[600px] bg-amber-400/10 blur-[140px] rounded-full absolute top-1/2 right-1/4"></div>
+        <div class="w-[700px] h-[700px] bg-sky-500/15 blur-[150px] rounded-full absolute top-3/4 -left-20"></div>
+        <div class="w-[650px] h-[650px] bg-emerald-500/15 blur-[160px] rounded-full absolute -bottom-40 right-10"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px]"></div>
+    </div>
 
     <!-- 1. TOP MARITIME TICKER BAR (FROSTED GLASS STRIP) -->
-    <div class="bg-brand-950 text-white text-[11px] py-2 px-4 border-b border-white/10 relative z-50">
+    <div class="bg-slate-950/90 text-white text-[11px] py-2 px-4 border-b border-white/10 relative z-50 backdrop-blur-md">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-takalarGold-500/20 text-takalarGold-400 font-bold uppercase tracking-wider border border-takalarGold-400/30 text-[10px] font-mono">
@@ -153,48 +163,48 @@
         </div>
     </div>
 
-    <!-- 2. NAVBAR UTAMA (STICKY LIQUID GLASSPANE) -->
-    <header class="sticky top-0 z-50 bg-white/75 backdrop-blur-2xl border-b border-white/70 shadow-[0_4px_24px_rgba(15,23,42,0.03),inset_0_-1px_0_rgba(226,232,240,0.8)]">
+    <!-- 2. NAVBAR UTAMA (STICKY DARK LIQUID GLASSPANE) -->
+    <header class="sticky top-0 z-50 bg-[#030914]/80 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <!-- Brand Identity -->
             <a href="index.php" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-2xl bg-white p-1 border border-slate-200/80 shadow-crisp flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div class="w-11 h-11 rounded-2xl bg-white/10 p-1 border border-white/20 shadow-crisp flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform backdrop-blur-md">
                     <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMK Negeri 1 Takalar" class="w-9 h-9 object-contain">
                 </div>
                 <div>
-                    <h1 class="font-black text-slate-900 text-sm leading-tight tracking-tight uppercase group-hover:text-brand-600 transition-colors">
+                    <h1 class="font-black text-white text-sm leading-tight tracking-tight uppercase group-hover:text-takalarGold-400 transition-colors">
                         SMK NEGERI 1 TAKALAR
                     </h1>
-                    <p class="text-[11px] text-brand-700 font-bold tracking-wide flex items-center gap-1">
+                    <p class="text-[11px] text-takalarGold-400 font-bold tracking-wide flex items-center gap-1">
                         <span>Galesong, Sulawesi Selatan</span>
-                        <span class="text-slate-300">&bull;</span>
-                        <span class="text-emerald-700">Akreditasi A</span>
+                        <span class="text-slate-500">&bull;</span>
+                        <span class="text-emerald-400">Akreditasi A</span>
                     </p>
                 </div>
             </a>
 
             <!-- Nav Links -->
-            <nav class="hidden lg:flex items-center gap-7 text-xs font-bold text-slate-600">
-                <a href="#beranda" class="text-brand-700 hover:text-brand-800 transition-colors">Beranda</a>
-                <a href="#keunggulan" class="hover:text-brand-700 transition-colors">Peran & Fitur</a>
-                <a href="#profil" class="hover:text-brand-700 transition-colors">Profil Sekolah</a>
-                <a href="#jurusan" class="hover:text-brand-700 transition-colors">12 Program Keahlian</a>
-                <a href="#berita" class="hover:text-brand-700 transition-colors">Berita & CMS</a>
-                <a href="#kontak" class="hover:text-brand-700 transition-colors">Kontak</a>
+            <nav class="hidden lg:flex items-center gap-7 text-xs font-bold text-slate-300">
+                <a href="#beranda" class="text-white hover:text-takalarGold-400 transition-colors">Beranda</a>
+                <a href="#keunggulan" class="hover:text-white transition-colors">Peran & Fitur</a>
+                <a href="#profil" class="hover:text-white transition-colors">Profil Sekolah</a>
+                <a href="#jurusan" class="hover:text-white transition-colors">12 Program Keahlian</a>
+                <a href="#berita" class="hover:text-white transition-colors">Berita & CMS</a>
+                <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
             </nav>
 
             <!-- Action Button -->
             <div class="flex items-center gap-3">
                 <?php if (!empty($currentUser)): ?>
-                    <a href="index.php?page=<?= strtolower($currentUser['role']) ?>_dashboard" class="btn-press px-4 py-2.5 rounded-2xl bg-gradient-to-r from-brand-900 to-brand-800 hover:from-brand-800 hover:to-brand-700 text-white text-xs font-bold shadow-ambient flex items-center gap-2 border border-white/20">
+                    <a href="index.php?page=<?= strtolower($currentUser['role']) ?>_dashboard" class="btn-press px-4 py-2.5 rounded-2xl bg-gradient-to-r from-brand-700 to-indigo-700 hover:from-brand-600 hover:to-indigo-600 text-white text-xs font-bold shadow-ambient flex items-center gap-2 border border-white/20">
                         <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                         <span>Dashboard (<?= htmlspecialchars($currentUser['name']) ?>)</span>
                     </a>
-                    <a href="index.php?action=logout" class="btn-press p-2 rounded-xl border border-slate-200/80 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition-colors" title="Keluar">
+                    <a href="index.php?action=logout" class="btn-press p-2 rounded-xl border border-white/10 hover:bg-rose-500/20 hover:text-rose-300 text-slate-400 transition-colors" title="Keluar">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
                 <?php else: ?>
-                    <a href="index.php?page=login" class="btn-press px-5 py-2.5 rounded-2xl bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 hover:from-brand-900 hover:to-brand-700 text-white text-xs font-black shadow-ambient flex items-center gap-2 border border-white/15">
+                    <a href="index.php?page=login" class="btn-press px-5 py-2.5 rounded-2xl bg-gradient-to-r from-brand-600 via-indigo-600 to-sky-500 hover:from-brand-500 hover:to-sky-400 text-white text-xs font-black shadow-[0_10px_25px_-5px_rgba(37,99,235,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] flex items-center gap-2 border border-white/20">
                         <i data-lucide="lock" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                         <span>Masuk ke Portal LMS</span>
                     </a>
@@ -390,178 +400,178 @@
         </div>
     </section>
 
-    <!-- 4. STATISTIK TELEMETRY DOKUMENTER (HORIZONTAL LIQUID GLASS TICKER) -->
+    <!-- 4. STATISTIK TELEMETRY DOKUMENTER (HORIZONTAL DARK LIQUID GLASS TICKER) -->
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 liquid-glass rounded-3xl p-6 shadow-lift border border-white/80">
-            <div class="p-3 text-center border-r border-slate-200/60 last:border-0">
-                <span class="text-2xl sm:text-3xl font-black text-brand-800 font-mono block"><?= htmlspecialchars($stats['students']) ?></span>
-                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Siswa Binaan Aktif</span>
-                <span class="text-[10px] text-slate-500 font-medium">376 Laki-laki &bull; 251 Perempuan</span>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 liquid-glass-dark rounded-3xl p-6 sm:p-7 shadow-2xl border border-white/15">
+            <div class="p-3 text-center border-r border-white/10 last:border-0">
+                <span class="text-2xl sm:text-3xl font-black text-sky-400 font-mono block drop-shadow-[0_0_12px_rgba(56,189,248,0.4)]"><?= htmlspecialchars($stats['students']) ?></span>
+                <span class="text-xs font-extrabold text-white mt-1 block">Siswa Binaan Aktif</span>
+                <span class="text-[10px] text-slate-400 font-medium">376 Laki-laki &bull; 251 Perempuan</span>
             </div>
-            <div class="p-3 text-center border-r border-slate-200/60 last:border-0">
-                <span class="text-2xl sm:text-3xl font-black text-takalarGold-600 font-mono block"><?= htmlspecialchars($stats['classes']) ?></span>
-                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Rombel Terdaftar</span>
-                <span class="text-[10px] text-slate-500 font-medium">Tingkat X, XI, & XII</span>
+            <div class="p-3 text-center border-r border-white/10 last:border-0">
+                <span class="text-2xl sm:text-3xl font-black text-takalarGold-400 font-mono block drop-shadow-[0_0_12px_rgba(251,191,36,0.4)]"><?= htmlspecialchars($stats['classes']) ?></span>
+                <span class="text-xs font-extrabold text-white mt-1 block">Rombel Terdaftar</span>
+                <span class="text-[10px] text-slate-400 font-medium">Tingkat X, XI, & XII</span>
             </div>
-            <div class="p-3 text-center border-r border-slate-200/60 last:border-0">
-                <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono block">100%</span>
-                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Akreditasi "A"</span>
-                <span class="text-[10px] text-slate-500 font-medium">BAN-SM Provinsi Sulsel</span>
+            <div class="p-3 text-center border-r border-white/10 last:border-0">
+                <span class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono block drop-shadow-[0_0_12px_rgba(52,211,153,0.4)]">100%</span>
+                <span class="text-xs font-extrabold text-white mt-1 block">Akreditasi "A"</span>
+                <span class="text-[10px] text-slate-400 font-medium">BAN-SM Provinsi Sulsel</span>
             </div>
             <div class="p-3 text-center">
-                <span class="text-2xl sm:text-3xl font-black text-indigo-600 font-mono block">16 Sesi</span>
-                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Struktur Modul LMS</span>
-                <span class="text-[10px] text-slate-500 font-medium">Terintegrasi E-Rapor Resmi</span>
+                <span class="text-2xl sm:text-3xl font-black text-indigo-400 font-mono block drop-shadow-[0_0_12px_rgba(129,140,248,0.4)]">16 Sesi</span>
+                <span class="text-xs font-extrabold text-white mt-1 block">Struktur Modul LMS</span>
+                <span class="text-[10px] text-slate-400 font-medium">Terintegrasi E-Rapor Resmi</span>
             </div>
         </div>
     </section>
 
     <!-- 4.5 INTERACTIVE ROLE SHOWCASE SECTION (KEUNGGULAN SESUAI PERAN PENGGUNA) -->
-    <section id="keunggulan" class="pt-20 pb-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-[11px] font-mono font-bold uppercase tracking-wider">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-600"></i>
+    <section id="keunggulan" class="pt-24 pb-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 border border-brand-400/30 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-wider backdrop-blur-md">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                 <span>Pengalaman Digital Terpadu</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 Dirancang Khusus untuk Setiap Peran Sekolah
             </h2>
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Pilih peran di bawah ini untuk melihat fitur utama yang dirancang untuk mempermudah kegiatan akademik harian Anda.
             </p>
 
             <!-- Role Selector Pill Switcher -->
             <div class="flex flex-wrap items-center justify-center gap-2 pt-4">
-                <button onclick="switchRoleShowcase('student')" id="btn-role-student" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-800 text-white shadow-ambient">
+                <button onclick="switchRoleShowcase('student')" id="btn-role-student" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.45)] border border-white/20">
                     👨‍🎓 Siswa Mandiri
                 </button>
-                <button onclick="switchRoleShowcase('teacher')" id="btn-role-teacher" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                <button onclick="switchRoleShowcase('teacher')" id="btn-role-teacher" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-slate-300 hover:bg-white/15 border border-white/15 backdrop-blur-md">
                     👨‍🏫 Dewan Guru
                 </button>
-                <button onclick="switchRoleShowcase('parent')" id="btn-role-parent" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                <button onclick="switchRoleShowcase('parent')" id="btn-role-parent" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-slate-300 hover:bg-white/15 border border-white/15 backdrop-blur-md">
                     👨‍👩‍👦 Orang Tua / Wali
                 </button>
-                <button onclick="switchRoleShowcase('admin')" id="btn-role-admin" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                <button onclick="switchRoleShowcase('admin')" id="btn-role-admin" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-slate-300 hover:bg-white/15 border border-white/15 backdrop-blur-md">
                     🏛️ Tata Usaha / Admin
                 </button>
             </div>
         </div>
 
-        <!-- Dynamic Role Content Card (Liquid Glass) -->
-        <div class="liquid-glass rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lift">
+        <!-- Dynamic Role Content Card (Dark Liquid Glass) -->
+        <div class="liquid-glass-dark rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl">
             <!-- 1. Student Content -->
             <div id="role-panel-student" class="role-panel grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="book-open" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">16 Sesi Pembelajaran & Modul</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Akses modul PDF, materi praktikum, silabus, dan presensi per pertemuan yang terstruktur rapi.</p>
+                    <h4 class="font-extrabold text-sm text-white">16 Sesi Pembelajaran & Modul</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Akses modul PDF, materi praktikum, silabus, dan presensi per pertemuan yang terstruktur rapi.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="message-circle" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Konsultasi Langsung WhatsApp</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Hubungi wali kelas atau guru mapel secara langsung dengan identitas & topik pertanyaan otomatis.</p>
+                    <h4 class="font-extrabold text-sm text-white">Konsultasi Langsung WhatsApp</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Hubungi wali kelas atau guru mapel secara langsung dengan identitas & topik pertanyaan otomatis.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="printer" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Cetak Rapor Digital Resmi</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Unduh lembar rapor resmi semester ganjil lengkap dengan kop sekolah, rekap nilai, dan pengesahan.</p>
+                    <h4 class="font-extrabold text-sm text-white">Cetak Rapor Digital Resmi</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Unduh lembar rapor resmi semester ganjil lengkap dengan kop sekolah, rekap nilai, dan pengesahan.</p>
                 </div>
             </div>
 
             <!-- 2. Teacher Content -->
             <div id="role-panel-teacher" class="role-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="user-check" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Presensi Kelas Cepat</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Sistem checklist presensi pertemuan 1–16 dengan opsi Hadir, Izin, Sakit, atau Alpa hanya dalam beberapa detik.</p>
+                    <h4 class="font-extrabold text-sm text-white">Presensi Kelas Cepat</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Sistem checklist presensi pertemuan 1–16 dengan opsi Hadir, Izin, Sakit, atau Alpa hanya dalam beberapa detik.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="check-square" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Koreksi & Bobot Kontrak Belajar</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Atur mandiri persentase penilaian (Tugas, Kuis, UTS, UAS) dan berikan skor serta umpan balik kepada siswa.</p>
+                    <h4 class="font-extrabold text-sm text-white">Koreksi & Bobot Kontrak Belajar</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Atur mandiri persentase penilaian (Tugas, Kuis, UTS, UAS) dan berikan skor serta umpan balik kepada siswa.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="clipboard-check" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Presensi Mandiri GPS Dewan Guru</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Catat kehadiran harian dewan guru dengan geotagging radius sekolah dan riwayat jam masuk-pulang.</p>
+                    <h4 class="font-extrabold text-sm text-white">Presensi Mandiri GPS Dewan Guru</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Catat kehadiran harian dewan guru dengan geotagging radius sekolah dan riwayat jam masuk-pulang.</p>
                 </div>
             </div>
 
             <!-- 3. Parent Content -->
             <div id="role-panel-parent" class="role-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="heart" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Pemantauan Presensi Anak</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Orang tua dapat memantau secara real-time apakah anak hadir, izin, sakit, atau tidak masuk sekolah.</p>
+                    <h4 class="font-extrabold text-sm text-white">Pemantauan Presensi Anak</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Orang tua dapat memantau secara real-time apakah anak hadir, izin, sakit, atau tidak masuk sekolah.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="award" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Transparansi Nilai & Tugas</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Lihat perkembangan nilai akademik seluruh mata pelajaran dan tugas yang telah diselesaikan anak.</p>
+                    <h4 class="font-extrabold text-sm text-white">Transparansi Nilai & Tugas</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Lihat perkembangan nilai akademik seluruh mata pelajaran dan tugas yang telah diselesaikan anak.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="phone-call" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Komunikasi Wali Kelas</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Akses cepat nomor WhatsApp resmi wali kelas untuk konsultasi perkembangan karakter putra-putri.</p>
+                    <h4 class="font-extrabold text-sm text-white">Komunikasi Wali Kelas</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Akses cepat nomor WhatsApp resmi wali kelas untuk konsultasi perkembangan karakter putra-putri.</p>
                 </div>
             </div>
 
             <!-- 4. Admin Content -->
             <div id="role-panel-admin" class="role-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="users" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Master Data Akun & Siswa</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Kelola ratusan akun siswa, guru, rombel kelas, serta sinkronisasi nomor WhatsApp kontak guru secara real-time.</p>
+                    <h4 class="font-extrabold text-sm text-white">Master Data Akun & Siswa</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Kelola ratusan akun siswa, guru, rombel kelas, serta sinkronisasi nomor WhatsApp kontak guru secara real-time.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="newspaper" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Mading Digital & CMS Berita</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Publikasikan pengumuman PPDB, artikel prestasi sekolah, dan agenda kegiatan langsung ke portal publik.</p>
+                    <h4 class="font-extrabold text-sm text-white">Mading Digital & CMS Berita</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Publikasikan pengumuman PPDB, artikel prestasi sekolah, dan agenda kegiatan langsung ke portal publik.</p>
                 </div>
-                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
-                    <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold">
+                <div class="p-5 rounded-2xl bg-white/[0.05] border border-white/10 space-y-2 hover:bg-white/[0.08] transition-all text-white">
+                    <div class="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-300 border border-teal-400/30 flex items-center justify-center font-bold">
                         <i data-lucide="activity" class="w-5 h-5"></i>
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900">Monitoring Presensi Guru Real-Time</h4>
-                    <p class="text-xs text-slate-500 leading-relaxed">Pantau ketertiban absensi seluruh guru dan tenaga pendidik setiap hari kerja dengan radius GPS akurat.</p>
+                    <h4 class="font-extrabold text-sm text-white">Monitoring Presensi Guru Real-Time</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed">Pantau ketertiban absensi seluruh guru dan tenaga pendidik setiap hari kerja dengan radius GPS akurat.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 5. 12 PROGRAM KEAHLIAN BENTO GRID SECTION -->
+    <!-- 5. 12 PROGRAM KEAHLIAN BENTO GRID SECTION (DARK LIQUID GLASS) -->
     <section id="jurusan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2 mb-12">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-brand-50 border border-brand-200 text-brand-800 text-[11px] font-mono font-bold uppercase tracking-wider">
-                <i data-lucide="layers" class="w-3.5 h-3.5 text-brand-600"></i>
+        <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-14">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 border border-brand-400/30 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-wider backdrop-blur-md">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                 <span>Kurikulum Vokasi Industri</span>
             </div>
-            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+            <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
                 12 Program Keahlian Unggulan
             </h2>
-            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Dirancang untuk memenuhi kebutuhan ketenagakerjaan sektor industri maritim, teknologi telekomunikasi, rekayasa mesin, hingga kesehatan masyarakat.
             </p>
         </div>
@@ -570,7 +580,7 @@
         $clusters = [
             'Kemaritiman & Kelautan' => [
                 'icon' => 'anchor',
-                'badge' => 'bg-sky-50 text-sky-800 border-sky-200',
+                'badge' => 'bg-sky-500/20 text-sky-300 border-sky-400/30',
                 'items' => [
                     ['title' => 'Nautika Kapal Penangkap Ikan', 'code' => 'NKPI', 'desc' => 'Navigasi kompas, radar maritim, teknik olah gerak kapal penangkap ikan, dan regulasi keselamatan laut internasional (SOLAS).'],
                     ['title' => 'Agribisnis Perikanan Air Tawar', 'code' => 'APAT', 'desc' => 'Teknologi bioflok modern, pembenihan dan pembesaran ikan ekonomis tinggi, serta formulasi pakan ramah lingkungan.'],
@@ -579,7 +589,7 @@
             ],
             'Teknologi Informasi & Komunikasi' => [
                 'icon' => 'network',
-                'badge' => 'bg-brand-50 text-brand-800 border-brand-200',
+                'badge' => 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30',
                 'items' => [
                     ['title' => 'Teknik Komputer dan Jaringan (TKJ)', 'code' => 'TKJ', 'desc' => 'Keamanan siber, konfigurasi firewall Mikrotik/Cisco, VPN tunneling, perakitan perangkat keras, dan topologi WAN.'],
                     ['title' => 'Teknik Jaringan Komputer & Telekomunikasi', 'code' => 'TJKT', 'desc' => 'Administrasi server Linux, penyambungan fiber optic FTTH, arsitektur cloud AWS/GCP, dan infrastruktur transmisi data.'],
@@ -587,7 +597,7 @@
             ],
             'Teknik Rekayasa, Bangunan & Otomotif' => [
                 'icon' => 'wrench',
-                'badge' => 'bg-amber-50 text-amber-800 border-amber-200',
+                'badge' => 'bg-amber-500/20 text-takalarGold-300 border-amber-400/30',
                 'items' => [
                     ['title' => 'Desain Pemodelan & Informasi Bangunan (DPIB)', 'code' => 'DPIB', 'desc' => 'Perancangan arsitektur CAD 2D/3D, pemodelan BIM Revit, perhitungan estimasi volume RAB, dan survei pemetaan kontur tanah.'],
                     ['title' => 'Teknik Otomotif', 'code' => 'OTO', 'desc' => 'Diagnostik engine scan komputerisasi, analisis emisi gas buang, perbaikan sistem transmisi hidraulis dan mekanikal alat berat.'],
@@ -597,7 +607,7 @@
             ],
             'Layanan Kesehatan & Hospitality' => [
                 'icon' => 'heart-pulse',
-                'badge' => 'bg-rose-50 text-rose-800 border-rose-200',
+                'badge' => 'bg-rose-500/20 text-rose-300 border-rose-400/30',
                 'items' => [
                     ['title' => 'Layanan Kesehatan', 'code' => 'KES', 'desc' => 'Pemeriksaan tanda vital dasar, edukasi higienitas sanitasi lingkungan, administrasi farmasi, dan pertolongan pertama (P3K).'],
                     ['title' => 'Layanan Penunjang Keperawatan & Caregiving', 'code' => 'KEP-CARE', 'desc' => 'Pendampingan kebutuhan dasar lansia dan pasien rawat inap, etika keperawatan profesional, serta pemenuhan nutrisi terapi.'],
@@ -607,37 +617,37 @@
         ];
         ?>
 
-        <div class="space-y-10">
+        <div class="space-y-12">
             <?php foreach ($clusters as $clusterName => $c): ?>
                 <div class="space-y-4">
-                    <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200">
-                        <i data-lucide="<?= $c['icon'] ?>" class="w-4 h-4 text-brand-700"></i>
-                        <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider"><?= $clusterName ?></h3>
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded border <?= $c['badge'] ?>">
+                    <div class="flex items-center gap-2.5 pb-2.5 border-b border-white/10">
+                        <i data-lucide="<?= $c['icon'] ?>" class="w-4 h-4 text-sky-400"></i>
+                        <h3 class="text-sm font-black text-white uppercase tracking-wider"><?= $clusterName ?></h3>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg border <?= $c['badge'] ?>">
                             <?= count($c['items']) ?> Program
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                         <?php foreach ($c['items'] as $m): ?>
-                            <div class="card-bento p-5 rounded-xl flex flex-col justify-between">
+                            <div class="liquid-glass-dark p-6 rounded-3xl flex flex-col justify-between border border-white/15 hover:border-sky-400/40 text-white hover:bg-white/[0.08] transition-all group shadow-xl">
                                 <div>
-                                    <div class="flex items-center justify-between mb-2.5">
-                                        <span class="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-takalarGold-300 border border-white/15">
                                             <?= $m['code'] ?>
                                         </span>
-                                        <span class="text-[10px] text-emerald-600 font-bold flex items-center gap-1">
-                                            <i data-lucide="check-circle" class="w-3 h-3"></i> Siap Kerja
+                                        <span class="text-[10px] text-emerald-400 font-bold flex items-center gap-1 drop-shadow-[0_0_8px_rgba(52,211,153,0.3)]">
+                                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Siap Kerja
                                         </span>
                                     </div>
-                                    <h4 class="font-extrabold text-sm text-slate-900 leading-snug mb-2">
+                                    <h4 class="font-extrabold text-sm text-white leading-snug mb-2 group-hover:text-sky-300 transition-colors">
                                         <?= htmlspecialchars($m['title']) ?>
                                     </h4>
-                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                    <p class="text-xs text-slate-300 leading-relaxed">
                                         <?= htmlspecialchars($m['desc']) ?>
                                     </p>
                                 </div>
-                                <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] font-bold text-brand-700">
+                                <div class="pt-3.5 mt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] font-bold text-sky-400 group-hover:translate-x-1 transition-transform">
                                     <span>Kurikulum Merdeka SMK</span>
                                     <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                                 </div>
@@ -649,30 +659,30 @@
         </div>
     </section>
 
-    <!-- 6. SAMBUTAN PIMPINAN SEKOLAH -->
-    <section id="profil" class="py-16 bg-white border-y border-slate-200/90">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- 6. SAMBUTAN PIMPINAN SEKOLAH (SEAMLESS DARK LIQUID GLASS) -->
+    <section id="profil" class="py-20 border-y border-white/10 bg-white/[0.02] text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-4 flex flex-col items-center text-center p-6 rounded-2xl bg-slate-50 border border-slate-200">
-                    <div class="w-32 h-32 rounded-2xl bg-brand-800 text-takalarGold-400 flex items-center justify-center font-black text-3xl shadow-ambient border-2 border-brand-700 mb-4">
+                <div class="lg:col-span-4 flex flex-col items-center text-center p-7 rounded-3xl liquid-glass-dark border border-white/15 shadow-2xl">
+                    <div class="w-32 h-32 rounded-3xl bg-gradient-to-tr from-brand-900 via-brand-800 to-sky-700 text-takalarGold-400 flex items-center justify-center font-black text-3xl shadow-[0_0_30px_rgba(37,99,235,0.35)] border border-white/20 mb-4">
                         KS
                     </div>
-                    <h4 class="font-extrabold text-sm text-slate-900 leading-tight"><?= htmlspecialchars($school['principal_name']) ?></h4>
-                    <p class="text-xs text-brand-700 font-bold mt-0.5">Kepala UPT SMK Negeri 1 Takalar</p>
+                    <h4 class="font-extrabold text-sm text-white leading-tight"><?= htmlspecialchars($school['principal_name']) ?></h4>
+                    <p class="text-xs text-takalarGold-400 font-bold mt-1">Kepala UPT SMK Negeri 1 Takalar</p>
                     <p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: <?= htmlspecialchars($school['principal_nip']) ?></p>
                 </div>
                 <div class="lg:col-span-8 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded bg-brand-50 text-brand-800 text-[11px] font-mono font-bold uppercase tracking-wider border border-brand-200">
-                        <i data-lucide="message-square" class="w-3 h-3 text-brand-600"></i>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/15 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-wider border border-brand-400/30 backdrop-blur-md">
+                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                         <span>Amanat Pimpinan Sekolah</span>
                     </div>
-                    <h2 class="text-2xl font-black tracking-tight text-slate-900 leading-tight">
+                    <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
                         Membangun Generasi Vokasi Berdaya Saing Tinggi & Berkarakter Mulia
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
                         Selamat datang di portal resmi pembelajaran dan informasi UPT SMK Negeri 1 Takalar. Terletak strategis di kawasan pesisir Galesong, kami bertekad menghadirkan pendidikan vokasi berkualitas unggul yang langsung menjawab kebutuhan DUDI (Dunia Usaha dan Dunia Industri).
                     </p>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed text-justify">
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
                         Dengan implementasi Course & Learning Management System (LMS) terpadu ini, seluruh alur akademik—mulai dari perencanaan 16 sesi pembelajaran, presensi guru & siswa, pengumpulan tugas digital, hingga e-rapor resmi—berjalan secara transparan, tepat waktu, dan akuntabel.
                     </p>
                 </div>
@@ -680,56 +690,58 @@
         </div>
     </section>
 
-    <!-- 7. BERITA & PENGUMUMAN CMS -->
+    <!-- 7. BERITA & PENGUMUMAN CMS (DARK LIQUID GLASS) -->
     <section id="berita" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-                <span class="text-[10px] font-mono text-brand-700 uppercase tracking-widest font-bold block mb-1">Mading Sekolah Digital</span>
-                <h2 class="text-2xl font-black text-slate-900 tracking-tight">Warta & Pengumuman Terbaru</h2>
+                <span class="text-[10px] font-mono text-takalarGold-400 uppercase tracking-widest font-bold block mb-1">Mading Sekolah Digital</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Warta & Pengumuman Terbaru</h2>
             </div>
         </div>
 
         <?php if (!empty($posts)): ?>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 <?php foreach ($posts as $p): ?>
-                    <article class="card-bento p-5 rounded-xl flex flex-col justify-between">
-                        <div class="space-y-2.5">
+                    <article class="liquid-glass-dark p-6 rounded-3xl flex flex-col justify-between border border-white/15 hover:border-sky-400/40 text-white hover:bg-white/[0.08] transition-all group shadow-xl">
+                        <div class="space-y-3">
                             <div class="flex items-center justify-between text-[10px] font-mono">
-                                <span class="px-2 py-0.5 rounded font-bold uppercase <?= $p['category'] === 'ANNOUNCEMENT' ? 'bg-amber-50 text-amber-800 border border-amber-200' : 'bg-brand-50 text-brand-800 border border-brand-200' ?>">
+                                <span class="px-2.5 py-0.5 rounded-lg font-bold uppercase <?= $p['category'] === 'ANNOUNCEMENT' ? 'bg-amber-500/20 text-takalarGold-300 border border-amber-400/30' : 'bg-brand-500/20 text-sky-300 border border-brand-400/30' ?>">
                                     <?= htmlspecialchars($p['category']) ?>
                                 </span>
                                 <span class="text-slate-400"><?= date('d M Y', strtotime($p['published_at'] ?? $p['created_at'])) ?></span>
                             </div>
-                            <h3 class="font-extrabold text-sm text-slate-900 leading-snug line-clamp-2 hover:text-brand-700 transition-colors">
+                            <h3 class="font-extrabold text-sm text-white leading-snug line-clamp-2 group-hover:text-sky-300 transition-colors">
                                 <?= htmlspecialchars($p['title']) ?>
                             </h3>
-                            <p class="text-xs text-slate-500 leading-relaxed line-clamp-3">
+                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
                                 <?= htmlspecialchars($p['excerpt'] ?: strip_tags($p['content'])) ?>
                             </p>
                         </div>
-                        <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400">
-                            <span class="flex items-center gap-1"><i data-lucide="user" class="w-3 h-3"></i> <?= htmlspecialchars($p['author_name'] ?? 'Admin TU') ?></span>
-                            <span class="flex items-center gap-1 font-mono"><i data-lucide="eye" class="w-3 h-3"></i> <?= number_format($p['views_count'] ?? 0) ?> views</span>
+                        <div class="pt-3.5 mt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                            <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-sky-400"></i> <?= htmlspecialchars($p['author_name'] ?? 'Admin TU') ?></span>
+                            <span class="flex items-center gap-1.5 font-mono"><i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i> <?= number_format($p['views_count'] ?? 0) ?> views</span>
                         </div>
                     </article>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="p-8 text-center text-xs text-slate-400 bg-white rounded-xl border border-slate-200">
+            <div class="p-8 text-center text-xs text-slate-400 liquid-glass-dark rounded-3xl border border-white/15">
                 Belum ada pengumuman yang dipublikasikan saat ini.
             </div>
         <?php endif; ?>
     </section>
 
-    <!-- 8. FOOTER RESMI SEKOLAH -->
-    <footer id="kontak" class="bg-brand-950 text-white border-t border-white/10 pt-16 pb-8 text-xs">
+    <!-- 8. FOOTER RESMI SEKOLAH (SEAMLESS MIDNIGHT GLASS) -->
+    <footer id="kontak" class="bg-[#020610] text-white border-t border-white/10 pt-16 pb-8 text-xs relative z-10 backdrop-blur-3xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
                 <div class="md:col-span-5 space-y-3">
                     <div class="flex items-center gap-3">
-                        <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMKN 1 Takalar" class="w-9 h-9 object-contain bg-white p-1 rounded-lg">
+                        <div class="w-10 h-10 rounded-xl bg-white/10 p-1 border border-white/15 flex items-center justify-center shrink-0 backdrop-blur-md">
+                            <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMKN 1 Takalar" class="w-8 h-8 object-contain">
+                        </div>
                         <div>
-                            <h4 class="font-black text-sm uppercase tracking-tight">SMK NEGERI 1 TAKALAR</h4>
+                            <h4 class="font-black text-sm uppercase tracking-tight text-white">SMK NEGERI 1 TAKALAR</h4>
                             <p class="text-[10px] text-takalarGold-400 font-mono">NPSN: 40301565 &bull; Terakreditasi "A"</p>
                         </div>
                     </div>
@@ -747,7 +759,7 @@
 
                 <div class="md:col-span-3 space-y-2">
                     <h5 class="font-bold text-slate-200 text-xs uppercase tracking-wider">Akses Portal</h5>
-                    <ul class="space-y-1 text-slate-400 text-[11px]">
+                    <ul class="space-y-1.5 text-slate-400 text-[11px]">
                         <li><a href="index.php?page=login" class="hover:text-takalarGold-400 transition-colors">Login Dewan Guru</a></li>
                         <li><a href="index.php?page=login" class="hover:text-takalarGold-400 transition-colors">Login Siswa Mandiri</a></li>
                         <li><a href="index.php?page=login" class="hover:text-takalarGold-400 transition-colors">Portal Orang Tua</a></li>
@@ -766,7 +778,7 @@
     <script>
         lucide.createIcons();
 
-        // Role Showcase Tab Switcher (Liquid Glass Interactive Switch)
+        // Role Showcase Tab Switcher (Dark Liquid Glass Interactive Switch)
         function switchRoleShowcase(role) {
             const roles = ['student', 'teacher', 'parent', 'admin'];
             roles.forEach(r => {
@@ -783,9 +795,9 @@
                 }
                 if (btn) {
                     if (r === role) {
-                        btn.className = 'role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-800 text-white shadow-ambient';
+                        btn.className = 'role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-600 text-white shadow-[0_0_20px_rgba(37,99,235,0.45)] border border-white/20';
                     } else {
-                        btn.className = 'role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+                        btn.className = 'role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-slate-300 hover:bg-white/15 border border-white/15 backdrop-blur-md';
                     }
                 }
             });

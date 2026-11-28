@@ -157,31 +157,31 @@ require_once __DIR__ . '/../layouts/header.php';
                         <?php else: ?>
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <?php foreach (array_slice($enrolledCourses, 0, 4) as $c): ?>
-                                    <div class="group p-5 rounded-2xl border border-white/80 hover:border-brand-400/60 bg-white/50 hover:bg-white/85 backdrop-blur-md transition-all shadow-2xs hover:shadow-ambient flex flex-col justify-between">
+                                    <div class="group p-5 rounded-2xl border border-white/10 hover:border-sky-400/40 bg-white/[0.05] hover:bg-white/[0.09] backdrop-blur-md transition-all shadow-xl flex flex-col justify-between text-white">
                                         <div class="space-y-2">
                                             <div class="flex items-center justify-between">
-                                                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-white/80 border border-slate-200 text-slate-700 shadow-2xs">
+                                                <span class="px-2.5 py-0.5 rounded-full font-mono text-[10px] font-bold bg-white/10 border border-white/15 text-takalarGold-400 shadow-2xs">
                                                     <?= htmlspecialchars($c['course_code']) ?>
                                                 </span>
-                                                <span class="text-[10px] font-semibold text-slate-500 flex items-center gap-1">
-                                                    <i data-lucide="calendar" class="w-3 h-3 text-brand-500"></i>
+                                                <span class="text-[10px] font-semibold text-slate-400 flex items-center gap-1">
+                                                    <i data-lucide="calendar" class="w-3 h-3 text-sky-400"></i>
                                                     <?= htmlspecialchars($c['schedule_day'] ?? 'Senin') ?>
                                                 </span>
                                             </div>
-                                            <h4 class="text-xs sm:text-sm font-bold text-slate-900 group-hover:text-brand-700 transition-colors line-clamp-1">
+                                            <h4 class="text-xs sm:text-sm font-bold text-white group-hover:text-sky-300 transition-colors line-clamp-1">
                                                 <?= htmlspecialchars($c['course_name']) ?>
                                             </h4>
-                                            <p class="text-[11px] text-slate-500 flex items-center gap-1.5">
+                                            <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
                                                 <i data-lucide="user-check" class="w-3 h-3 text-slate-400"></i>
                                                 <span class="truncate"><?= htmlspecialchars($c['teacher_name'] ?? 'Guru Pengampu') ?></span>
                                             </p>
                                         </div>
 
-                                        <div class="pt-3 mt-3 border-t border-slate-200/50 flex items-center justify-between text-[11px]">
-                                            <span class="font-mono text-[10px] text-slate-500">
+                                        <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+                                            <span class="font-mono text-[10px] text-slate-400">
                                                 <?= htmlspecialchars($c['start_time'] ? substr($c['start_time'], 0, 5) : '08:00') ?> - <?= htmlspecialchars($c['end_time'] ? substr($c['end_time'], 0, 5) : '10:00') ?> WITA
                                             </span>
-                                            <a href="index.php?page=course_detail&id=<?= $c['id'] ?>" class="font-bold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                                            <a href="index.php?page=course_detail&id=<?= $c['id'] ?>" class="font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                                                 <span>Buka 16 Sesi</span>
                                                 <i data-lucide="chevron-right" class="w-3 h-3"></i>
                                             </a>
@@ -206,24 +206,24 @@ require_once __DIR__ . '/../layouts/header.php';
                             </div>
                         </div>
 
-                        <!-- Search Bar & Multi-Type Filters for Tasks -->
+                        <!-- Search Bar & Multi-Type Filters for Tasks (Dark Liquid Glass) -->
                         <div class="flex flex-wrap items-center gap-2.5 pt-1">
                             <div class="relative flex-1 min-w-[200px]">
                                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-                                <input type="text" id="student-task-search" oninput="filterStudentTasks()" placeholder="Cari judul tugas atau mata pelajaran..." class="w-full pl-9 pr-8 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 transition-all">
-                                <button id="student-task-search-clear" onclick="clearStudentTaskSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-0.5 rounded-md hover:bg-slate-200/50">
+                                <input type="text" id="student-task-search" oninput="filterStudentTasks()" placeholder="Cari judul tugas atau mata pelajaran..." class="w-full pl-9 pr-8 py-2.5 bg-white/[0.06] border border-white/15 rounded-2xl text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 transition-all backdrop-blur-md">
+                                <button id="student-task-search-clear" onclick="clearStudentTaskSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1 rounded-lg hover:bg-white/10">
                                     <i data-lucide="x" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
 
-                            <select id="student-task-filter-status" onchange="filterStudentTasks()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500">
+                            <select id="student-task-filter-status" onchange="filterStudentTasks()" class="px-3.5 py-2.5 bg-slate-900/90 border border-white/15 rounded-2xl text-xs font-semibold text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 backdrop-blur-md">
                                 <option value="ALL">Semua Status</option>
                                 <option value="PENDING">Belum Dikumpulkan</option>
                                 <option value="SUBMITTED">Menunggu Penilaian</option>
                                 <option value="GRADED">Sudah Dinilai</option>
                             </select>
 
-                            <select id="student-task-filter-category" onchange="filterStudentTasks()" class="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500">
+                            <select id="student-task-filter-category" onchange="filterStudentTasks()" class="px-3.5 py-2.5 bg-slate-900/90 border border-white/15 rounded-2xl text-xs font-semibold text-slate-200 focus:outline-none focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 backdrop-blur-md">
                                 <option value="ALL">Semua Kategori</option>
                                 <option value="TASK">Tugas Praktikum</option>
                                 <option value="QUIZ">Kuis Online</option>
@@ -236,7 +236,7 @@ require_once __DIR__ . '/../layouts/header.php';
                             <?php foreach ($upcomingTasks as $task): 
                                 $statusVal = !empty($task['submission_status']) ? $task['submission_status'] : 'PENDING';
                             ?>
-                                <div class="student-task-card p-4 rounded-2xl border border-white/80 hover:border-sky-300 bg-white/50 hover:bg-white/85 backdrop-blur-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-2xs"
+                                <div class="student-task-card p-4 rounded-2xl border border-white/10 hover:border-sky-400/40 bg-white/[0.05] hover:bg-white/[0.08] backdrop-blur-md transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xl text-white"
                                     data-title="<?= htmlspecialchars(strtolower($task['title'])) ?>"
                                     data-course="<?= htmlspecialchars(strtolower($task['course_name'])) ?>"
                                     data-category="<?= htmlspecialchars($task['category']) ?>"
@@ -303,15 +303,15 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> WhatsApp Aktif
                             </span>
                         </div>
-                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/60 backdrop-blur-md border border-white/80">
-                            <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 border border-emerald-200 shadow-inner">
+                        <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-white/[0.05] backdrop-blur-md border border-white/10 text-white">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-300 font-bold flex items-center justify-center shrink-0 border border-emerald-400/30 shadow-inner">
                                 <?= $homeroomInitials ?: 'IS' ?>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <h4 class="text-xs font-bold text-slate-900 leading-tight truncate"><?= htmlspecialchars($homeroomName) ?></h4>
-                                <p class="text-[11px] text-slate-500">Wali Kelas <?= htmlspecialchars($className) ?></p>
-                                <p class="text-[11px] font-mono text-emerald-700 font-semibold mt-0.5 flex items-center gap-1">
-                                    <i data-lucide="phone" class="w-3 h-3 text-emerald-600"></i>
+                                <h4 class="text-xs font-bold text-white leading-tight truncate"><?= htmlspecialchars($homeroomName) ?></h4>
+                                <p class="text-[11px] text-slate-400">Wali Kelas <?= htmlspecialchars($className) ?></p>
+                                <p class="text-[11px] font-mono text-emerald-400 font-semibold mt-0.5 flex items-center gap-1">
+                                    <i data-lucide="phone" class="w-3 h-3 text-emerald-400"></i>
                                     <span><?= htmlspecialchars($homeroomPhone ?: 'Nomor belum diatur') ?></span>
                                 </p>
                             </div>
@@ -323,15 +323,15 @@ require_once __DIR__ . '/../layouts/header.php';
                     </div>
 
                     <!-- Official School Report Download Quick Card (Luminous Emerald Liquid Glass) -->
-                    <div class="rounded-3xl p-6 border border-emerald-300/50 shadow-ambient space-y-3 bg-gradient-to-br from-emerald-500/15 via-teal-500/10 to-white/70 backdrop-blur-2xl">
-                        <div class="flex items-center gap-2 text-emerald-800 font-bold text-xs">
-                            <i data-lucide="printer" class="w-4 h-4 text-emerald-600"></i>
+                    <div class="rounded-3xl p-6 border border-emerald-500/30 shadow-2xl space-y-3 bg-gradient-to-br from-emerald-950/40 via-slate-900/60 to-emerald-900/20 backdrop-blur-2xl text-emerald-200">
+                        <div class="flex items-center gap-2 text-emerald-300 font-bold text-xs">
+                            <i data-lucide="printer" class="w-4 h-4 text-emerald-400"></i>
                             <span>Dokumen Resmi Akademik</span>
                         </div>
-                        <p class="text-xs text-emerald-900/80 leading-relaxed">
+                        <p class="text-xs text-emerald-200/80 leading-relaxed">
                             Cetak lembar rapor resmi semester ganjil lengkap dengan kop surat sekolah, rekap nilai mata pelajaran, catatan karakter, dan stempel kepala sekolah.
                         </p>
-                        <a href="index.php?page=print_report&student_id=<?= $studentId ?>" target="_blank" class="btn-press w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-700 hover:from-emerald-500 hover:to-teal-600 text-white rounded-2xl text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2 border border-white/20">
+                        <a href="index.php?page=print_report&student_id=<?= $studentId ?>" target="_blank" class="btn-press w-full py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-2xl text-xs font-bold shadow-[0_10px_25px_-5px_rgba(16,185,129,0.4),inset_0_1px_1px_rgba(255,255,255,0.3)] transition-all flex items-center justify-center gap-2 border border-white/20">
                             <i data-lucide="printer" class="w-4 h-4"></i>
                             <span>Buka Cetak Rapor (PDF)</span>
                         </a>

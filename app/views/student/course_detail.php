@@ -23,15 +23,15 @@ require_once __DIR__ . '/../layouts/header.php';
             
             <!-- Breadcrumbs & Back Navigation -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <nav class="flex items-center gap-2 text-xs text-slate-500">
-                    <a href="index.php?page=student_dashboard" class="hover:text-brand-600 transition-colors">Dashboard</a>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                    <a href="index.php?page=student_courses" class="hover:text-brand-600 font-semibold text-slate-700 transition-colors">Mata Pelajaran</a>
-                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
-                    <span class="text-brand-600 font-bold truncate max-w-[200px] sm:max-w-xs"><?= htmlspecialchars($course['course_name']) ?></span>
+                <nav class="flex items-center gap-2 text-xs text-slate-400">
+                    <a href="index.php?page=student_dashboard" class="hover:text-sky-300 transition-colors">Dashboard</a>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    <a href="index.php?page=student_courses" class="hover:text-sky-300 font-semibold text-slate-300 transition-colors">Mata Pelajaran</a>
+                    <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-500"></i>
+                    <span class="text-sky-400 font-bold truncate max-w-[200px] sm:max-w-xs"><?= htmlspecialchars($course['course_name']) ?></span>
                 </nav>
-                <a href="index.php?page=student_courses" class="btn-press inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-bold text-slate-700 shadow-crisp transition-all self-start sm:self-auto">
-                    <i data-lucide="arrow-left" class="w-4 h-4 text-brand-600"></i>
+                <a href="index.php?page=student_courses" class="btn-press inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl border border-white/15 bg-white/5 hover:bg-white/10 text-xs font-bold text-slate-200 hover:text-white shadow-crisp transition-all self-start sm:self-auto backdrop-blur-md">
+                    <i data-lucide="arrow-left" class="w-4 h-4 text-sky-400"></i>
                     <span>Kembali ke Daftar Mata Pelajaran</span>
                 </a>
             </div>

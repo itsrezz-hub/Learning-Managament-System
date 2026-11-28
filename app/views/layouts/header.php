@@ -84,35 +84,70 @@ $flash = getFlash();
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Liquid Glass iOS Aesthetic Utilities */
+        /* Liquid Glass iOS / visionOS Aesthetic Utilities */
         .liquid-glass {
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            background: rgba(255, 255, 255, 0.75);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
+            color: #f1f5f9;
         }
 
         .liquid-glass-dark {
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
             background: rgba(15, 23, 42, 0.72);
             border: 1px solid rgba(255, 255, 255, 0.18);
             box-shadow: 0 28px 56px -12px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3);
+            color: #f1f5f9;
         }
 
         .card-bento {
-            backdrop-filter: blur(28px) saturate(180%);
-            -webkit-backdrop-filter: blur(28px) saturate(180%);
-            background: rgba(255, 255, 255, 0.78);
-            border: 1px solid rgba(255, 255, 255, 0.9);
-            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
-            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+            backdrop-filter: blur(28px) saturate(190%);
+            -webkit-backdrop-filter: blur(28px) saturate(190%);
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
+            color: #f1f5f9;
+            transition: transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.26s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease;
         }
         .card-bento:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 24px 48px -12px rgba(14, 165, 233, 0.14), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
-            border-color: rgba(56, 189, 248, 0.45);
+            transform: translateY(-3px);
+            background: rgba(15, 23, 42, 0.78);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.65), 0 0 30px -5px rgba(56, 189, 248, 0.25), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+        .card-bento .text-slate-900,
+        .card-bento .text-slate-800 {
+            color: #f8fafc;
+        }
+        .card-bento .text-slate-700,
+        .card-bento .text-slate-600 {
+            color: #e2e8f0;
+        }
+        .card-bento .text-slate-500,
+        .card-bento .text-slate-400 {
+            color: #94a3b8;
+        }
+        .card-bento .border-slate-200,
+        .card-bento .border-slate-100 {
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+        .card-bento .bg-slate-50,
+        .card-bento .bg-slate-100 {
+            background-color: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.12);
+            color: #f8fafc;
+        }
+        .card-bento input,
+        .card-bento select {
+            background-color: rgba(255, 255, 255, 0.07) !important;
+            border-color: rgba(255, 255, 255, 0.15) !important;
+            color: #f8fafc !important;
+        }
+        .card-bento input::placeholder {
+            color: #94a3b8 !important;
         }
 
         .btn-press {
@@ -146,7 +181,7 @@ $flash = getFlash();
             position: absolute;
             border-radius: 9999px;
             filter: blur(120px);
-            opacity: 0.5;
+            opacity: 0.65;
             will-change: transform;
             pointer-events: none;
         }
@@ -215,7 +250,7 @@ $flash = getFlash();
         }
     </style>
 </head>
-<body class="bg-[#f8fafc] text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white relative overflow-x-hidden">
+<body class="bg-[#030914] text-slate-100 antialiased min-h-screen flex flex-col selection:bg-brand-500 selection:text-white relative overflow-x-hidden font-sans">
 
     <!-- Living Fluid Aurora Mesh Canvas (Fixed Underlay across ALL Pages) -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden no-print">
@@ -223,7 +258,7 @@ $flash = getFlash();
         <div class="aurora-orb orb-indigo"></div>
         <div class="aurora-orb orb-amber"></div>
         <div class="aurora-orb orb-emerald"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(#0f172a08_1px,transparent_1px)] [background-size:24px_24px]"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px]"></div>
     </div>
     <!-- Flash Toast Notification with Spring Physics & Liquid Glass -->
     <?php if ($flash): ?>
