@@ -95,17 +95,20 @@ Integrasi Cloudflare R2 untuk pengelolaan dokumen pembelajaran, lampiran, dan be
 
 Visualisasi beberapa bagian utama EduCore.
 
-### 01. Administration Dashboard
+
+### 01. Public Information Portal
+
+Landing page sekolah dengan desain modern, informasi institusi, berita, dan sambutan kepala sekolah.
+
+![Public Portal](docs/screenshots/gambar.jpg)
+
+
+### 02. Administration Dashboard
 
 Monitoring data akademik dan aktivitas operasional sekolah dalam satu dashboard.
 
 ![Admin Dashboard](docs/screenshots/admin_dashboard.png)
 
-### 02. Public Information Portal
-
-Landing page sekolah dengan desain modern, informasi institusi, berita, dan sambutan kepala sekolah.
-
-![Public Portal](docs/screenshots/gambar.jpg)
 
 ### 03. Vocational Programs
 
