@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/auth.php';
+require_once __DIR__ . '/../services/StorageService.php';
 
 class TeacherController {
 
@@ -943,28 +944,19 @@ class TeacherController {
         $fileType = 'LINK';
         $fileSize = '-';
 
-        // Check if real file is uploaded
-        if (isset($_FILES['material_file']) && $_FILES['material_file']['error'] === UPLOAD_ERR_OK) {
-            $fileTmp = $_FILES['material_file']['tmp_name'];
-            $fileName = basename($_FILES['material_file']['name']);
-            $targetDir = __DIR__ . '/../../public/uploads/';
-            if (!is_dir($targetDir)) mkdir($targetDir, 0777, true);
-            
-            $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
-            $cleanFileName = time() . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $fileName);
-            $targetPath = $targetDir . $cleanFileName;
-
-            if (move_uploaded_file($fileTmp, $targetPath)) {
-                $fileLink = 'uploads/' . $cleanFileName;
-                $bytes = filesize($targetPath);
-                if ($bytes >= 1048576) {
-                    $fileSize = round($bytes / 1048576, 1) . ' MB';
-                } else {
-                    $fileSize = round($bytes / 1024, 0) . ' KB';
-                }
-                $fileType = strtoupper($ext);
-                $fileUploaded = true;
+        // Check if real file is uploaded via StorageService
+        if (isset($_FILES['material_file']) && $_FILES['material_file']['error'] !== UPLOAD_ERR_NO_FILE) {
+            $uploadResult = StorageService::processUpload($_FILES['material_file'], 'modules', 'TEACHER');
+            if (!$uploadResult['success']) {
+                setFlash('error', $uploadResult['error']);
+                header("Location: {$redirectUrl}");
+                exit;
             }
+            $fileLink = $uploadResult['url'];
+            $fileExt = strtolower(pathinfo($uploadResult['original_name'], PATHINFO_EXTENSION));
+            $fileType = strtoupper($fileExt);
+            $fileSize = !empty($uploadResult['is_compressed']) ? 'WebP (Terkonversi)' : 'Berkas Terverifikasi';
+            $fileUploaded = true;
         }
 
         // Jika guru mencentang "Lampirkan Berkas", maka file WAJIB ada

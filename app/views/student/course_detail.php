@@ -455,32 +455,32 @@ require_once __DIR__ . '/../layouts/header.php';
     </div>
 </div>
 
-<!-- Modal Submit Task reuse -->
-<div id="modal-submit-task" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4">
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+<!-- Modal Submit Task reuse (Dark Liquid Glass) -->
+<div id="modal-submit-task" class="fixed inset-0 bg-slate-950/85 backdrop-blur-2xl z-50 hidden items-center justify-center p-4">
+    <div class="liquid-glass-dark rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4 border border-white/20 text-white backdrop-blur-3xl animate-spring-pop">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
             <div>
-                <h3 class="text-base font-bold text-slate-900">Pengumpulan Tugas Siswa</h3>
-                <p id="modal-task-title" class="text-xs text-sky-600 font-semibold mt-0.5"></p>
+                <h3 class="text-base font-bold text-white">Pengumpulan Tugas Siswa</h3>
+                <p id="modal-task-title" class="text-xs text-sky-400 font-semibold mt-0.5"></p>
             </div>
-            <button onclick="closeModal('modal-submit-task')" class="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+            <button onclick="closeModal('modal-submit-task')" class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
 
         <!-- Banner Dinamis Wajib File vs Opsional -->
-        <div id="modal-submit-alert-required" class="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-xs text-amber-950 flex items-start gap-2.5">
-            <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+        <div id="modal-submit-alert-required" class="p-3.5 rounded-2xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-200 flex items-start gap-2.5 backdrop-blur-md">
+            <i data-lucide="alert-triangle" class="w-4 h-4 text-takalarGold-400 shrink-0 mt-0.5"></i>
             <div>
-                <span class="font-bold block">Tugas Ini Mewajibkan Lampiran Berkas!</span>
-                <span class="text-[11px] text-amber-800 leading-tight block mt-0.5">Guru mewajibkan berkas dokumen tugas (PDF / ZIP / DOCX). Anda tidak dapat mengirimkan tugas tanpa memilih file.</span>
+                <span class="font-bold block text-takalarGold-300">Tugas Ini Mewajibkan Lampiran Berkas!</span>
+                <span class="text-[11px] text-amber-200/90 leading-tight block mt-0.5">Guru mewajibkan berkas dokumen tugas (PDF / ZIP / DOCX / Foto). Anda tidak dapat mengirimkan tugas tanpa memilih file.</span>
             </div>
         </div>
-        <div id="modal-submit-alert-optional" class="hidden p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-sky-950 flex items-start gap-2.5">
-            <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+        <div id="modal-submit-alert-optional" class="hidden p-3.5 rounded-2xl bg-sky-950/40 border border-sky-500/40 text-xs text-sky-200 flex items-start gap-2.5 backdrop-blur-md">
+            <i data-lucide="info" class="w-4 h-4 text-sky-400 shrink-0 mt-0.5"></i>
             <div>
-                <span class="font-bold block">Lampiran Berkas Bersifat Opsional</span>
-                <span class="text-[11px] text-sky-800 leading-tight block mt-0.5">Tugas ini tidak mewajibkan file. Anda dapat mengisi catatan atau tautan link pengerjaan proyek.</span>
+                <span class="font-bold block text-sky-300">Lampiran Berkas Bersifat Opsional</span>
+                <span class="text-[11px] text-sky-200/90 leading-tight block mt-0.5">Tugas ini tidak mewajibkan file. Anda dapat mengisi catatan atau tautan link pengerjaan proyek.</span>
             </div>
         </div>
 
@@ -490,32 +490,37 @@ require_once __DIR__ . '/../layouts/header.php';
             <input type="hidden" id="modal-requires-file-flag" value="1">
 
             <div>
-                <label id="modal-task-file-label" class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
-                    <span>Unggah Berkas Tugas (PDF / ZIP / DOCX)</span>
-                    <span id="modal-file-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700">Wajib Diunggah</span>
+                <label id="modal-task-file-label" class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
+                    <span>Unggah Berkas Tugas (PDF / ZIP / DOCX / Foto)</span>
+                    <span id="modal-file-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Wajib Diunggah</span>
                 </label>
-                <input type="file" name="task_file" id="modal-task-file-input" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 border border-slate-200 rounded-xl cursor-pointer">
+                <input type="file" name="task_file" id="modal-task-file-input" required class="w-full text-xs text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30 border border-white/15 bg-white/[0.04] rounded-xl cursor-pointer">
+                <div class="mt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                    <span>Maksimal 15 MB &bull; Foto HP otomatis dikompres ke WebP</span>
+                    <span class="text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="cloud" class="w-3 h-3"></i> Cloud Ready</span>
+                </div>
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                <label class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
                     <span>Atau Tautan Repositori GitHub / Cloud Drive</span>
-                    <span class="text-[10px] font-normal text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">Opsional</span>
+                    <span class="text-[10px] font-normal text-slate-400 bg-white/10 px-2 py-0.5 rounded-md">Opsional</span>
                 </label>
-                <input type="text" name="file_url" id="modal-task-url-input" placeholder="https://github.com/username/project-repo" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                <input type="text" name="file_url" id="modal-task-url-input" placeholder="https://drive.google.com/... atau https://github.com/..." class="w-full px-3.5 py-2.5 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:outline-none">
+                <p class="text-[10px] text-slate-400 mt-1">Disarankan untuk rekaman video praktikum berdurasi panjang agar menghemat kuota internet.</p>
             </div>
 
             <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                <label class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
                     <span>Catatan Siswa / Kendala Pengerjaan</span>
-                    <span class="text-[10px] font-normal text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">Opsional</span>
+                    <span class="text-[10px] font-normal text-slate-400 bg-white/10 px-2 py-0.5 rounded-md">Opsional</span>
                 </label>
-                <textarea name="notes" id="modal-task-notes-input" rows="3" placeholder="Tuliskan catatan teknis atau cara menjalankan kode..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-sky-500 focus:outline-none"></textarea>
+                <textarea name="notes" id="modal-task-notes-input" rows="3" placeholder="Tuliskan catatan teknis atau cara menjalankan kode..." class="w-full px-3.5 py-2.5 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:outline-none"></textarea>
             </div>
 
-            <div class="flex items-center justify-end gap-3 pt-2">
-                <button type="button" onclick="closeModal('modal-submit-task')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">Batal</button>
-                <button type="submit" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold shadow-md shadow-sky-600/20">Kirim Tugas Sekarang</button>
+            <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+                <button type="button" onclick="closeModal('modal-submit-task')" class="px-4 py-2.5 rounded-xl border border-white/15 text-xs font-semibold text-slate-300 hover:bg-white/10 transition-all">Batal</button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 text-white text-xs font-bold shadow-md shadow-sky-600/30 border border-white/20 transition-all">Kirim Tugas Sekarang</button>
             </div>
         </form>
     </div>

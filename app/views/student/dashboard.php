@@ -383,10 +383,14 @@ require_once __DIR__ . '/../layouts/header.php';
 
             <div>
                 <label id="modal-task-file-label" class="block text-xs font-bold text-slate-200 mb-1.5 flex items-center justify-between">
-                    <span>Unggah Berkas Tugas (PDF / ZIP / DOCX)</span>
+                    <span>Unggah Berkas Tugas (PDF / ZIP / DOCX / Foto)</span>
                     <span id="modal-file-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30">Wajib Diunggah</span>
                 </label>
                 <input type="file" name="task_file" id="modal-task-file-input" required class="w-full text-xs text-slate-300 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30 border border-white/15 bg-white/[0.04] rounded-xl cursor-pointer">
+                <div class="mt-1 flex items-center justify-between text-[10px] text-slate-400 font-mono">
+                    <span>Maksimal 15 MB &bull; Foto HP otomatis dikompres ke WebP</span>
+                    <span class="text-emerald-400 font-bold flex items-center gap-1"><i data-lucide="cloud" class="w-3 h-3"></i> Cloud Ready</span>
+                </div>
             </div>
 
             <div>
@@ -394,7 +398,8 @@ require_once __DIR__ . '/../layouts/header.php';
                     <span>Atau Tautan Repositori GitHub / Cloud Drive</span>
                     <span class="text-[10px] font-normal text-slate-400 bg-white/10 px-2 py-0.5 rounded-md">Opsional</span>
                 </label>
-                <input type="text" name="file_url" id="modal-task-url-input" placeholder="https://github.com/username/project-repo" class="w-full px-3.5 py-2.5 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:outline-none">
+                <input type="text" name="file_url" id="modal-task-url-input" placeholder="https://drive.google.com/... atau https://github.com/..." class="w-full px-3.5 py-2.5 bg-white/[0.06] border border-white/15 rounded-xl text-xs text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:outline-none">
+                <p class="text-[10px] text-slate-400 mt-1">Disarankan untuk rekaman video praktikum berdurasi panjang agar menghemat kuota internet.</p>
             </div>
 
             <div>

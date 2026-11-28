@@ -521,7 +521,7 @@ require_once __DIR__ . '/../layouts/header.php';
                 <div id="dash-material-file-container" class="pt-2 border-t border-slate-200/80">
                     <label class="block text-[11px] font-bold text-slate-700 mb-1 flex items-center justify-between">
                         <span>Pilih Berkas File <span class="text-rose-600">* Wajib Diunggah</span></span>
-                        <span class="text-[10px] text-slate-400">Maks. 25 MB</span>
+                        <span class="text-[10px] text-emerald-600 font-mono font-bold">Maks. 30 MB &bull; Cloud Optimized</span>
                     </label>
                     <input type="file" name="material_file" id="dash-material-file-input" required class="w-full text-xs text-slate-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-emerald-50 file:text-emerald-700 hover:file:bg-emerald-100 border border-slate-200 rounded-xl cursor-pointer bg-white">
                 </div>

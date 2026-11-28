@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/auth.php';
+require_once __DIR__ . '/../services/StorageService.php';
 
 class StudentController {
     
@@ -276,18 +277,16 @@ class StudentController {
         $studentId = $stmtSp->fetchColumn() ?: 1;
 
         $hasUploadedFile = false;
-        // Check if file uploaded
-        if (isset($_FILES['task_file']) && $_FILES['task_file']['error'] === UPLOAD_ERR_OK) {
-            $fileTmp = $_FILES['task_file']['tmp_name'];
-            $fileName = basename($_FILES['task_file']['name']);
-            $targetDir = __DIR__ . '/../../public/uploads/';
-            if (!is_dir($targetDir)) mkdir($targetDir, 0777, true);
-            $cleanFileName = time() . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $fileName);
-            $targetPath = $targetDir . $cleanFileName;
-            if (move_uploaded_file($fileTmp, $targetPath)) {
-                $fileLink = 'uploads/' . $cleanFileName;
-                $hasUploadedFile = true;
+        // Check if file uploaded via StorageService (Handles sensible limit, auto-compress WebP, and R2 Cloud)
+        if (isset($_FILES['task_file']) && $_FILES['task_file']['error'] !== UPLOAD_ERR_NO_FILE) {
+            $uploadResult = StorageService::processUpload($_FILES['task_file'], 'submissions', 'STUDENT');
+            if (!$uploadResult['success']) {
+                setFlash('error', $uploadResult['error']);
+                header("Location: {$redirectUrl}");
+                exit;
             }
+            $fileLink = $uploadResult['url'];
+            $hasUploadedFile = true;
         }
 
         // Cek submission sebelumnya
