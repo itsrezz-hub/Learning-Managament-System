@@ -70,6 +70,44 @@
             letter-spacing: -0.012em;
         }
 
+        /* Global Color Scheme Dark */
+        :root, html, body {
+            color-scheme: dark !important;
+        }
+
+        /* Select & Option Dropdowns */
+        select {
+            color-scheme: dark !important;
+            background-color: #0b1329 !important;
+            color: #ffffff !important;
+        }
+        select option,
+        select optgroup {
+            background-color: #0b1329 !important;
+            color: #f8fafc !important;
+            font-size: 13px !important;
+            padding: 8px 12px !important;
+        }
+        select option:checked,
+        select option:hover {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+        }
+
+        /* Modal News Reader Enforcement (Never White) */
+        #modal-landing-news > div {
+            background-color: #0b1329 !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.9) !important;
+        }
+        #modal-landing-news h3 {
+            color: #ffffff !important;
+        }
+        #modal-landing-news #news-modal-content {
+            color: #e2e8f0 !important;
+        }
+
         /* Liquid Glass iPhone / iOS Master Utilities */
         .liquid-glass {
             backdrop-filter: blur(24px);
@@ -1172,7 +1210,7 @@
 
     <!-- ==================== MODAL READING BERITA & LAMPIRAN ==================== -->
     <div id="modal-landing-news" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="bg-[#0b1329]/95 backdrop-blur-3xl rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 text-white border border-white/20 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] max-h-[90vh] overflow-y-auto custom-scrollbar relative">
+        <div class="bg-[#0b1329] backdrop-blur-3xl rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 text-white border border-white/20 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] max-h-[90vh] overflow-y-auto custom-scrollbar relative" style="background-color: #0b1329 !important; color: #ffffff !important; border: 1px solid rgba(255, 255, 255, 0.2) !important;">
             
             <div class="flex items-center justify-between pb-3 border-b border-white/10">
                 <span id="news-modal-cat" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 uppercase font-mono shadow-[0_0_12px_rgba(251,191,36,0.2)]">

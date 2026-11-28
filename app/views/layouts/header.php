@@ -149,7 +149,61 @@ $flash = getFlash();
             color: #38bdf8 !important;
         }
 
+        /* Global Color Scheme Dark for Native Browser Controls & Popups */
+        :root, html, body {
+            color-scheme: dark !important;
+        }
+
+        /* Universal Select & Option Dropdown Popup Styling (Fixes White-on-White Dropdowns) */
+        select {
+            color-scheme: dark !important;
+            background-color: #0b1329 !important;
+            color: #ffffff !important;
+        }
+        select option,
+        select optgroup {
+            background-color: #0b1329 !important;
+            color: #f8fafc !important;
+            font-size: 13px !important;
+            padding: 8px 12px !important;
+        }
+        select option:checked,
+        select option:hover,
+        select option:focus {
+            background-color: #0284c7 !important;
+            color: #ffffff !important;
+        }
+
+        /* Universal Native File Selector Button */
+        input[type="file"]::file-selector-button {
+            background-color: rgba(255, 255, 255, 0.12) !important;
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            border-radius: 10px !important;
+            padding: 6px 14px !important;
+            margin-right: 12px !important;
+            cursor: pointer !important;
+            font-size: 11px !important;
+            font-weight: 700 !important;
+            transition: all 0.2s ease !important;
+        }
+        input[type="file"]::file-selector-button:hover {
+            background-color: rgba(56, 189, 248, 0.25) !important;
+            border-color: #38bdf8 !important;
+            color: #38bdf8 !important;
+        }
+
+        /* Universal Date & Time Indicators */
+        input[type="date"]::-webkit-calendar-picker-indicator,
+        input[type="time"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) brightness(1.2);
+            cursor: pointer;
+        }
+
         /* Universal High-Contrast Dark Styling for ALL Inputs & Searchbars */
+        input,
+        select,
+        textarea,
         main input,
         main select,
         main textarea,
@@ -164,6 +218,8 @@ $flash = getFlash();
             color: #ffffff !important;
             caret-color: #38bdf8 !important;
         }
+        input::placeholder,
+        textarea::placeholder,
         main input::placeholder,
         main textarea::placeholder,
         .card-bento input::placeholder,
@@ -173,6 +229,9 @@ $flash = getFlash();
             color: #94a3b8 !important;
             opacity: 1 !important;
         }
+        input:focus,
+        select:focus,
+        textarea:focus,
         main input:focus,
         main select:focus,
         main textarea:focus,
@@ -186,92 +245,63 @@ $flash = getFlash();
             color: #ffffff !important;
         }
 
-        /* Universal Dark Liquid Glass for Content Cards in Main */
-        main .bg-white {
-            background-color: rgba(15, 23, 42, 0.65) !important;
-            border-color: rgba(255, 255, 255, 0.12) !important;
+        /* Universal Dark Liquid Glass for ALL Cards & Modals (Inside or Outside Main) */
+        .bg-white,
+        main .bg-white,
+        .fixed.inset-0 .bg-white,
+        [id*="modal"] .bg-white,
+        .card-bento {
+            background-color: #0b1329 !important;
+            border-color: rgba(255, 255, 255, 0.16) !important;
             backdrop-filter: blur(28px) saturate(190%) !important;
             -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
             color: #f1f5f9 !important;
-            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.22) !important;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), inset 0 1px 1px 0 rgba(255, 255, 255, 0.22) !important;
         }
+        .text-slate-900,
+        .text-slate-800,
         main .bg-white .text-slate-900,
-        main .bg-white .text-slate-800 {
+        main .bg-white .text-slate-800,
+        .fixed.inset-0 .text-slate-900,
+        .fixed.inset-0 .text-slate-800 {
             color: #f8fafc !important;
         }
+        .text-slate-700,
+        .text-slate-600,
         main .bg-white .text-slate-700,
-        main .bg-white .text-slate-600 {
+        main .bg-white .text-slate-600,
+        .fixed.inset-0 .text-slate-700,
+        .fixed.inset-0 .text-slate-600 {
             color: #cbd5e1 !important;
         }
+        .text-slate-500,
         main .bg-white .text-slate-500,
-        main .bg-white .text-slate-400 {
+        .fixed.inset-0 .text-slate-500 {
             color: #94a3b8 !important;
         }
+        .border-slate-200,
+        .border-slate-100,
+        .divide-slate-200,
+        .divide-slate-100,
         main .bg-white .border-slate-200,
-        main .bg-white .border-slate-100,
-        main .bg-white .divide-slate-200,
-        main .bg-white .divide-slate-100 {
+        main .bg-white .border-slate-100 {
             border-color: rgba(255, 255, 255, 0.1) !important;
         }
+        .bg-slate-50,
+        .bg-slate-100,
         main .bg-white .bg-slate-50,
-        main .bg-white .bg-slate-100 {
+        main .bg-white .bg-slate-100,
+        .fixed.inset-0 .bg-slate-50,
+        .fixed.inset-0 .bg-slate-100 {
             background-color: rgba(255, 255, 255, 0.06) !important;
             border-color: rgba(255, 255, 255, 0.12) !important;
             color: #f8fafc !important;
         }
-        main .bg-white .hover\:bg-slate-50\/60:hover {
-            background-color: rgba(255, 255, 255, 0.05) !important;
-        }
-
-        /* Universal Dark Liquid Glass for Modals & Overlays */
-        .fixed .bg-white,
-        div[id^="modal-"] .bg-white {
-            background-color: rgba(15, 23, 42, 0.88) !important;
-            border: 1px solid rgba(255, 255, 255, 0.18) !important;
-            backdrop-filter: blur(32px) saturate(190%) !important;
-            -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
-            color: #f1f5f9 !important;
-            box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.85) !important;
-        }
-        .fixed .bg-white .text-slate-900,
-        .fixed .bg-white .text-slate-800,
-        div[id^="modal-"] .text-slate-900,
-        div[id^="modal-"] .text-slate-800 {
-            color: #f8fafc !important;
-        }
-        .fixed .bg-white .text-slate-700,
-        .fixed .bg-white .text-slate-600,
-        div[id^="modal-"] .text-slate-700,
-        div[id^="modal-"] .text-slate-600 {
-            color: #cbd5e1 !important;
-        }
-        .fixed .bg-white .text-slate-500,
-        .fixed .bg-white .text-slate-400,
-        div[id^="modal-"] .text-slate-500,
-        div[id^="modal-"] .text-slate-400 {
-            color: #94a3b8 !important;
-        }
-        .fixed .bg-white .border-slate-100,
-        .fixed .bg-white .border-slate-200,
-        div[id^="modal-"] .border-slate-100,
-        div[id^="modal-"] .border-slate-200 {
-            border-color: rgba(255, 255, 255, 0.1) !important;
-        }
-        .fixed .bg-white input,
-        .fixed .bg-white select,
-        .fixed .bg-white textarea,
-        div[id^="modal-"] input,
-        div[id^="modal-"] select,
-        div[id^="modal-"] textarea {
+        main .bg-white .hover\:bg-slate-50\/60:hover,
+        .hover\:bg-slate-50:hover,
+        .hover\:bg-slate-100:hover,
+        .hover\:bg-gray-50:hover {
             background-color: rgba(255, 255, 255, 0.08) !important;
-            border-color: rgba(255, 255, 255, 0.18) !important;
-            color: #ffffff !important;
-        }
-        .fixed .bg-white input::placeholder,
-        .fixed .bg-white textarea::placeholder,
-        div[id^="modal-"] input::placeholder,
-        div[id^="modal-"] textarea::placeholder {
-            color: #94a3b8 !important;
         }
 
         .btn-press {
