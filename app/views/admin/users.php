@@ -40,39 +40,39 @@ $searchQuery = $_GET['q'] ?? '';
                 </div>
             </div>
 
-            <!-- Policy & Guide Card -->
-            <div class="bg-gradient-to-r from-sky-50 to-indigo-50 rounded-3xl p-5 border border-sky-100/80 text-xs text-slate-700 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Policy & Guide Card (Dark Liquid Glass) -->
+            <div class="bg-sky-950/40 rounded-3xl p-5 border border-sky-500/30 text-xs text-sky-200 backdrop-blur-md flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
                 <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                    <div class="w-10 h-10 rounded-2xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(56,189,248,0.2)]">
                         <i data-lucide="shield-alert" class="w-5 h-5"></i>
                     </div>
                     <div class="space-y-1">
-                        <p class="font-bold text-slate-900 text-sm">Kebijakan Penonaktifan Akun (Tanpa Hapus Data):</p>
-                        <p class="text-[11px] text-slate-600 leading-relaxed">
+                        <p class="font-bold text-white text-sm">Kebijakan Penonaktifan Akun (Tanpa Hapus Data):</p>
+                        <p class="text-[11px] text-slate-300 leading-relaxed">
                             Bila ada guru yang pensiun/pindah atau siswa yang mutasi keluar, <strong>jangan hapus akun</strong>. Cukup <strong>nonaktifkan akun</strong> beserta keterangannya agar guru/siswa tersebut tidak bisa lagi login, namun seluruh riwayat nilai, presensi, dan data arsip sekolah tetap tersimpan utuh selamanya.
                         </p>
                     </div>
                 </div>
             </div>
 
-            <!-- Filter Tabs & Search Bar -->
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
+            <!-- Filter Tabs & Search Bar (Dark Liquid Glass) -->
+            <div class="card-bento rounded-3xl p-6 space-y-4 text-white">
                 
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                     <!-- Status Filter Tabs -->
-                    <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200/80 gap-1 text-xs font-bold">
+                    <div class="inline-flex p-1.5 bg-white/[0.06] rounded-2xl border border-white/10 gap-1 text-xs font-bold backdrop-blur-md">
                         <a href="index.php?page=admin_users&status=ALL&role=<?= $currRole ?>&q=<?= urlencode($searchQuery) ?>" 
-                           class="px-4 py-2 rounded-xl transition-all <?= $currStatus === 'ALL' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900' ?>">
+                           class="px-4 py-2 rounded-xl transition-all <?= $currStatus === 'ALL' ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30 shadow-sm' : 'text-slate-300 hover:text-white' ?>">
                             Semua (<?= $totalUsers ?>)
                         </a>
                         <a href="index.php?page=admin_users&status=ACTIVE&role=<?= $currRole ?>&q=<?= urlencode($searchQuery) ?>" 
-                           class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 <?= $currStatus === 'ACTIVE' ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-600 hover:text-emerald-700' ?>">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                           class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 <?= $currStatus === 'ACTIVE' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 shadow-sm' : 'text-slate-300 hover:text-emerald-300' ?>">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
                             <span>Aktif (<?= $totalActive ?>)</span>
                         </a>
                         <a href="index.php?page=admin_users&status=INACTIVE&role=<?= $currRole ?>&q=<?= urlencode($searchQuery) ?>" 
-                           class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 <?= $currStatus === 'INACTIVE' ? 'bg-white text-rose-800 shadow-sm' : 'text-slate-600 hover:text-rose-700' ?>">
-                            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+                           class="px-4 py-2 rounded-xl transition-all flex items-center gap-1.5 <?= $currStatus === 'INACTIVE' ? 'bg-rose-500/20 text-rose-300 border border-rose-400/30 shadow-sm' : 'text-slate-300 hover:text-rose-300' ?>">
+                            <span class="w-2 h-2 rounded-full bg-rose-400"></span>
                             <span>Nonaktif (<?= $totalInactive ?>)</span>
                         </a>
                     </div>
@@ -82,7 +82,7 @@ $searchQuery = $_GET['q'] ?? '';
                         <input type="hidden" name="page" value="admin_users">
                         <input type="hidden" name="status" value="<?= htmlspecialchars($currStatus) ?>">
 
-                        <select name="role" onchange="this.form.submit()" class="px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none">
+                        <select name="role" onchange="this.form.submit()" class="px-3.5 py-2 bg-slate-900/90 border border-white/15 rounded-xl text-xs font-bold text-slate-200 focus:outline-none focus:border-sky-400 backdrop-blur-md">
                             <option value="ALL" <?= $currRole === 'ALL' ? 'selected' : '' ?>>Semua Peran</option>
                             <option value="STUDENT" <?= $currRole === 'STUDENT' ? 'selected' : '' ?>>Siswa</option>
                             <option value="TEACHER" <?= $currRole === 'TEACHER' ? 'selected' : '' ?>>Guru</option>
@@ -91,12 +91,12 @@ $searchQuery = $_GET['q'] ?? '';
                         </select>
 
                         <div class="relative">
-                            <input type="text" name="q" value="<?= htmlspecialchars($searchQuery) ?>" placeholder="Cari nama, email, NIP, NISN..." class="pl-9 pr-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none w-48 sm:w-64">
-                            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                            <input type="text" name="q" value="<?= htmlspecialchars($searchQuery) ?>" placeholder="Cari nama, email, NIP, NISN..." class="pl-9 pr-3.5 py-2 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-medium text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500/30 focus:border-sky-400 focus:bg-white/[0.12] focus:outline-none w-48 sm:w-64 backdrop-blur-md">
+                            <i data-lucide="search" class="w-4 h-4 text-sky-400 absolute left-3 top-2.5"></i>
                         </div>
 
                         <?php if (!empty($searchQuery) || $currRole !== 'ALL' || $currStatus !== 'ALL'): ?>
-                            <a href="index.php?page=admin_users" title="Reset Filter" class="p-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl">
+                            <a href="index.php?page=admin_users" title="Reset Filter" class="p-2 bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white rounded-xl border border-white/15 transition-all">
                                 <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                             </a>
                         <?php endif; ?>
@@ -107,7 +107,7 @@ $searchQuery = $_GET['q'] ?? '';
                 <div class="overflow-x-auto pt-2">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="border-b border-slate-200 text-slate-400 font-bold uppercase tracking-wider">
+                            <tr class="border-b border-white/10 text-slate-400 font-bold uppercase tracking-wider">
                                 <th class="pb-3 w-10">No</th>
                                 <th class="pb-3">Nama Pengguna & Email</th>
                                 <th class="pb-3">Peran (Role)</th>
@@ -117,7 +117,7 @@ $searchQuery = $_GET['q'] ?? '';
                                 <th class="pb-3 text-right">Aksi Manajemen</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100">
+                        <tbody class="divide-y divide-white/10">
                             <?php if (empty($users)): ?>
                                 <tr>
                                     <td colspan="7" class="py-8 text-center text-slate-400">
@@ -128,22 +128,22 @@ $searchQuery = $_GET['q'] ?? '';
 
                             <?php $no = 1; foreach ($users as $u): 
                                 $badgeClass = [
-                                    'STUDENT' => 'bg-sky-100 text-sky-800 border-sky-200',
-                                    'TEACHER' => 'bg-emerald-100 text-emerald-800 border-emerald-200',
-                                    'ADMIN'   => 'bg-amber-100 text-amber-800 border-amber-200',
-                                    'PARENT'  => 'bg-purple-100 text-purple-800 border-purple-200',
-                                ][$u['role']] ?? 'bg-slate-100 text-slate-800 border-slate-200';
+                                    'STUDENT' => 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+                                    'TEACHER' => 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+                                    'ADMIN'   => 'bg-amber-500/20 text-takalarGold-300 border-amber-400/30',
+                                    'PARENT'  => 'bg-purple-500/20 text-purple-300 border-purple-400/30',
+                                ][$u['role']] ?? 'bg-white/10 text-slate-300 border-white/15';
                             ?>
-                                <tr class="hover:bg-slate-50/60 transition-colors <?= $u['is_active'] ? '' : 'bg-slate-50/40 opacity-75' ?>">
+                                <tr class="hover:bg-white/[0.04] transition-colors <?= $u['is_active'] ? '' : 'bg-white/[0.02] opacity-60' ?>">
                                     <td class="py-3.5 font-semibold text-slate-400"><?= $no++ ?></td>
                                     <td class="py-3.5">
                                         <div class="flex items-center gap-3">
-                                            <div class="w-8 h-8 rounded-full <?= $u['is_active'] ? 'bg-sky-100 text-sky-800' : 'bg-slate-200 text-slate-600' ?> font-black flex items-center justify-center text-xs shrink-0">
+                                            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-900 via-indigo-900 to-sky-700 text-takalarGold-400 border border-white/20 font-black flex items-center justify-center text-xs shrink-0 shadow-crisp">
                                                 <?= strtoupper(substr($u['name'], 0, 1)) ?>
                                             </div>
                                             <div>
-                                                <p class="font-bold text-slate-900"><?= htmlspecialchars($u['name']) ?></p>
-                                                <p class="font-mono text-[11px] text-slate-500"><?= htmlspecialchars($u['email']) ?></p>
+                                                <p class="font-bold text-white"><?= htmlspecialchars($u['name']) ?></p>
+                                                <p class="font-mono text-[11px] text-slate-400"><?= htmlspecialchars($u['email']) ?></p>
                                             </div>
                                         </div>
                                     </td>
@@ -155,42 +155,42 @@ $searchQuery = $_GET['q'] ?? '';
                                     <td class="py-3.5">
                                         <?php if ($u['role'] === 'STUDENT'): ?>
                                             <div>
-                                                <span class="font-bold text-slate-800">NISN: <?= htmlspecialchars($u['nisn'] ?: '-') ?></span>
-                                                <span class="text-slate-400 block text-[11px]"><?= htmlspecialchars($u['student_class'] ?: 'Belum Masuk Kelas') ?></span>
+                                                <span class="font-bold text-white">NISN: <?= htmlspecialchars($u['nisn'] ?: '-') ?></span>
+                                                <span class="text-slate-400 block text-[11px] font-mono"><?= htmlspecialchars($u['student_class'] ?: 'Belum Masuk Kelas') ?></span>
                                                 <?php if (!empty($u['parent_user_name'])): ?>
-                                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold text-purple-700 bg-purple-50 px-2 py-0.5 rounded-md mt-1 border border-purple-100" title="Akun Orang Tua Terhubung">
-                                                        <i data-lucide="users" class="w-3 h-3"></i>
+                                                    <span class="inline-flex items-center gap-1 text-[10px] font-bold text-purple-300 bg-purple-500/20 px-2 py-0.5 rounded-md mt-1 border border-purple-400/30" title="Akun Orang Tua Terhubung">
+                                                        <i data-lucide="users" class="w-3 h-3 text-purple-300"></i>
                                                         <span>Wali: <?= htmlspecialchars($u['parent_user_name']) ?></span>
                                                     </span>
                                                 <?php endif; ?>
                                             </div>
                                         <?php elseif ($u['role'] === 'TEACHER'): ?>
                                             <div>
-                                                <span class="font-bold text-slate-800">NIP: <?= htmlspecialchars($u['nip'] ?: '-') ?></span>
-                                                <span class="text-slate-500 block text-[11px]"><?= htmlspecialchars($u['specialty'] ?: 'Mata Pelajaran Umum') ?></span>
+                                                <span class="font-bold text-white">NIP: <?= htmlspecialchars($u['nip'] ?: '-') ?></span>
+                                                <span class="text-takalarGold-400 block text-[11px] font-mono"><?= htmlspecialchars($u['specialty'] ?: 'Mata Pelajaran Umum') ?></span>
                                             </div>
                                         <?php elseif ($u['role'] === 'PARENT'): ?>
                                             <div>
-                                                <span class="font-bold text-slate-800"><?= htmlspecialchars($u['occupation'] ?: 'Wiraswasta / Pekerjaan') ?></span>
+                                                <span class="font-bold text-white"><?= htmlspecialchars($u['occupation'] ?: 'Wiraswasta / Pekerjaan') ?></span>
                                                 <span class="text-slate-400 block text-[11px]">Akun Orang Tua / Wali Murid</span>
                                             </div>
                                         <?php else: ?>
-                                            <span class="text-slate-500 font-medium">Staf Tata Usaha Sekolah</span>
+                                            <span class="text-slate-400 font-medium">Staf Tata Usaha Sekolah</span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="py-3.5 text-slate-600 font-mono text-[11px]">
+                                    <td class="py-3.5 text-emerald-400 font-mono text-[11px]">
                                         <?= htmlspecialchars($u['phone_number'] ?: '-') ?>
                                     </td>
                                     <td class="py-3.5 text-center">
                                         <?php if ($u['is_active']): ?>
-                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"></span>
+                                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
                                                 <span>AKTIF</span>
                                             </span>
                                         <?php else: ?>
                                             <div class="inline-flex flex-col items-center">
-                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-200">
-                                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>
+                                                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-rose-500/20 text-rose-300 border border-rose-400/30">
+                                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>
                                                     <span>NONAKTIF</span>
                                                 </span>
                                                 <?php if (!empty($u['status_notes'])): ?>
@@ -204,18 +204,18 @@ $searchQuery = $_GET['q'] ?? '';
                                     <td class="py-3.5 text-right">
                                         <div class="inline-flex items-center gap-1.5">
                                             <!-- Tombol Edit Data Akun -->
-                                            <button onclick="openEditUserModal(<?= htmlspecialchars(json_encode($u)) ?>)" class="p-2 rounded-xl bg-slate-100 hover:bg-sky-50 hover:text-sky-700 text-slate-600 transition-colors" title="Edit Data Pengguna">
-                                                <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                                            <button onclick="openEditUserModal(<?= htmlspecialchars(json_encode($u)) ?>)" class="p-2 rounded-xl bg-white/10 hover:bg-sky-500/20 hover:text-sky-300 text-slate-300 border border-white/10 transition-colors" title="Edit Data Pengguna">
+                                                <i data-lucide="edit-3" class="w-3.5 h-3.5 text-sky-400"></i>
                                             </button>
 
                                             <!-- Tombol Toggle Nonaktif / Aktifkan -->
                                             <?php if ($u['is_active']): ?>
-                                                <button onclick="openToggleStatusModal(<?= htmlspecialchars(json_encode($u)) ?>, 0)" class="p-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-700 text-slate-600 transition-colors" title="Nonaktifkan Akun (Guru/Siswa Keluar)">
-                                                    <i data-lucide="user-x" class="w-3.5 h-3.5"></i>
+                                                <button onclick="openToggleStatusModal(<?= htmlspecialchars(json_encode($u)) ?>, 0)" class="p-2 rounded-xl bg-white/10 hover:bg-rose-500/20 hover:text-rose-300 text-slate-300 border border-white/10 transition-colors" title="Nonaktifkan Akun (Guru/Siswa Keluar)">
+                                                    <i data-lucide="user-x" class="w-3.5 h-3.5 text-rose-400"></i>
                                                 </button>
                                             <?php else: ?>
-                                                <button onclick="openToggleStatusModal(<?= htmlspecialchars(json_encode($u)) ?>, 1)" class="p-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 transition-colors" title="Aktifkan Kembali Akun">
-                                                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                                                <button onclick="openToggleStatusModal(<?= htmlspecialchars(json_encode($u)) ?>, 1)" class="p-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-400/30 transition-colors" title="Aktifkan Kembali Akun">
+                                                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-emerald-400"></i>
                                                 </button>
                                             <?php endif; ?>
                                         </div>

@@ -148,13 +148,129 @@ $flash = getFlash();
         .card-bento [data-lucide].text-slate-400 {
             color: #38bdf8 !important;
         }
+
+        /* Universal High-Contrast Dark Styling for ALL Inputs & Searchbars */
+        main input,
+        main select,
+        main textarea,
         .card-bento input,
-        .card-bento select {
-            background-color: rgba(255, 255, 255, 0.07) !important;
-            border-color: rgba(255, 255, 255, 0.15) !important;
+        .card-bento select,
+        .card-bento textarea,
+        .liquid-glass-dark input,
+        .liquid-glass-dark select,
+        .liquid-glass-dark textarea {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
+            caret-color: #38bdf8 !important;
+        }
+        main input::placeholder,
+        main textarea::placeholder,
+        .card-bento input::placeholder,
+        .card-bento textarea::placeholder,
+        .liquid-glass-dark input::placeholder,
+        .liquid-glass-dark textarea::placeholder {
+            color: #94a3b8 !important;
+            opacity: 1 !important;
+        }
+        main input:focus,
+        main select:focus,
+        main textarea:focus,
+        .card-bento input:focus,
+        .card-bento select:focus,
+        .card-bento textarea:focus {
+            background-color: rgba(255, 255, 255, 0.12) !important;
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25) !important;
+            outline: none !important;
+            color: #ffffff !important;
+        }
+
+        /* Universal Dark Liquid Glass for Content Cards in Main */
+        main .bg-white {
+            background-color: rgba(15, 23, 42, 0.65) !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            backdrop-filter: blur(28px) saturate(190%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+            color: #f1f5f9 !important;
+            box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.5), inset 0 1px 1px 0 rgba(255, 255, 255, 0.22) !important;
+        }
+        main .bg-white .text-slate-900,
+        main .bg-white .text-slate-800 {
             color: #f8fafc !important;
         }
-        .card-bento input::placeholder {
+        main .bg-white .text-slate-700,
+        main .bg-white .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        main .bg-white .text-slate-500,
+        main .bg-white .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        main .bg-white .border-slate-200,
+        main .bg-white .border-slate-100,
+        main .bg-white .divide-slate-200,
+        main .bg-white .divide-slate-100 {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        main .bg-white .bg-slate-50,
+        main .bg-white .bg-slate-100 {
+            background-color: rgba(255, 255, 255, 0.06) !important;
+            border-color: rgba(255, 255, 255, 0.12) !important;
+            color: #f8fafc !important;
+        }
+        main .bg-white .hover\:bg-slate-50\/60:hover {
+            background-color: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        /* Universal Dark Liquid Glass for Modals & Overlays */
+        .fixed .bg-white,
+        div[id^="modal-"] .bg-white {
+            background-color: rgba(15, 23, 42, 0.88) !important;
+            border: 1px solid rgba(255, 255, 255, 0.18) !important;
+            backdrop-filter: blur(32px) saturate(190%) !important;
+            -webkit-backdrop-filter: blur(32px) saturate(190%) !important;
+            color: #f1f5f9 !important;
+            box-shadow: 0 30px 90px -20px rgba(0, 0, 0, 0.85) !important;
+        }
+        .fixed .bg-white .text-slate-900,
+        .fixed .bg-white .text-slate-800,
+        div[id^="modal-"] .text-slate-900,
+        div[id^="modal-"] .text-slate-800 {
+            color: #f8fafc !important;
+        }
+        .fixed .bg-white .text-slate-700,
+        .fixed .bg-white .text-slate-600,
+        div[id^="modal-"] .text-slate-700,
+        div[id^="modal-"] .text-slate-600 {
+            color: #cbd5e1 !important;
+        }
+        .fixed .bg-white .text-slate-500,
+        .fixed .bg-white .text-slate-400,
+        div[id^="modal-"] .text-slate-500,
+        div[id^="modal-"] .text-slate-400 {
+            color: #94a3b8 !important;
+        }
+        .fixed .bg-white .border-slate-100,
+        .fixed .bg-white .border-slate-200,
+        div[id^="modal-"] .border-slate-100,
+        div[id^="modal-"] .border-slate-200 {
+            border-color: rgba(255, 255, 255, 0.1) !important;
+        }
+        .fixed .bg-white input,
+        .fixed .bg-white select,
+        .fixed .bg-white textarea,
+        div[id^="modal-"] input,
+        div[id^="modal-"] select,
+        div[id^="modal-"] textarea {
+            background-color: rgba(255, 255, 255, 0.08) !important;
+            border-color: rgba(255, 255, 255, 0.18) !important;
+            color: #ffffff !important;
+        }
+        .fixed .bg-white input::placeholder,
+        .fixed .bg-white textarea::placeholder,
+        div[id^="modal-"] input::placeholder,
+        div[id^="modal-"] textarea::placeholder {
             color: #94a3b8 !important;
         }
 
