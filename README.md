@@ -39,11 +39,6 @@ Dibangun dengan arsitektur **Pure Native PHP 8.2 (MVC Modern)** berkinerja tingg
 > *Katalog keahlian Kemaritiman, Rekayasa Teknologi, Otomotif, dan Layanan Perhotelan dengan transisi halus dan responsif.*
 ![Slider 12 Program Keahlian](docs/screenshots/landing_majors_slider.jpg)
 
-### 4. Presensi Mandiri Guru (Mobile Responsive UI)
-> *Sistem check-in guru harian berbasis waktu real-time WIB dengan penguncian otomatis dan catatan ruang mengajar.*
-<p align="center">
-  <img src="docs/screenshots/mobile_teacher_attendance.jpg" alt="Presensi Mandiri Guru Mobile" width="420" style="border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
-</p>
 
 ### 5. Dialog Publikasi CMS Berita & Pengumuman
 > *Formulir publikasi berita resmi, unggah cover gambar, dan lampiran dokumen PDF yang terintegrasi ke Cloudflare R2.*
