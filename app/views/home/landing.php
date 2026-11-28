@@ -190,6 +190,7 @@
                 <a href="#profil" class="hover:text-white transition-colors">Profil Sekolah</a>
                 <a href="#jurusan" class="hover:text-white transition-colors">12 Program Keahlian</a>
                 <a href="#berita" class="hover:text-white transition-colors">Berita & CMS</a>
+                <a href="#kalender" class="hover:text-white transition-colors">Kalender Akademik</a>
                 <a href="#kontak" class="hover:text-white transition-colors">Kontak</a>
             </nav>
 
@@ -690,48 +691,242 @@
         </div>
     </section>
 
-    <!-- 7. BERITA & PENGUMUMAN CMS (DARK LIQUID GLASS) -->
+    <!-- 7. BERITA & PENGUMUMAN CMS (DARK LIQUID GLASS DENGAN COVER & LAMPIRAN) -->
     <section id="berita" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
                 <span class="text-[10px] font-mono text-takalarGold-400 uppercase tracking-widest font-bold block mb-1">Mading Sekolah Digital</span>
                 <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">Warta & Pengumuman Terbaru</h2>
+                <p class="text-xs text-slate-300 mt-1">Informasi resmi kegiatan, prestasi vokasi, dan surat edaran sekolah SMKN 1 Takalar.</p>
             </div>
+            <a href="index.php?page=login" class="text-xs font-bold text-sky-400 hover:text-sky-300 flex items-center gap-1.5 self-start sm:self-auto group">
+                <span>Arsip Pengumuman Lengkap</span>
+                <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
         </div>
 
         <?php if (!empty($posts)): ?>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <?php foreach ($posts as $p): ?>
-                    <article class="liquid-glass-dark p-6 rounded-3xl flex flex-col justify-between border border-white/15 hover:border-sky-400/40 text-white hover:bg-white/[0.08] transition-all group shadow-xl">
-                        <div class="space-y-3">
-                            <div class="flex items-center justify-between text-[10px] font-mono">
-                                <span class="px-2.5 py-0.5 rounded-lg font-bold uppercase <?= $p['category'] === 'ANNOUNCEMENT' ? 'bg-amber-500/20 text-takalarGold-300 border border-amber-400/30' : 'bg-brand-500/20 text-sky-300 border border-brand-400/30' ?>">
+                    <article onclick="openLandingNewsModal(<?= htmlspecialchars(json_encode($p)) ?>)" class="liquid-glass-dark rounded-3xl overflow-hidden flex flex-col justify-between border border-white/15 hover:border-sky-400/50 text-white hover:bg-white/[0.08] transition-all group shadow-xl cursor-pointer">
+                        
+                        <!-- Cover Image / Fallback Header -->
+                        <div class="relative w-full h-48 bg-slate-900/80 overflow-hidden border-b border-white/10">
+                            <?php if (!empty($p['cover_image_url'])): ?>
+                                <img src="<?= htmlspecialchars($p['cover_image_url']) ?>" alt="<?= htmlspecialchars($p['title']) ?>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <?php else: ?>
+                                <div class="w-full h-full bg-gradient-to-br from-brand-900/50 via-slate-900 to-indigo-950/60 flex flex-col items-center justify-center p-6 text-center space-y-2">
+                                    <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/15 flex items-center justify-center text-takalarGold-400 shadow-inner">
+                                        <i data-lucide="<?= $p['category'] === 'ANNOUNCEMENT' ? 'bell' : ($p['category'] === 'AGENDA' ? 'calendar' : 'newspaper') ?>" class="w-6 h-6"></i>
+                                    </div>
+                                    <span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">Portal Informasi SMKN 1 Takalar</span>
+                                </div>
+                            <?php endif; ?>
+
+                            <!-- Floating Category Badge -->
+                            <div class="absolute top-3 left-3">
+                                <span class="px-2.5 py-1 rounded-xl font-bold uppercase text-[10px] backdrop-blur-md shadow-md <?= $p['category'] === 'ANNOUNCEMENT' ? 'bg-amber-500/80 text-white border border-amber-300/40' : 'bg-brand-600/80 text-white border border-sky-300/40' ?>">
                                     <?= htmlspecialchars($p['category']) ?>
                                 </span>
-                                <span class="text-slate-400"><?= date('d M Y', strtotime($p['published_at'] ?? $p['created_at'])) ?></span>
                             </div>
-                            <h3 class="font-extrabold text-sm text-white leading-snug line-clamp-2 group-hover:text-sky-300 transition-colors">
-                                <?= htmlspecialchars($p['title']) ?>
-                            </h3>
-                            <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
-                                <?= htmlspecialchars($p['excerpt'] ?: strip_tags($p['content'])) ?>
-                            </p>
+
+                            <!-- Floating Date -->
+                            <div class="absolute top-3 right-3">
+                                <span class="px-2.5 py-1 rounded-xl font-mono text-[10px] text-slate-200 bg-black/60 backdrop-blur-md border border-white/15">
+                                    <?= date('d M Y', strtotime($p['published_at'] ?? $p['created_at'])) ?>
+                                </span>
+                            </div>
                         </div>
-                        <div class="pt-3.5 mt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-                            <span class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-sky-400"></i> <?= htmlspecialchars($p['author_name'] ?? 'Admin TU') ?></span>
-                            <span class="flex items-center gap-1.5 font-mono"><i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i> <?= number_format($p['views_count'] ?? 0) ?> views</span>
+
+                        <!-- Content Body -->
+                        <div class="p-6 space-y-3 flex-1 flex flex-col justify-between">
+                            <div class="space-y-2">
+                                <h3 class="font-extrabold text-sm text-white leading-snug line-clamp-2 group-hover:text-sky-300 transition-colors">
+                                    <?= htmlspecialchars($p['title']) ?>
+                                </h3>
+                                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                                    <?= htmlspecialchars($p['excerpt'] ?: strip_tags($p['content'])) ?>
+                                </p>
+                            </div>
+
+                            <!-- Lampiran Indicator -->
+                            <?php if (!empty($p['attachment_url'])): ?>
+                                <div class="pt-2">
+                                    <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-sky-500/15 border border-sky-400/30 text-sky-300 text-[11px] font-bold group-hover:bg-sky-500/25 transition-colors max-w-full truncate">
+                                        <i data-lucide="paperclip" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+                                        <span class="truncate">Lampiran: <?= htmlspecialchars($p['attachment_name'] ?: 'Dokumen.pdf') ?></span>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+
+                            <!-- Meta Footer -->
+                            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400 mt-2">
+                                <span class="flex items-center gap-1.5">
+                                    <i data-lucide="user" class="w-3.5 h-3.5 text-sky-400"></i>
+                                    <span><?= htmlspecialchars($p['author_name'] ?? 'Admin TU') ?></span>
+                                </span>
+                                <span class="flex items-center gap-1 text-takalarGold-400 font-bold group-hover:translate-x-0.5 transition-transform">
+                                    <span>Baca Lengkap</span>
+                                    <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
                         </div>
+
                     </article>
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="p-8 text-center text-xs text-slate-400 liquid-glass-dark rounded-3xl border border-white/15">
-                Belum ada pengumuman yang dipublikasikan saat ini.
+            <div class="p-12 text-center text-xs text-slate-400 liquid-glass-dark rounded-3xl border border-white/15 space-y-2">
+                <i data-lucide="newspaper" class="w-8 h-8 mx-auto text-slate-500"></i>
+                <p>Belum ada pengumuman yang dipublikasikan saat ini.</p>
             </div>
         <?php endif; ?>
     </section>
 
-    <!-- 8. FOOTER RESMI SEKOLAH (SEAMLESS MIDNIGHT GLASS) -->
+    <!-- 8. KALENDER AKADEMIK & AGENDA PENDIDIKAN (DARK LIQUID GLASS) -->
+    <section id="kalender" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-white/10">
+        
+        <!-- Header Section -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+            <div class="space-y-2 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono font-bold uppercase tracking-wider backdrop-blur-md">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>Agenda & Kalender Pendidikan</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                    Kalender Akademik TA <?= htmlspecialchars($calendarSettings['academic_year'] ?? '2026/2027') ?>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Jadwal resmi pembelajaran teori & praktikum 16 sesi, pekan asesmen (PTS/PAS), pelepasan PKL industri maritim, hingga pembagian rapor dan libur semester SMKN 1 Takalar.
+                </p>
+            </div>
+
+            <!-- Download Official PDF Button -->
+            <div class="flex flex-wrap items-center gap-3">
+                <?php if (!empty($calendarSettings['pdf_download_url'])): ?>
+                    <a href="<?= htmlspecialchars($calendarSettings['pdf_download_url']) ?>" target="_blank" download class="btn-press px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 hover:from-emerald-500 hover:to-sky-500 text-white text-xs font-black shadow-[0_10px_25px_-5px_rgba(16,185,129,0.4)] flex items-center gap-2 border border-emerald-400/30 transition-all">
+                        <i data-lucide="download-cloud" class="w-4 h-4 text-takalarGold-400"></i>
+                        <span>Unduh Dokumen Kalender Resmi (PDF)</span>
+                    </a>
+                <?php else: ?>
+                    <div class="px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-white/10 text-xs text-slate-300 flex items-center gap-2 backdrop-blur-md">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i>
+                        <span>Kalender Terverifikasi Sistem</span>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+
+        <!-- Month Filter Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 custom-scrollbar mb-8">
+            <button onclick="filterLandingCalendar('ALL')" class="landing-cal-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 shadow-sm shrink-0" data-month="ALL">
+                Semua Agenda (<?= count($calendarEvents) ?>)
+            </button>
+            <?php
+            $monthsMap = [
+                '07' => 'Juli', '08' => 'Agustus', '09' => 'September',
+                '10' => 'Oktober', '11' => 'November', '12' => 'Desember',
+                '01' => 'Januari', '02' => 'Februari', '03' => 'Maret',
+                '04' => 'April', '05' => 'Mei', '06' => 'Juni'
+            ];
+            foreach ($monthsMap as $mNum => $mName):
+            ?>
+                <button onclick="filterLandingCalendar('<?= $mNum ?>')" class="landing-cal-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/[0.06] text-slate-300 hover:text-white border border-white/10 shrink-0" data-month="<?= $mNum ?>">
+                    <?= $mName ?>
+                </button>
+            <?php endforeach; ?>
+        </div>
+
+        <!-- Calendar Events Grid (Dark Liquid Glass) -->
+        <?php if (!empty($calendarEvents)): ?>
+            <div id="landing-cal-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                <?php foreach ($calendarEvents as $ev): 
+                    $catColor = match($ev['category']) {
+                        'EXAM' => 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+                        'HOLIDAY' => 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+                        'VOCATIONAL' => 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+                        'ACTIVITY' => 'bg-amber-500/20 text-takalarGold-300 border-amber-400/30',
+                        default => 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30',
+                    };
+
+                    $catName = match($ev['category']) {
+                        'EXAM' => 'Ujian & Asesmen',
+                        'HOLIDAY' => 'Libur Semester',
+                        'VOCATIONAL' => 'Vokasi & PKL / UKK',
+                        'ACTIVITY' => 'Aktivitas Sekolah',
+                        default => 'Akademik & KBM',
+                    };
+
+                    $mCode = date('m', strtotime($ev['start_date']));
+                    $dayStart = date('d', strtotime($ev['start_date']));
+                    $monStart = strtoupper(date('M', strtotime($ev['start_date'])));
+
+                    $dateRangeLabel = date('d M Y', strtotime($ev['start_date']));
+                    if (!empty($ev['end_date']) && $ev['end_date'] !== $ev['start_date']) {
+                        $dateRangeLabel .= ' s.d ' . date('d M Y', strtotime($ev['end_date']));
+                    }
+                ?>
+                    <div class="landing-cal-card liquid-glass-dark p-5 rounded-3xl border border-white/15 hover:border-emerald-400/40 text-white transition-all hover:bg-white/[0.08] shadow-xl space-y-4 flex flex-col justify-between"
+                         data-month="<?= $mCode ?>">
+                        
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 flex flex-col items-center justify-center shrink-0 text-center shadow-inner">
+                                    <span class="text-base font-black text-white leading-tight font-mono"><?= $dayStart ?></span>
+                                    <span class="text-[9px] font-bold text-takalarGold-400 uppercase font-mono tracking-wider"><?= $monStart ?></span>
+                                </div>
+
+                                <div class="flex flex-col items-end gap-1.5">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border <?= $catColor ?>">
+                                        <?= $catName ?>
+                                    </span>
+                                    <span class="text-[10px] font-mono text-slate-400 flex items-center gap-1">
+                                        <i data-lucide="clock" class="w-3 h-3 text-sky-400"></i>
+                                        <span><?= $dateRangeLabel ?></span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h4 class="font-extrabold text-sm text-white leading-snug">
+                                    <?= htmlspecialchars($ev['title']) ?>
+                                </h4>
+                                <p class="text-xs text-slate-300 leading-relaxed line-clamp-3">
+                                    <?= htmlspecialchars($ev['description'] ?? 'Agenda kegiatan resmi SMKN 1 Takalar.') ?>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
+                            <span class="flex items-center gap-1.5">
+                                <i data-lucide="users" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                                <span>Sasaran: <strong><?= $ev['target_audience'] === 'ALL' ? 'Semua Sivitas' : ($ev['target_audience'] === 'GRADE_12' ? 'Khusus Kelas XII' : ($ev['target_audience'] === 'TEACHER' ? 'Dewan Guru' : 'Seluruh Siswa')) ?></strong></span>
+                            </span>
+                            <span class="text-[10px] font-mono text-emerald-400 font-bold">Resmi</span>
+                        </div>
+
+                    </div>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Empty Month Message -->
+            <div id="landing-cal-empty" class="hidden p-12 text-center text-xs text-slate-400 liquid-glass-dark rounded-3xl border border-white/15 space-y-2">
+                <i data-lucide="calendar-x" class="w-8 h-8 mx-auto text-slate-500"></i>
+                <p>Tidak ada agenda khusus pada bulan yang dipilih.</p>
+                <button type="button" onclick="filterLandingCalendar('ALL')" class="px-3 py-1 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 rounded-lg font-bold border border-emerald-400/30 text-xs">
+                    Tampilkan Semua Agenda
+                </button>
+            </div>
+        <?php else: ?>
+            <div class="p-12 text-center text-xs text-slate-400 liquid-glass-dark rounded-3xl border border-white/15 space-y-2">
+                <i data-lucide="calendar" class="w-8 h-8 mx-auto text-slate-500"></i>
+                <p>Jadwal kalender akademik sedang disinkronkan oleh pihak kurikulum sekolah.</p>
+            </div>
+        <?php endif; ?>
+
+    </section>
+
+    <!-- 9. FOOTER RESMI SEKOLAH (SEAMLESS MIDNIGHT GLASS) -->
     <footer id="kontak" class="bg-[#020610] text-white border-t border-white/10 pt-16 pb-8 text-xs relative z-10 backdrop-blur-3xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-12 border-b border-white/10">
@@ -775,8 +970,144 @@
         </div>
     </footer>
 
+    <!-- ==================== MODAL READING BERITA & LAMPIRAN ==================== -->
+    <div id="modal-landing-news" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+        <div class="card-bento rounded-3xl max-w-2xl w-full p-6 space-y-5 text-white border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+            
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <span id="news-modal-cat" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 uppercase font-mono">
+                    Pengumuman
+                </span>
+                <button onclick="closeLandingNewsModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Cover Image Preview -->
+            <div id="news-modal-cover-container" class="hidden w-full h-64 rounded-2xl overflow-hidden border border-white/15 shadow-inner">
+                <img id="news-modal-cover-img" src="" alt="Cover" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Meta & Title -->
+            <div class="space-y-2">
+                <div class="flex flex-wrap items-center gap-4 text-slate-400 text-xs font-mono">
+                    <span id="news-modal-date" class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-400"></i> -</span>
+                    <span id="news-modal-author" class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-takalarGold-400"></i> -</span>
+                    <span id="news-modal-views" class="flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i> 0 views</span>
+                </div>
+                <h3 id="news-modal-title" class="text-xl sm:text-2xl font-black text-white leading-tight"></h3>
+            </div>
+
+            <!-- Full Content -->
+            <div id="news-modal-content" class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-3 whitespace-pre-line py-2 border-y border-white/10">
+            </div>
+
+            <!-- Lampiran Download Box (Jika ada) -->
+            <div id="news-modal-att-container" class="hidden p-4 rounded-2xl bg-sky-950/40 border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center shrink-0">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h5 class="text-xs font-bold text-white">Lampiran Dokumen Resmi</h5>
+                        <p id="news-modal-att-name" class="text-[11px] text-sky-200 truncate max-w-xs font-mono"></p>
+                    </div>
+                </div>
+                <a id="news-modal-att-btn" href="#" target="_blank" download class="btn-press px-4 py-2 rounded-xl bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-bold shadow-md shadow-sky-600/30 flex items-center justify-center gap-2 border border-sky-400/30 shrink-0">
+                    <i data-lucide="download" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                    <span>Unduh Berkas</span>
+                </a>
+            </div>
+
+            <div class="flex justify-end pt-2">
+                <button type="button" onclick="closeLandingNewsModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold border border-white/15">
+                    Tutup Bacaan
+                </button>
+            </div>
+
+        </div>
+    </div>
+
     <script>
         lucide.createIcons();
+
+        // News Modal Reader
+        function openLandingNewsModal(post) {
+            const modal = document.getElementById('modal-landing-news');
+            document.getElementById('news-modal-cat').innerText = post.category || 'PENGUMUMAN';
+            document.getElementById('news-modal-title').innerText = post.title || '';
+            document.getElementById('news-modal-content').innerText = post.content || post.excerpt || '';
+            document.getElementById('news-modal-author').innerHTML = '<i data-lucide="user" class="w-3.5 h-3.5 text-takalarGold-400"></i> ' + (post.author_name || 'Admin TU');
+            
+            const pubDate = post.published_at || post.created_at || '';
+            document.getElementById('news-modal-date').innerHTML = '<i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-400"></i> ' + (pubDate ? pubDate.split(' ')[0] : '');
+            document.getElementById('news-modal-views').innerHTML = '<i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i> ' + (post.views_count || 0) + ' views';
+
+            // Cover Image
+            const coverContainer = document.getElementById('news-modal-cover-container');
+            const coverImg = document.getElementById('news-modal-cover-img');
+            if (post.cover_image_url) {
+                coverImg.src = post.cover_image_url;
+                coverContainer.classList.remove('hidden');
+            } else {
+                coverContainer.classList.add('hidden');
+            }
+
+            // Attachment Document
+            const attContainer = document.getElementById('news-modal-att-container');
+            const attName = document.getElementById('news-modal-att-name');
+            const attBtn = document.getElementById('news-modal-att-btn');
+            if (post.attachment_url) {
+                attName.innerText = post.attachment_name || 'Dokumen_Lampiran.pdf';
+                attBtn.href = post.attachment_url;
+                attContainer.classList.remove('hidden');
+            } else {
+                attContainer.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function closeLandingNewsModal() {
+            const modal = document.getElementById('modal-landing-news');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // Calendar Month Filter
+        function filterLandingCalendar(month) {
+            const cards = document.querySelectorAll('.landing-cal-card');
+            const tabs = document.querySelectorAll('.landing-cal-tab');
+            let visibleCount = 0;
+
+            tabs.forEach(tab => {
+                const tMonth = tab.getAttribute('data-month');
+                if (tMonth === month) {
+                    tab.className = 'landing-cal-tab px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-500/25 text-emerald-300 border border-emerald-400/40 shadow-sm shrink-0';
+                } else {
+                    tab.className = 'landing-cal-tab px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/[0.06] text-slate-300 hover:text-white border border-white/10 shrink-0';
+                }
+            });
+
+            cards.forEach(card => {
+                const cardMonth = card.getAttribute('data-month');
+                if (month === 'ALL' || cardMonth === month) {
+                    card.style.display = '';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const emptyMsg = document.getElementById('landing-cal-empty');
+            if (emptyMsg) {
+                emptyMsg.classList.toggle('hidden', visibleCount > 0);
+            }
+        }
 
         // Role Showcase Tab Switcher (Dark Liquid Glass Interactive Switch)
         function switchRoleShowcase(role) {

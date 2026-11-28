@@ -169,6 +169,27 @@ if (!empty($action)) {
         case 'delete_post':
             (new AdminController())->handleDeletePost();
             break;
+        case 'quick_generate_calendar':
+            (new AdminController())->handleQuickGenerateCalendar();
+            break;
+        case 'import_calendar_document':
+            (new AdminController())->handleImportCalendarDocument();
+            break;
+        case 'save_calendar_event':
+            (new AdminController())->handleSaveCalendarEvent();
+            break;
+        case 'delete_calendar_event':
+            (new AdminController())->handleDeleteCalendarEvent();
+            break;
+        case 'clear_calendar':
+            (new AdminController())->handleClearCalendar();
+            break;
+        case 'upload_calendar_pdf':
+            (new AdminController())->handleUploadCalendarPdf();
+            break;
+        case 'download_calendar_template':
+            (new AdminController())->downloadCalendarTemplate();
+            break;
         case 'create_user':
             (new AdminController())->handleCreateUser();
             break;

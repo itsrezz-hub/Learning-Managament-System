@@ -3,6 +3,7 @@
 
 require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../config/auth.php';
+require_once __DIR__ . '/../services/StorageService.php';
 
 class AdminController {
 
@@ -46,15 +47,33 @@ class AdminController {
         $db = getDB();
 
         $category = $_GET['cat'] ?? 'ALL';
+        $activeTab = $_GET['tab'] ?? 'posts'; // 'posts' or 'calendar'
+
         if ($category !== 'ALL') {
             $stmt = $db->prepare("SELECT p.*, u.name as author_name FROM cms_posts p JOIN users u ON p.author_id = u.id WHERE p.category = ? ORDER BY p.id DESC");
             $stmt->execute([$category]);
         } else {
             $stmt = $db->query("SELECT p.*, u.name as author_name FROM cms_posts p JOIN users u ON p.author_id = u.id ORDER BY p.id DESC");
         }
-        $posts = $stmt->fetchAll();
+        $posts = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        $pageTitle = "CMS & Pengelolaan Konten Portal Sekolah";
+        // Map storage URLs for posts (Cover images & Attachments)
+        foreach ($posts as &$p) {
+            $p['cover_image_url'] = !empty($p['cover_image']) ? StorageService::getFileUrl($p['cover_image']) : null;
+            $p['attachment_url'] = !empty($p['attachment_file']) ? StorageService::getFileUrl($p['attachment_file']) : null;
+        }
+        unset($p);
+
+        // Ambil Data Kalender Akademik
+        $calendarEvents = $db->query("SELECT * FROM academic_calendar_events ORDER BY start_date ASC")->fetchAll(PDO::FETCH_ASSOC);
+        
+        // Ambil Pengaturan Kalender (PDF resmi dll)
+        $calendarSettings = $db->query("SELECT * FROM academic_calendar_settings LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+        if ($calendarSettings && !empty($calendarSettings['official_pdf_url'])) {
+            $calendarSettings['pdf_download_url'] = StorageService::getFileUrl($calendarSettings['official_pdf_url']);
+        }
+
+        $pageTitle = "CMS, Berita & Kalender Akademik Sekolah";
         require_once __DIR__ . '/../views/admin/cms.php';
     }
 
@@ -73,26 +92,71 @@ class AdminController {
         // Slug generator
         $slug = strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $title));
         $slug = trim($slug, '-');
+        if (empty($slug)) {
+            $slug = 'post-' . time();
+        }
+
+        // 1. Handle Cover Image Upload
+        $coverImage = null;
+        if (!empty($_FILES['cover_image']) && $_FILES['cover_image']['error'] === UPLOAD_ERR_OK) {
+            $uploadCover = StorageService::processUpload($_FILES['cover_image'], 'cms_covers', 'ADMIN');
+            if ($uploadCover['success']) {
+                $coverImage = $uploadCover['url'];
+            } else {
+                setFlash('error', 'Gagal upload gambar sampul: ' . $uploadCover['error']);
+                header("Location: index.php?page=admin_cms&tab=posts");
+                exit;
+            }
+        }
+
+        // 2. Handle Attachment File Upload (PDF/Dokumen Pengumuman)
+        $attachmentFile = null;
+        $attachmentName = null;
+        if (!empty($_FILES['attachment_file']) && $_FILES['attachment_file']['error'] === UPLOAD_ERR_OK) {
+            $uploadAtt = StorageService::processUpload($_FILES['attachment_file'], 'cms_attachments', 'ADMIN');
+            if ($uploadAtt['success']) {
+                $attachmentFile = $uploadAtt['url'];
+                $attachmentName = $uploadAtt['original_name'];
+            } else {
+                setFlash('error', 'Gagal upload dokumen lampiran: ' . $uploadAtt['error']);
+                header("Location: index.php?page=admin_cms&tab=posts");
+                exit;
+            }
+        }
 
         if ($postId > 0) {
+            // Ambil data lama jika tidak ada upload baru
+            $stmtOld = $db->prepare("SELECT cover_image, attachment_file, attachment_name FROM cms_posts WHERE id = ?");
+            $stmtOld->execute([$postId]);
+            $oldPost = $stmtOld->fetch(PDO::FETCH_ASSOC);
+
+            if ($coverImage === null && $oldPost) {
+                $coverImage = $oldPost['cover_image'];
+            }
+            if ($attachmentFile === null && $oldPost) {
+                $attachmentFile = $oldPost['attachment_file'];
+                $attachmentName = $oldPost['attachment_name'];
+            }
+
             $stmt = $db->prepare("
                 UPDATE cms_posts 
-                SET title = ?, slug = ?, category = ?, status = ?, excerpt = ?, content = ?
+                SET title = ?, slug = ?, category = ?, status = ?, excerpt = ?, content = ?,
+                    cover_image = ?, attachment_file = ?, attachment_name = ?
                 WHERE id = ?
             ");
-            $stmt->execute([$title, $slug, $category, $status, $excerpt, $content, $postId]);
-            setFlash('success', 'Artikel berhasil diperbarui.');
+            $stmt->execute([$title, $slug, $category, $status, $excerpt, $content, $coverImage, $attachmentFile, $attachmentName, $postId]);
+            setFlash('success', 'Artikel atau pengumuman berhasil diperbarui.');
         } else {
             $publishedAt = ($status === 'PUBLISHED') ? date('Y-m-d H:i:s') : null;
             $stmt = $db->prepare("
-                INSERT INTO cms_posts (title, slug, content, excerpt, category, status, views_count, author_id, published_at)
-                VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?)
+                INSERT INTO cms_posts (title, slug, content, excerpt, category, status, views_count, author_id, published_at, cover_image, attachment_file, attachment_name)
+                VALUES (?, ?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?)
             ");
-            $stmt->execute([$title, $slug, $content, $excerpt, $category, $status, $user['id'], $publishedAt]);
+            $stmt->execute([$title, $slug, $content, $excerpt, $category, $status, $user['id'], $publishedAt, $coverImage, $attachmentFile, $attachmentName]);
             setFlash('success', 'Artikel atau pengumuman berhasil dipublikasikan ke portal sekolah.');
         }
 
-        header("Location: index.php?page=admin_cms");
+        header("Location: index.php?page=admin_cms&tab=posts");
         exit;
     }
 
@@ -105,7 +169,416 @@ class AdminController {
             $stmt->execute([$postId]);
             setFlash('success', 'Artikel berhasil dihapus.');
         }
-        header("Location: index.php?page=admin_cms");
+        header("Location: index.php?page=admin_cms&tab=posts");
+        exit;
+    }
+
+    // ================= KALENDER AKADEMIK HANDLERS =================
+
+    public function handleQuickGenerateCalendar() {
+        requireRole('ADMIN');
+        $db = getDB();
+
+        $mode = $_POST['mode'] ?? 'append'; // 'replace' or 'append'
+        if ($mode === 'replace') {
+            $db->exec("TRUNCATE TABLE academic_calendar_events");
+        }
+
+        $standardEvents = [
+            [
+                'title' => 'Masa Pengenalan Lingkungan Sekolah (MPLS) Siswa Baru',
+                'description' => 'Orientasi budaya vokasi, pengenalan 12 program keahlian, dan tata tertib kampus SMKN 1 Takalar.',
+                'start_date' => '2026-07-13',
+                'end_date' => '2026-07-17',
+                'category' => 'ACTIVITY',
+                'target_audience' => 'STUDENT'
+            ],
+            [
+                'title' => 'Awal Pembelajaran Efektif Semester Ganjil TA 2026/2027',
+                'description' => 'Awal perkuliahan dan pembelajaran teori/praktikum sesi 1 untuk seluruh tingkatan kelas X, XI, XII.',
+                'start_date' => '2026-07-20',
+                'end_date' => null,
+                'category' => 'ACADEMIC',
+                'target_audience' => 'ALL'
+            ],
+            [
+                'title' => 'Upacara Peringatan HUT RI Ke-81 & Karnaval Budaya',
+                'description' => 'Upacara bendera kenegaraan dan gelar karya seni siswa di lapangan utama sekolah.',
+                'start_date' => '2026-08-17',
+                'end_date' => null,
+                'category' => 'ACTIVITY',
+                'target_audience' => 'ALL'
+            ],
+            [
+                'title' => 'Penilaian Tengah Semester (PTS / STS) Ganjil',
+                'description' => 'Evaluasi capaian sesi 1-8 menggunakan Computer Based Test (CBT) dan LMS.',
+                'start_date' => '2026-09-21',
+                'end_date' => '2026-09-26',
+                'category' => 'EXAM',
+                'target_audience' => 'STUDENT'
+            ],
+            [
+                'title' => 'Pelepasan Praktik Kerja Lapangan (PKL) Industri Gelombang I',
+                'description' => 'Penempatan siswa kelas XII di industri maritim, perikanan, telekomunikasi, dan bengkel rekanan.',
+                'start_date' => '2026-10-05',
+                'end_date' => '2026-10-09',
+                'category' => 'VOCATIONAL',
+                'target_audience' => 'GRADE_12'
+            ],
+            [
+                'title' => 'Penilaian Akhir Semester (PAS / SAS) Ganjil',
+                'description' => 'Ujian akhir semester ganjil seluruh mata pelajaran umum dan kompetensi keahlian.',
+                'start_date' => '2026-12-01',
+                'end_date' => '2026-12-10',
+                'category' => 'EXAM',
+                'target_audience' => 'STUDENT'
+            ],
+            [
+                'title' => 'Rapat Pleno Dewan Guru & Pengolahan Nilai Rapor',
+                'description' => 'Verifikasi rekapitulasi nilai akhir mata pelajaran dan penentuan catatan sikap siswa.',
+                'start_date' => '2026-12-14',
+                'end_date' => '2026-12-17',
+                'category' => 'ACADEMIC',
+                'target_audience' => 'TEACHER'
+            ],
+            [
+                'title' => 'Penyerahan Lembar Rapor Digital Semester Ganjil',
+                'description' => 'Penerimaan rapor resmi ganjil oleh orang tua/wali murid kepada masing-masing wali kelas.',
+                'start_date' => '2026-12-18',
+                'end_date' => null,
+                'category' => 'ACADEMIC',
+                'target_audience' => 'ALL'
+            ],
+            [
+                'title' => 'Libur Akhir Semester Ganjil TA 2026/2027',
+                'description' => 'Libur resmi akhir semester ganjil untuk seluruh siswa SMKN 1 Takalar.',
+                'start_date' => '2026-12-21',
+                'end_date' => '2027-01-02',
+                'category' => 'HOLIDAY',
+                'target_audience' => 'STUDENT'
+            ],
+            [
+                'title' => 'Hari Pertama Masuk Sekolah Semester Genap TA 2026/2027',
+                'description' => 'Awal kegiatan belajar mengajar semester genap dan penertiban administrasi kelas.',
+                'start_date' => '2027-01-04',
+                'end_date' => null,
+                'category' => 'ACADEMIC',
+                'target_audience' => 'ALL'
+            ],
+            [
+                'title' => 'Uji Kompetensi Keahlian (UKK) Mandiri & BNSP LSP-P1',
+                'description' => 'Ujian praktik kejuruan standar industri penguji eksternal DUDI untuk siswa tingkat akhir kelas XII.',
+                'start_date' => '2027-02-15',
+                'end_date' => '2027-02-27',
+                'category' => 'VOCATIONAL',
+                'target_audience' => 'GRADE_12'
+            ],
+            [
+                'title' => 'Asesmen Bakat Minat & Ujian Sekolah (US) Kelas XII',
+                'description' => 'Ujian akhir sekolah terstandar bagi seluruh calon lulusan tahun ajaran 2026/2027.',
+                'start_date' => '2027-03-15',
+                'end_date' => '2027-03-24',
+                'category' => 'EXAM',
+                'target_audience' => 'GRADE_12'
+            ],
+            [
+                'title' => 'Libur Hari Raya Idul Fitri 1448 H',
+                'description' => 'Libur bersama hari raya keagamaan bagi seluruh civitas akademika.',
+                'start_date' => '2027-03-29',
+                'end_date' => '2027-04-09',
+                'category' => 'HOLIDAY',
+                'target_audience' => 'ALL'
+            ],
+            [
+                'title' => 'Penilaian Akhir Tahun (PAT / Kenaikan Kelas) Genap',
+                'description' => 'Evaluasi kenaikan kelas bagi peserta didik kelas X dan XI.',
+                'start_date' => '2027-05-31',
+                'end_date' => '2027-06-09',
+                'category' => 'EXAM',
+                'target_audience' => 'STUDENT'
+            ],
+            [
+                'title' => 'Wisuda Pelepasan Alumni & Penyerahan Ijazah Kelas XII',
+                'description' => 'Rapat paripurna kelulusan dan upacara pelepasan alumni angkatan 2026/2027.',
+                'start_date' => '2027-06-16',
+                'end_date' => null,
+                'category' => 'ACTIVITY',
+                'target_audience' => 'GRADE_12'
+            ],
+            [
+                'title' => 'Penyerahan Rapor Kenaikan Kelas & Libur Akhir Tahun',
+                'description' => 'Pembagian rapor akhir tahun ajaran genap dan pengumuman kenaikan kelas.',
+                'start_date' => '2027-06-18',
+                'end_date' => '2027-07-10',
+                'category' => 'HOLIDAY',
+                'target_audience' => 'STUDENT'
+            ]
+        ];
+
+        $stmt = $db->prepare("
+            INSERT INTO academic_calendar_events (title, description, start_date, end_date, category, target_audience)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ");
+
+        $count = 0;
+        foreach ($standardEvents as $ev) {
+            $stmt->execute([
+                $ev['title'],
+                $ev['description'],
+                $ev['start_date'],
+                $ev['end_date'],
+                $ev['category'],
+                $ev['target_audience']
+            ]);
+            $count++;
+        }
+
+        setFlash('success', "⚡ Berhasil meng-generate otomatis {$count} agenda Kalender Akademik SMKN 1 Takalar!");
+        header("Location: index.php?page=admin_cms&tab=calendar");
+        exit;
+    }
+
+    public function handleImportCalendarDocument() {
+        requireRole('ADMIN');
+        $db = getDB();
+
+        if (empty($_FILES['calendar_file']) || $_FILES['calendar_file']['error'] !== UPLOAD_ERR_OK) {
+            setFlash('error', 'Silakan pilih berkas dokumen kalender (CSV / Text / Spreadsheet).');
+            header("Location: index.php?page=admin_cms&tab=calendar");
+            exit;
+        }
+
+        $tmpFile = $_FILES['calendar_file']['tmp_name'];
+        $fileName = $_FILES['calendar_file']['name'];
+        $ext = strtolower(pathinfo($fileName, PATHINFO_EXTENSION));
+
+        $lines = [];
+        $content = file_get_contents($tmpFile);
+        $content = preg_replace('/^\xEF\xBB\xBF/', '', $content);
+        $rawLines = preg_split("/\r\n|\n|\r/", $content);
+        foreach ($rawLines as $l) {
+            if (!empty(trim($l))) {
+                $lines[] = $l;
+            }
+        }
+
+        if (empty($lines)) {
+            setFlash('error', 'Dokumen kosong atau format tidak dapat dibaca.');
+            header("Location: index.php?page=admin_cms&tab=calendar");
+            exit;
+        }
+
+        $mode = $_POST['import_mode'] ?? 'append';
+        if ($mode === 'replace') {
+            $db->exec("TRUNCATE TABLE academic_calendar_events");
+        }
+
+        $stmt = $db->prepare("
+            INSERT INTO academic_calendar_events (title, description, start_date, end_date, category, target_audience)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ");
+
+        $imported = 0;
+        foreach ($lines as $idx => $line) {
+            if ($idx === 0 && (stripos($line, 'tanggal') !== false || stripos($line, 'title') !== false || stripos($line, 'kegiatan') !== false)) {
+                continue;
+            }
+
+            $delimiter = ',';
+            if (strpos($line, ';') !== false && substr_count($line, ';') >= 2) {
+                $delimiter = ';';
+            } elseif (strpos($line, "\t") !== false) {
+                $delimiter = "\t";
+            }
+
+            $cols = str_getcsv($line, $delimiter);
+            if (count($cols) < 2) continue;
+
+            $startDateRaw = trim($cols[0] ?? '');
+            $endDateRaw = trim($cols[1] ?? '');
+            $title = trim($cols[2] ?? '');
+            $catRaw = strtoupper(trim($cols[3] ?? ''));
+            $desc = trim($cols[4] ?? '');
+            $audience = strtoupper(trim($cols[5] ?? 'ALL'));
+
+            if (!preg_match('/\d/', $startDateRaw) && preg_match('/\d/', $title)) {
+                $temp = $startDateRaw;
+                $startDateRaw = $title;
+                $title = $temp;
+            }
+
+            $startDate = null;
+            $timeStart = strtotime($startDateRaw);
+            if ($timeStart) {
+                $startDate = date('Y-m-d', $timeStart);
+            } else {
+                if (preg_match('/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/', $startDateRaw, $m)) {
+                    $startDate = sprintf('%04d-%02d-%02d', $m[3], $m[2], $m[1]);
+                }
+            }
+
+            if (empty($startDate) || empty($title)) {
+                continue;
+            }
+
+            $endDate = null;
+            if (!empty($endDateRaw)) {
+                $timeEnd = strtotime($endDateRaw);
+                if ($timeEnd) {
+                    $endDate = date('Y-m-d', $timeEnd);
+                } elseif (preg_match('/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/', $endDateRaw, $m)) {
+                    $endDate = sprintf('%04d-%02d-%02d', $m[3], $m[2], $m[1]);
+                }
+            }
+
+            $allowedCats = ['EXAM', 'HOLIDAY', 'ACADEMIC', 'VOCATIONAL', 'ACTIVITY'];
+            if (!in_array($catRaw, $allowedCats)) {
+                $lowerTitle = strtolower($title);
+                if (str_contains($lowerTitle, 'ujian') || str_contains($lowerTitle, 'pas') || str_contains($lowerTitle, 'pts') || str_contains($lowerTitle, 'sts') || str_contains($lowerTitle, 'pat') || str_contains($lowerTitle, 'cbt')) {
+                    $catRaw = 'EXAM';
+                } elseif (str_contains($lowerTitle, 'libur') || str_contains($lowerTitle, 'cuti') || str_contains($lowerTitle, 'hari raya')) {
+                    $catRaw = 'HOLIDAY';
+                } elseif (str_contains($lowerTitle, 'pkl') || str_contains($lowerTitle, 'prakerin') || str_contains($lowerTitle, 'ukk') || str_contains($lowerTitle, 'industri') || str_contains($lowerTitle, 'kejuruan')) {
+                    $catRaw = 'VOCATIONAL';
+                } elseif (str_contains($lowerTitle, 'upacara') || str_contains($lowerTitle, 'mpls') || str_contains($lowerTitle, 'pentas') || str_contains($lowerTitle, 'wisuda') || str_contains($lowerTitle, 'peringatan')) {
+                    $catRaw = 'ACTIVITY';
+                } else {
+                    $catRaw = 'ACADEMIC';
+                }
+            }
+
+            $allowedAudience = ['ALL', 'STUDENT', 'TEACHER', 'GRADE_12'];
+            if (!in_array($audience, $allowedAudience)) {
+                $audience = 'ALL';
+            }
+
+            $stmt->execute([$title, $desc, $startDate, $endDate, $catRaw, $audience]);
+            $imported++;
+        }
+
+        setFlash('success', "📄 Berhasil mengimpor {$imported} agenda kegiatan kalender dari dokumen!");
+        header("Location: index.php?page=admin_cms&tab=calendar");
+        exit;
+    }
+
+    public function handleSaveCalendarEvent() {
+        requireRole('ADMIN');
+        $db = getDB();
+
+        $id = intval($_POST['event_id'] ?? 0);
+        $title = trim($_POST['title'] ?? '');
+        $description = trim($_POST['description'] ?? '');
+        $startDate = trim($_POST['start_date'] ?? '');
+        $endDate = !empty(trim($_POST['end_date'] ?? '')) ? trim($_POST['end_date']) : null;
+        $category = $_POST['category'] ?? 'ACADEMIC';
+        $targetAudience = $_POST['target_audience'] ?? 'ALL';
+
+        if (empty($title) || empty($startDate)) {
+            setFlash('error', 'Judul kegiatan dan tanggal mulai wajib diisi.');
+            header("Location: index.php?page=admin_cms&tab=calendar");
+            exit;
+        }
+
+        if ($id > 0) {
+            $stmt = $db->prepare("
+                UPDATE academic_calendar_events 
+                SET title = ?, description = ?, start_date = ?, end_date = ?, category = ?, target_audience = ?
+                WHERE id = ?
+            ");
+            $stmt->execute([$title, $description, $startDate, $endDate, $category, $targetAudience, $id]);
+            setFlash('success', 'Agenda kalender berhasil diperbarui.');
+        } else {
+            $stmt = $db->prepare("
+                INSERT INTO academic_calendar_events (title, description, start_date, end_date, category, target_audience)
+                VALUES (?, ?, ?, ?, ?, ?)
+            ");
+            $stmt->execute([$title, $description, $startDate, $endDate, $category, $targetAudience]);
+            setFlash('success', 'Agenda kalender baru berhasil ditambahkan.');
+        }
+
+        header("Location: index.php?page=admin_cms&tab=calendar");
+        exit;
+    }
+
+    public function handleDeleteCalendarEvent() {
+        requireRole('ADMIN');
+        $db = getDB();
+        $id = intval($_GET['id'] ?? 0);
+        if ($id > 0) {
+            $stmt = $db->prepare("DELETE FROM academic_calendar_events WHERE id = ?");
+            $stmt->execute([$id]);
+            setFlash('success', 'Agenda kalender berhasil dihapus.');
+        }
+        header("Location: index.php?page=admin_cms&tab=calendar");
+        exit;
+    }
+
+    public function handleClearCalendar() {
+        requireRole('ADMIN');
+        $db = getDB();
+        $db->exec("TRUNCATE TABLE academic_calendar_events");
+        setFlash('success', 'Seluruh agenda kalender akademik berhasil dibersihkan.');
+        header("Location: index.php?page=admin_cms&tab=calendar");
+        exit;
+    }
+
+    public function handleUploadCalendarPdf() {
+        requireRole('ADMIN');
+        $db = getDB();
+
+        if (empty($_FILES['calendar_pdf']) || $_FILES['calendar_pdf']['error'] !== UPLOAD_ERR_OK) {
+            setFlash('error', 'Silakan pilih berkas dokumen PDF Kalender Resmi.');
+            header("Location: index.php?page=admin_cms&tab=calendar");
+            exit;
+        }
+
+        $upload = StorageService::processUpload($_FILES['calendar_pdf'], 'calendar_docs', 'ADMIN');
+        if ($upload['success']) {
+            $pdfUrl = $upload['url'];
+            $semester = $_POST['semester'] ?? 'GANJIL';
+            $academicYear = $_POST['academic_year'] ?? '2026/2027';
+
+            $stmtCheck = $db->query("SELECT id FROM academic_calendar_settings LIMIT 1");
+            $settId = $stmtCheck->fetchColumn();
+
+            if ($settId) {
+                $stmt = $db->prepare("UPDATE academic_calendar_settings SET official_pdf_url = ?, semester = ?, academic_year = ? WHERE id = ?");
+                $stmt->execute([$pdfUrl, $semester, $academicYear, $settId]);
+            } else {
+                $stmt = $db->prepare("INSERT INTO academic_calendar_settings (official_pdf_url, semester, academic_year) VALUES (?, ?, ?)");
+                $stmt->execute([$pdfUrl, $semester, $academicYear]);
+            }
+
+            setFlash('success', 'Dokumen PDF Kalender Pendidikan resmi berhasil diunggah.');
+        } else {
+            setFlash('error', 'Gagal mengunggah dokumen PDF: ' . $upload['error']);
+        }
+
+        header("Location: index.php?page=admin_cms&tab=calendar");
+        exit;
+    }
+
+    public function downloadCalendarTemplate() {
+        requireRole('ADMIN');
+
+        $filename = "template_kalender_akademik_smkn1takalar.csv";
+        header('Content-Type: text/csv; charset=utf-8');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+
+        $out = fopen('php://output', 'w');
+        fputs($out, "\xEF\xBB\xBF");
+
+        fputcsv($out, ['Tanggal Mulai (YYYY-MM-DD)', 'Tanggal Selesai (YYYY-MM-DD / Boleh Kosong)', 'Nama Kegiatan / Agenda', 'Kategori (EXAM / HOLIDAY / ACADEMIC / VOCATIONAL / ACTIVITY)', 'Deskripsi Kegiatan Lengkap', 'Sasaran (ALL / STUDENT / TEACHER / GRADE_12)']);
+
+        fputcsv($out, ['2026-07-13', '2026-07-17', 'Masa Pengenalan Lingkungan Sekolah (MPLS)', 'ACTIVITY', 'Pengenalan lingkungan dan kultur vokasi untuk siswa baru kelas X', 'STUDENT']);
+        fputcsv($out, ['2026-07-20', '', 'Hari Pertama Pembelajaran Semester Ganjil', 'ACADEMIC', 'Awal masuk efektif kegiatan belajar mengajar TA 2026/2027', 'ALL']);
+        fputcsv($out, ['2026-09-21', '2026-09-26', 'Penilaian Tengah Semester (PTS / STS) Ganjil', 'EXAM', 'Evaluasi capaian sesi 1-8 menggunakan CBT online', 'STUDENT']);
+        fputcsv($out, ['2026-10-05', '2026-10-09', 'Pelepasan Praktik Kerja Lapangan (PKL) Gelombang I', 'VOCATIONAL', 'Penempatan industri untuk siswa kelas XII', 'GRADE_12']);
+        fputcsv($out, ['2026-12-01', '2026-12-10', 'Penilaian Akhir Semester (PAS / SAS) Ganjil', 'EXAM', 'Ujian akhir semester ganjil seluruh rombel', 'STUDENT']);
+        fputcsv($out, ['2026-12-18', '', 'Penyerahan Rapor Digital Semester Ganjil', 'ACADEMIC', 'Pembagian rapor resmi kepada orang tua siswa', 'ALL']);
+        fputcsv($out, ['2026-12-21', '2027-01-02', 'Libur Semester Ganjil TA 2026/2027', 'HOLIDAY', 'Libur sekolah akhir semester ganjil', 'STUDENT']);
+
+        fclose($out);
         exit;
     }
 
