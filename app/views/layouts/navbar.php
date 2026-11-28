@@ -20,7 +20,7 @@ $roleBadge = [
     'PARENT' => ['label' => 'Wali Murid', 'class' => 'bg-purple-50 text-purple-800 border-purple-200/80'],
 ][$currentRole] ?? ['label' => 'Tamu', 'class' => 'bg-slate-50 text-slate-700 border-slate-200'];
 ?>
-<header class="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 shrink-0 no-print z-30 sticky top-0">
+<header class="h-16 bg-white/75 backdrop-blur-2xl border-b border-white/60 shadow-[0_4px_24px_rgba(15,23,42,0.03),inset_0_-1px_0_rgba(226,232,240,0.7)] px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 shrink-0 no-print z-30 sticky top-0">
     <!-- Left: Mobile Hamburger Toggle & Page Title -->
     <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
         <!-- Hamburger Menu Button (Visible only on mobile/tablet < 1024px) -->
@@ -59,7 +59,7 @@ $roleBadge = [
             </button>
 
             <!-- Popover (Responsive: Full-width card with padding on mobile, right-anchored popover on desktop) -->
-            <div id="notif-popover" class="hidden fixed inset-x-3 top-16 max-w-sm mx-auto sm:max-w-none sm:mx-0 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-white rounded-2xl shadow-lift border border-slate-200/90 py-3 z-50 animate-spring-pop">
+            <div id="notif-popover" class="hidden fixed inset-x-3 top-16 max-w-sm mx-auto sm:max-w-none sm:mx-0 sm:absolute sm:inset-x-auto sm:right-0 sm:top-full sm:mt-2 sm:w-80 bg-white/95 backdrop-blur-2xl rounded-3xl shadow-lift border border-white/80 py-3 z-50 animate-spring-pop">
                 <div class="px-4 pb-2.5 border-b border-slate-100 flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <h3 class="text-xs font-extrabold text-slate-900 uppercase tracking-wider">Notifikasi Terkini</h3>
@@ -88,7 +88,7 @@ $roleBadge = [
         <!-- User Profile Pill -->
         <div class="flex items-center gap-2 pl-2.5 sm:pl-3 border-l border-slate-200">
             <div class="flex items-center gap-2">
-                <div class="w-8 h-8 rounded-lg bg-brand-800 text-takalarGold-400 font-extrabold flex items-center justify-center text-xs shadow-crisp border border-brand-700 shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-brand-900 to-brand-700 text-takalarGold-400 font-extrabold flex items-center justify-center text-xs shadow-crisp border border-white/20 shrink-0">
                     <?= strtoupper(substr($user['name'] ?? 'U', 0, 1)) ?>
                 </div>
                 <div class="hidden lg:block text-left">

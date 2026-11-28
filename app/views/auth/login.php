@@ -34,12 +34,13 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
                         }
                     },
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace'],
                     },
                     boxShadow: {
                         'crisp': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
                         'ambient': '0 16px 36px -8px rgba(7, 40, 71, 0.12), 0 4px 12px -2px rgba(7, 40, 71, 0.04)',
+                        'glass': '0 24px 48px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3)',
                     }
                 }
             }
@@ -48,6 +49,10 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Inter", sans-serif;
+            letter-spacing: -0.012em;
+        }
         .btn-press {
             transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, background-color 0.15s ease;
         }
@@ -63,11 +68,16 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
         }
     </style>
 </head>
-<body class="bg-slate-50/70 min-h-screen flex items-center justify-center p-4 selection:bg-brand-600 selection:text-white">
+<body class="bg-[#030914] min-h-screen flex items-center justify-center p-4 selection:bg-brand-600 selection:text-white relative overflow-hidden">
+
+    <!-- Fluid Aurora Orbs in Background -->
+    <div class="w-[450px] h-[450px] bg-cyan-500/20 blur-[130px] rounded-full absolute -top-20 -left-20 pointer-events-none"></div>
+    <div class="w-[450px] h-[450px] bg-indigo-600/25 blur-[140px] rounded-full absolute -bottom-20 -right-20 pointer-events-none"></div>
+    <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
 
     <!-- Flash Toast -->
     <?php $flash = getFlash(); if ($flash): ?>
-    <div id="flash-toast" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-ambient border border-white/20 animate-spring-pop <?= $flash['type'] === 'success' ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white' ?>">
+    <div id="flash-toast" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl shadow-ambient backdrop-blur-xl border border-white/20 animate-spring-pop <?= $flash['type'] === 'success' ? 'bg-emerald-600/95 text-white' : 'bg-rose-600/95 text-white' ?>">
         <i data-lucide="<?= $flash['type'] === 'success' ? 'check-circle-2' : 'alert-triangle' ?>" class="w-5 h-5 shrink-0"></i>
         <span class="text-xs font-semibold"><?= htmlspecialchars($flash['message']) ?></span>
     </div>
@@ -80,15 +90,15 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
     </script>
     <?php endif; ?>
 
-    <div class="max-w-4xl w-full bg-white rounded-2xl shadow-ambient border border-slate-200/90 overflow-hidden grid grid-cols-1 md:grid-cols-12">
+    <div class="max-w-4xl w-full bg-white/95 backdrop-blur-2xl rounded-3xl shadow-2xl border border-white/80 overflow-hidden grid grid-cols-1 md:grid-cols-12 relative z-10">
         
         <!-- Left Side: Visual & Policy Info (5 cols) -->
-        <div class="md:col-span-5 bg-brand-950 p-8 text-white flex flex-col justify-between relative overflow-hidden border-b md:border-b-0 md:border-r border-brand-800">
+        <div class="md:col-span-5 bg-gradient-to-br from-brand-950 via-brand-900 to-slate-900 p-8 text-white flex flex-col justify-between relative overflow-hidden border-b md:border-b-0 md:border-r border-white/10">
             <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:20px_20px] pointer-events-none"></div>
 
             <div class="relative z-10">
                 <div class="flex items-center gap-3.5 mb-6">
-                    <div class="w-12 h-12 rounded-xl bg-white p-1 shadow-crisp shrink-0 flex items-center justify-center">
+                    <div class="w-12 h-12 rounded-2xl bg-white p-1 shadow-crisp shrink-0 flex items-center justify-center">
                         <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMKN 1 Takalar" class="w-9 h-9 object-contain">
                     </div>
                     <div>
@@ -97,7 +107,7 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
                     </div>
                 </div>
 
-                <div class="inline-block px-2.5 py-1 rounded bg-white/10 border border-white/15 text-[10px] font-mono font-bold text-takalarGold-400 uppercase tracking-widest mb-2">
+                <div class="inline-block px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[10px] font-mono font-bold text-takalarGold-400 uppercase tracking-widest mb-2">
                     Kurikulum Merdeka SMK
                 </div>
                 <h2 class="text-lg font-black tracking-tight leading-snug mb-2">Sistem Pembelajaran & Manajemen Terpadu</h2>
@@ -108,7 +118,7 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
 
             <!-- School Identity & Policy -->
             <div class="space-y-3 relative z-10">
-                <div class="bg-white/5 backdrop-blur-md rounded-xl p-3 border border-white/10 text-xs">
+                <div class="bg-white/5 backdrop-blur-md rounded-2xl p-3.5 border border-white/10 text-xs">
                     <div class="flex items-center gap-2 font-bold text-takalarGold-400 mb-1">
                         <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
                         <span>Kampus SMKN 1 Takalar</span>
@@ -185,7 +195,7 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Alamat Email Resmi Sekolah</label>
                     <div class="relative">
                         <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                        <input type="email" id="login_email" name="email" required placeholder="nama@smkn1takalar.sch.id" class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:bg-white transition-all">
+                        <input type="email" id="login_email" name="email" required placeholder="nama@smkn1takalar.sch.id" class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:bg-white transition-all">
                     </div>
                 </div>
 
@@ -193,12 +203,12 @@ if (!defined('APP_INIT')) die('Direct access not permitted');
                     <label class="block text-xs font-bold text-slate-700 mb-1.5">Kata Sandi Akun</label>
                     <div class="relative">
                         <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                        <input type="password" id="login_password" name="password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-200 rounded-lg text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:bg-white transition-all">
+                        <input type="password" id="login_password" name="password" required placeholder="••••••••" class="w-full pl-10 pr-4 py-2.5 bg-slate-50/70 border border-slate-200 rounded-xl text-xs font-medium text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500/20 focus:border-brand-600 focus:bg-white transition-all">
                     </div>
                 </div>
 
                 <div class="pt-1">
-                    <button type="submit" class="btn-press w-full bg-brand-800 hover:bg-brand-900 text-white font-black py-2.5 rounded-lg text-xs transition-all shadow-ambient flex items-center justify-center gap-2 border border-brand-700">
+                    <button type="submit" class="btn-press w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-black py-3 rounded-2xl text-xs transition-all shadow-[0_10px_25px_-5px_rgba(37,99,235,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center justify-center gap-2 border border-white/20">
                         <i data-lucide="log-in" class="w-4 h-4 text-takalarGold-400"></i>
                         <span>Masuk ke Akun Sekarang</span>
                     </button>

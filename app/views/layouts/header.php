@@ -52,13 +52,14 @@ $flash = getFlash();
                         }
                     },
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"SF Mono"', '"JetBrains Mono"', 'Fira Code', 'monospace']
                     },
                     boxShadow: {
-                        'crisp': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
-                        'ambient': '0 12px 32px -8px rgba(7, 40, 71, 0.08), 0 4px 12px -2px rgba(7, 40, 71, 0.04)',
-                        'lift': '0 20px 40px -12px rgba(7, 40, 71, 0.14), 0 8px 16px -4px rgba(7, 40, 71, 0.06)',
+                        'crisp': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)',
+                        'ambient': '0 16px 36px -8px rgba(7, 40, 71, 0.08), 0 4px 12px -2px rgba(7, 40, 71, 0.04)',
+                        'lift': '0 24px 48px -12px rgba(7, 40, 71, 0.14), 0 8px 16px -4px rgba(7, 40, 71, 0.06)',
+                        'glass': '0 20px 40px -15px rgba(2, 13, 26, 0.07), inset 0 1px 1px 0 rgba(255, 255, 255, 0.7)',
                     }
                 }
             }
@@ -74,30 +75,52 @@ $flash = getFlash();
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Inter", sans-serif; 
+            letter-spacing: -0.011em;
+        }
         .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #f8fafc; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: rgba(241, 245, 249, 0.6); }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
         .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Tactile Micro-Physics & Animations */
+        /* Liquid Glass iOS Aesthetic Utilities */
+        .liquid-glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.05), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+        }
+
+        .liquid-glass-dark {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
         .card-bento {
-            background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.9);
-            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
         .card-bento:hover {
             transform: translateY(-3px);
-            box-shadow: 0 16px 36px -10px rgba(7, 40, 71, 0.1), 0 4px 12px -2px rgba(7, 40, 71, 0.04);
-            border-color: rgba(0, 91, 181, 0.35);
+            box-shadow: 0 20px 40px -12px rgba(7, 40, 71, 0.1), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+            border-color: rgba(0, 91, 181, 0.3);
         }
 
         .btn-press {
-            transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, background-color 0.15s ease;
         }
         .btn-press:active {
             transform: scale(0.97) translateY(1px);
+        }
         }
 
         @keyframes springPop {
@@ -132,10 +155,10 @@ $flash = getFlash();
         }
     </style>
 </head>
-<body class="bg-slate-50/70 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white">
-    <!-- Flash Toast Notification with Spring Physics -->
+<body class="bg-gradient-to-br from-slate-50 via-slate-50/90 to-sky-50/30 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-brand-600 selection:text-white relative">
+    <!-- Flash Toast Notification with Spring Physics & Liquid Glass -->
     <?php if ($flash): ?>
-    <div id="flash-toast" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-xl shadow-ambient border border-white/20 transition-all duration-300 animate-spring-pop <?= $flash['type'] === 'success' ? 'bg-emerald-600 text-white' : ($flash['type'] === 'error' ? 'bg-rose-600 text-white' : 'bg-brand-800 text-white') ?>">
+    <div id="flash-toast" class="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 rounded-2xl shadow-lift backdrop-blur-xl border border-white/30 transition-all duration-300 animate-spring-pop <?= $flash['type'] === 'success' ? 'bg-emerald-600/95 text-white' : ($flash['type'] === 'error' ? 'bg-rose-600/95 text-white' : 'bg-brand-800/95 text-white') ?>">
         <i data-lucide="<?= $flash['type'] === 'success' ? 'check-circle-2' : ($flash['type'] === 'error' ? 'alert-triangle' : 'info') ?>" class="w-5 h-5 shrink-0"></i>
         <span class="text-xs font-semibold tracking-wide"><?= htmlspecialchars($flash['message']) ?></span>
         <button onclick="dismissToast()" class="text-white/80 hover:text-white ml-2 p-1 rounded-lg hover:bg-white/10 transition-colors">

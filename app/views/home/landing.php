@@ -44,13 +44,15 @@
                         }
                     },
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace']
+                        sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Display"', '"SF Pro Text"', '"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+                        mono: ['"SF Mono"', '"JetBrains Mono"', 'monospace']
                     },
                     boxShadow: {
-                        'crisp': '0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05)',
-                        'ambient': '0 16px 36px -8px rgba(7, 40, 71, 0.09), 0 4px 12px -2px rgba(7, 40, 71, 0.04)',
+                        'crisp': '0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.04)',
+                        'ambient': '0 16px 36px -8px rgba(7, 40, 71, 0.08), 0 4px 12px -2px rgba(7, 40, 71, 0.04)',
                         'lift': '0 24px 48px -12px rgba(7, 40, 71, 0.16)',
+                        'glass-dark': '0 30px 60px -12px rgba(0, 0, 0, 0.55), inset 0 1px 1px 0 rgba(255, 255, 255, 0.3)',
+                        'glass-light': '0 20px 40px -15px rgba(2, 13, 26, 0.08), inset 0 1px 1px 0 rgba(255, 255, 255, 0.85)',
                     }
                 }
             }
@@ -63,43 +65,81 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Inter", sans-serif;
+            letter-spacing: -0.012em;
+        }
+
+        /* Liquid Glass iPhone / iOS Master Utilities */
+        .liquid-glass {
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 36px -8px rgba(15, 23, 42, 0.06), inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+        }
+
+        .liquid-glass-dark {
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6), inset 0 1px 1px 0 rgba(255, 255, 255, 0.28);
+        }
+
+        .glass-pill {
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+        }
         
         .card-bento {
-            background: #ffffff;
-            border: 1px solid rgba(226, 232, 240, 0.85);
-            box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.03);
-            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+            transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
         .card-bento:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 16px 36px -8px rgba(7, 40, 71, 0.1), 0 4px 12px -2px rgba(7, 40, 71, 0.04);
-            border-color: rgba(0, 91, 181, 0.3);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -12px rgba(7, 40, 71, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
+            border-color: rgba(0, 91, 181, 0.35);
         }
 
         .btn-press {
-            transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, background-color 0.15s ease;
+            transition: transform 0.14s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s ease, background-color 0.15s ease;
         }
         .btn-press:active {
             transform: scale(0.97) translateY(1px);
         }
 
         @keyframes pulseGlow {
-            0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.3); }
+            0%, 100% { opacity: 1; transform: scale(1); filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.8)); }
+            50% { opacity: 0.6; transform: scale(1.3); filter: drop-shadow(0 0 14px rgba(52, 211, 153, 1)); }
         }
         .pulse-dot {
             animation: pulseGlow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
     </style>
 </head>
-<body class="bg-slate-50/70 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-gradient-to-br from-slate-50 via-slate-50/90 to-sky-50/30 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
 
-    <!-- 1. TOP MARITIME TICKER BAR -->
-    <div class="bg-brand-950 text-white text-[11px] py-2 px-4 border-b border-white/10">
+    <!-- 1. TOP MARITIME TICKER BAR (FROSTED GLASS STRIP) -->
+    <div class="bg-brand-950 text-white text-[11px] py-2 px-4 border-b border-white/10 relative z-50">
         <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-takalarGold-500/20 text-takalarGold-400 font-bold uppercase tracking-wider border border-takalarGold-400/30 text-[10px] font-mono">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-takalarGold-500/20 text-takalarGold-400 font-bold uppercase tracking-wider border border-takalarGold-400/30 text-[10px] font-mono">
                     <span class="w-1.5 h-1.5 rounded-full bg-takalarGold-400 pulse-dot"></span>
                     PPDB 2026/2027
                 </span>
@@ -113,12 +153,12 @@
         </div>
     </div>
 
-    <!-- 2. NAVBAR UTAMA (STICKY GLASSPANE) -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-crisp">
+    <!-- 2. NAVBAR UTAMA (STICKY LIQUID GLASSPANE) -->
+    <header class="sticky top-0 z-50 bg-white/75 backdrop-blur-2xl border-b border-white/70 shadow-[0_4px_24px_rgba(15,23,42,0.03),inset_0_-1px_0_rgba(226,232,240,0.8)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <!-- Brand Identity -->
             <a href="index.php" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 rounded-xl bg-white p-1 border border-slate-200 shadow-crisp flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                <div class="w-11 h-11 rounded-2xl bg-white p-1 border border-slate-200/80 shadow-crisp flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMK Negeri 1 Takalar" class="w-9 h-9 object-contain">
                 </div>
                 <div>
@@ -136,25 +176,25 @@
             <!-- Nav Links -->
             <nav class="hidden lg:flex items-center gap-7 text-xs font-bold text-slate-600">
                 <a href="#beranda" class="text-brand-700 hover:text-brand-800 transition-colors">Beranda</a>
+                <a href="#keunggulan" class="hover:text-brand-700 transition-colors">Peran & Fitur</a>
                 <a href="#profil" class="hover:text-brand-700 transition-colors">Profil Sekolah</a>
                 <a href="#jurusan" class="hover:text-brand-700 transition-colors">12 Program Keahlian</a>
                 <a href="#berita" class="hover:text-brand-700 transition-colors">Berita & CMS</a>
-                <a href="#unduhan" class="hover:text-brand-700 transition-colors">Unduhan</a>
                 <a href="#kontak" class="hover:text-brand-700 transition-colors">Kontak</a>
             </nav>
 
             <!-- Action Button -->
             <div class="flex items-center gap-3">
                 <?php if (!empty($currentUser)): ?>
-                    <a href="index.php?page=<?= strtolower($currentUser['role']) ?>_dashboard" class="btn-press px-4 py-2 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold shadow-ambient flex items-center gap-2">
+                    <a href="index.php?page=<?= strtolower($currentUser['role']) ?>_dashboard" class="btn-press px-4 py-2.5 rounded-2xl bg-gradient-to-r from-brand-900 to-brand-800 hover:from-brand-800 hover:to-brand-700 text-white text-xs font-bold shadow-ambient flex items-center gap-2 border border-white/20">
                         <i data-lucide="layout-dashboard" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                         <span>Dashboard (<?= htmlspecialchars($currentUser['name']) ?>)</span>
                     </a>
-                    <a href="index.php?action=logout" class="btn-press p-2 rounded-lg border border-slate-200 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition-colors" title="Keluar">
+                    <a href="index.php?action=logout" class="btn-press p-2 rounded-xl border border-slate-200/80 hover:bg-rose-50 hover:text-rose-600 text-slate-500 transition-colors" title="Keluar">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                     </a>
                 <?php else: ?>
-                    <a href="index.php?page=login" class="btn-press px-5 py-2.5 rounded-lg bg-brand-800 hover:bg-brand-900 text-white text-xs font-black shadow-ambient flex items-center gap-2 border border-brand-700">
+                    <a href="index.php?page=login" class="btn-press px-5 py-2.5 rounded-2xl bg-gradient-to-r from-brand-950 via-brand-900 to-brand-800 hover:from-brand-900 hover:to-brand-700 text-white text-xs font-black shadow-ambient flex items-center gap-2 border border-white/15">
                         <i data-lucide="lock" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                         <span>Masuk ke Portal LMS</span>
                     </a>
@@ -163,132 +203,350 @@
         </div>
     </header>
 
-    <!-- 3. HERO SECTION (EDITORIAL BENTO SHOWCASE) -->
-    <section id="beranda" class="relative overflow-hidden bg-brand-900 text-white py-16 lg:py-24 border-b border-brand-800">
-        <!-- Subtle Grid & Lighting Texture -->
-        <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
-        <div class="absolute -right-24 -top-24 w-96 h-96 bg-brand-600/20 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- 3. HERO SECTION (LIQUID GLASS ALA IPHONE & VISIONOS SHOWCASE) -->
+    <section id="beranda" class="relative overflow-hidden bg-[#030914] text-white py-20 lg:py-28 border-b border-slate-800/80">
+        <!-- Fluid Aurora Orbs in Background -->
+        <div class="w-[500px] h-[500px] bg-cyan-500/20 blur-[130px] rounded-full absolute -top-40 -right-20 pointer-events-none"></div>
+        <div class="w-[450px] h-[450px] bg-indigo-600/25 blur-[140px] rounded-full absolute top-20 -left-20 pointer-events-none"></div>
+        <div class="w-[420px] h-[420px] bg-amber-400/15 blur-[110px] rounded-full absolute -bottom-20 left-1/3 pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(#ffffff0f_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
                 
-                <!-- Left Editorial Headline (7 cols) -->
+                <!-- Left Column: Visionary Headline & Value Proposition (7 cols) -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-white/10 border border-white/15 text-xs font-mono font-bold text-takalarGold-400">
-                        <i data-lucide="award" class="w-3.5 h-3.5"></i>
-                        <span>UPT SMK NEGERI 1 TAKALAR &bull; AKREDITASI A (UNGGUL)</span>
+                    
+                    <!-- Dynamic Island iOS Pill -->
+                    <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass-pill text-xs font-mono font-bold text-sky-200">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] animate-pulse"></span>
+                        <span>Portal Pembelajaran Terpadu &bull; TA 2026/2027</span>
                     </div>
 
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.15]">
-                        Pusat Keunggulan Vokasi Kemaritiman, Rekayasa Teknologi & Industri.
+                    <!-- Tight-Tracking Editorial Headline with Fluid Gradient -->
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-black tracking-[-0.035em] leading-[1.12]">
+                        Pusat Keunggulan Vokasi, <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-100 to-amber-200">
+                            Terintegrasi dalam Satu Ekosistem Digital.
+                        </span>
                     </h1>
 
-                    <p class="text-xs sm:text-sm text-sky-100/90 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Membina generasi siap kerja berdaya saing global melalui Kurikulum Merdeka Terpadu, 12 Program Keahlian unggulan, sertifikasi profesi LSP-P1 BNSP, dan kemitraan industri nasional.
+                    <p class="text-xs sm:text-sm lg:text-base text-slate-300/90 leading-relaxed max-w-xl mx-auto lg:mx-0 font-normal">
+                        Platform akademik modern untuk 12 Program Keahlian: mulai dari perencanaan 16 sesi terstruktur, presensi guru & siswa sah, pengumpulan tugas digital, konsultasi WhatsApp real-time, hingga cetak rapor resmi berstandar nasional.
                     </p>
 
+                    <!-- Tactile Liquid Glass Action Buttons -->
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
                         <?php if (empty($currentUser)): ?>
-                            <a href="index.php?page=login" class="btn-press px-6 py-3 rounded-lg bg-takalarGold-500 hover:bg-takalarGold-600 text-slate-950 font-black text-xs shadow-ambient flex items-center gap-2">
-                                <i data-lucide="log-in" class="w-4 h-4"></i>
-                                <span>Masuk ke Portal LMS Terpadu</span>
+                            <a href="index.php?page=login" class="btn-press px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-black text-xs shadow-[0_12px_28px_-6px_rgba(37,99,235,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center gap-2.5 border border-white/20">
+                                <i data-lucide="lock" class="w-4 h-4 text-takalarGold-400"></i>
+                                <span>Masuk ke Portal LMS</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-white/70"></i>
                             </a>
                         <?php else: ?>
-                            <a href="index.php?page=<?= strtolower($currentUser['role']) ?>_dashboard" class="btn-press px-6 py-3 rounded-lg bg-takalarGold-500 hover:bg-takalarGold-600 text-slate-950 font-black text-xs shadow-ambient flex items-center gap-2">
-                                <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                                <span>Buka Dashboard Pembelajaran</span>
+                            <a href="index.php?page=<?= strtolower($currentUser['role']) ?>_dashboard" class="btn-press px-6 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-sky-500 hover:from-blue-500 hover:to-sky-400 text-white font-black text-xs shadow-[0_12px_28px_-6px_rgba(37,99,235,0.5),inset_0_1px_1px_rgba(255,255,255,0.4)] flex items-center gap-2.5 border border-white/20">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 text-takalarGold-400"></i>
+                                <span>Buka Dashboard Saya</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-white/70"></i>
                             </a>
                         <?php endif; ?>
 
-                        <a href="#jurusan" class="btn-press px-6 py-3 rounded-lg bg-white/10 hover:bg-white/15 text-white font-bold text-xs border border-white/20 flex items-center gap-2">
+                        <a href="#jurusan" class="btn-press px-5 py-3.5 rounded-2xl bg-white/[0.08] hover:bg-white/[0.14] text-white font-bold text-xs backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)] flex items-center gap-2">
                             <i data-lucide="compass" class="w-4 h-4 text-takalarGold-400"></i>
                             <span>Jelajahi 12 Program Keahlian</span>
                         </a>
                     </div>
 
-                    <!-- Trust Indicators -->
-                    <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-[11px] font-mono text-slate-300 border-t border-white/10">
-                        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Kurikulum Merdeka</span>
-                        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Sertifikasi LSP-P1</span>
-                        <span class="flex items-center gap-1.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i> Kemitraan DUDI Nasional</span>
+                    <!-- Social Proof Bar with Stacked Avatars -->
+                    <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-slate-300 border-t border-white/10">
+                        <div class="flex -space-x-2 shrink-0">
+                            <div class="w-7 h-7 rounded-full bg-emerald-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#030914] shadow-sm">IS</div>
+                            <div class="w-7 h-7 rounded-full bg-sky-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#030914] shadow-sm">MJ</div>
+                            <div class="w-7 h-7 rounded-full bg-amber-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#030914] shadow-sm">FA</div>
+                            <div class="w-7 h-7 rounded-full bg-indigo-500 text-white text-[10px] font-bold flex items-center justify-center ring-2 ring-[#030914] shadow-sm">KS</div>
+                        </div>
+                        <p class="text-[11px] text-slate-300 font-medium">
+                            Dipercaya oleh <strong class="text-white font-bold">620+ Siswa</strong> & <strong class="text-white font-bold">48 Dewan Pendidik</strong> &bull; Akreditasi A Unggul
+                        </p>
                     </div>
+
                 </div>
 
-                <!-- Right Bento Floating Telemetry (5 cols) -->
-                <div class="lg:col-span-5">
-                    <div class="grid grid-cols-2 gap-3.5">
-                        
-                        <!-- Emblem Card -->
-                        <div class="col-span-2 p-5 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-xl bg-white p-2 shadow-crisp shrink-0 flex items-center justify-center">
-                                <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMKN 1 Takalar" class="w-12 h-12 object-contain">
+                <!-- Right Column: Floating Liquid Glass Viewport Device Window (5 cols) -->
+                <div class="lg:col-span-5 relative">
+                    
+                    <!-- Floating Island Top-Right: WhatsApp Real-Time Badge -->
+                    <div class="absolute -top-4 -right-2 sm:-right-4 z-30 animate-float">
+                        <div class="px-3.5 py-2 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-emerald-500/50 shadow-2xl flex items-center gap-2.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse"></span>
+                            <div class="text-left">
+                                <p class="text-[10px] font-bold text-white leading-none">Konsultasi WhatsApp</p>
+                                <p class="text-[9px] text-emerald-300 font-mono mt-0.5">Tersinkron Real-Time</p>
                             </div>
-                            <div>
-                                <span class="text-[10px] font-mono text-takalarGold-400 font-bold uppercase tracking-wider block">Identitas Resmi Institusi</span>
-                                <h3 class="font-extrabold text-sm text-white leading-tight">SMK NEGERI 1 TAKALAR</h3>
-                                <p class="text-[11px] text-slate-300 mt-0.5">Jl. Karaeng Salamaka No. 1, Boddia, Galesong</p>
-                            </div>
+                            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 ml-1"></i>
                         </div>
-
-                        <!-- Telemetry Pill 1: Total Siswa -->
-                        <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-left">
-                            <span class="text-[10px] font-mono text-slate-300 uppercase tracking-widest block">Total Siswa Aktif</span>
-                            <span class="text-3xl font-black text-white font-mono mt-1 block count-up" data-target="<?= $stats['students'] ?>"><?= $stats['students'] ?></span>
-                            <span class="text-[10px] text-emerald-400 font-semibold mt-1 flex items-center gap-1">
-                                <i data-lucide="database" class="w-3 h-3"></i> Terverifikasi Dapodik
-                            </span>
-                        </div>
-
-                        <!-- Telemetry Pill 2: Rombel -->
-                        <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-left">
-                            <span class="text-[10px] font-mono text-slate-300 uppercase tracking-widest block">Rombongan Belajar</span>
-                            <span class="text-3xl font-black text-takalarGold-400 font-mono mt-1 block count-up" data-target="<?= $stats['classes'] ?>"><?= $stats['classes'] ?></span>
-                            <span class="text-[10px] text-slate-300 mt-1 block">Tingkat X, XI, & XII</span>
-                        </div>
-
-                        <!-- Telemetry Pill 3: Jurusan -->
-                        <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-left">
-                            <span class="text-[10px] font-mono text-slate-300 uppercase tracking-widest block">Program Keahlian</span>
-                            <span class="text-3xl font-black text-sky-400 font-mono mt-1 block count-up" data-target="<?= $stats['majors'] ?>"><?= $stats['majors'] ?></span>
-                            <span class="text-[10px] text-slate-300 mt-1 block">Maritim & Rekayasa</span>
-                        </div>
-
-                        <!-- Telemetry Pill 4: Dewan Guru -->
-                        <div class="p-4 rounded-xl bg-white/10 backdrop-blur-md border border-white/15 text-left">
-                            <span class="text-[10px] font-mono text-slate-300 uppercase tracking-widest block">Dewan Pendidik</span>
-                            <span class="text-3xl font-black text-purple-400 font-mono mt-1 block count-up" data-target="<?= $stats['teachers'] ?>"><?= $stats['teachers'] ?></span>
-                            <span class="text-[10px] text-slate-300 mt-1 block">Guru & Tenaga Ahli</span>
-                        </div>
-
                     </div>
+
+                    <!-- Floating Island Bottom-Left: Official Report Card Badge -->
+                    <div class="absolute -bottom-5 -left-2 sm:-left-4 z-30">
+                        <div class="px-3.5 py-2 rounded-2xl bg-slate-900/90 backdrop-blur-xl border border-amber-400/50 shadow-2xl flex items-center gap-2.5">
+                            <i data-lucide="printer" class="w-4 h-4 text-takalarGold-400"></i>
+                            <div class="text-left">
+                                <p class="text-[10px] font-bold text-white leading-none">E-Rapor Resmi Siswa</p>
+                                <p class="text-[9px] text-amber-200 font-mono mt-0.5">Format PDF & TTD Kepala Sekolah</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Master Glass Viewport Window (Apple iPad/macOS squircle window) -->
+                    <div class="rounded-3xl liquid-glass-dark p-5 sm:p-6 border border-white/20 shadow-2xl space-y-4 relative overflow-hidden">
+                        <!-- Liquid light reflection sweep -->
+                        <div class="absolute -top-32 -left-32 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <!-- macOS / iPad Window Chrome Bar -->
+                        <div class="flex items-center justify-between pb-3 border-b border-white/10 text-xs relative z-10">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                            </div>
+                            <div class="px-3 py-0.5 rounded-full bg-white/10 text-[10px] font-mono text-slate-300 border border-white/15 flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-3 h-3 text-emerald-400"></i>
+                                <span>lms.smkn1takalar.sch.id</span>
+                            </div>
+                            <div class="w-8"></div>
+                        </div>
+
+                        <!-- Mini Bento Widgets Inside Glass Viewport -->
+                        <div class="grid grid-cols-2 gap-3 pt-1 relative z-10">
+                            
+                            <!-- Widget 1: Apple Fitness Ring Attendance Metric -->
+                            <div class="col-span-2 p-4 rounded-2xl bg-white/[0.06] border border-white/15 flex items-center justify-between gap-3 shadow-inner">
+                                <div class="space-y-1">
+                                    <span class="text-[9px] font-mono text-sky-300 uppercase tracking-widest block font-bold">Presensi Akademik</span>
+                                    <h4 class="text-xl font-black text-white font-mono leading-tight">94% Hadir Sah</h4>
+                                    <p class="text-[10px] text-emerald-400 font-medium flex items-center gap-1">
+                                        <i data-lucide="check" class="w-3 h-3"></i> 16 Sesi Terverifikasi Guru
+                                    </p>
+                                </div>
+                                <!-- Progress Circular Ring -->
+                                <div class="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                                    <svg class="w-14 h-14 -rotate-90" viewBox="0 0 36 36">
+                                        <path class="text-white/10" stroke-width="3.5" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                        <path class="text-emerald-400" stroke-dasharray="94, 100" stroke-width="3.5" stroke-linecap="round" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                                    </svg>
+                                    <span class="absolute text-[11px] font-black font-mono text-white">94%</span>
+                                </div>
+                            </div>
+
+                            <!-- Widget 2: Live Corrected Assignment -->
+                            <div class="p-3.5 rounded-2xl bg-white/[0.06] border border-white/15 text-left shadow-inner">
+                                <span class="text-[9px] font-mono text-amber-300 uppercase tracking-wider block font-bold">Tugas Terkoreksi</span>
+                                <h5 class="text-xs font-bold text-white mt-1 leading-snug truncate">Lab Server TJKT</h5>
+                                <div class="mt-2 flex items-center gap-1.5">
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-mono font-bold border border-emerald-400/30">Grade A</span>
+                                    <span class="text-xs font-mono font-black text-white">95/100</span>
+                                </div>
+                            </div>
+
+                            <!-- Widget 3: 16 Structured Sessions -->
+                            <div class="p-3.5 rounded-2xl bg-white/[0.06] border border-white/15 text-left shadow-inner">
+                                <span class="text-[9px] font-mono text-purple-300 uppercase tracking-wider block font-bold">Struktur Belajar</span>
+                                <h5 class="text-xs font-bold text-white mt-1 leading-snug">16 Pertemuan</h5>
+                                <p class="text-[10px] text-slate-300 mt-2 font-mono flex items-center gap-1">
+                                    <i data-lucide="layers" class="w-3 h-3 text-takalarGold-400"></i> Silabus Lengkap
+                                </p>
+                            </div>
+
+                            <!-- Widget 4: Real-time Telemetry Pill Counters -->
+                            <div class="col-span-2 pt-2 border-t border-white/10 flex items-center justify-between text-center text-xs">
+                                <div>
+                                    <span class="block text-sm font-black font-mono text-white count-up" data-target="<?= $stats['students'] ?>"><?= $stats['students'] ?></span>
+                                    <span class="text-[9px] text-slate-400">Siswa Aktif</span>
+                                </div>
+                                <div class="w-px h-6 bg-white/10"></div>
+                                <div>
+                                    <span class="block text-sm font-black font-mono text-takalarGold-400 count-up" data-target="<?= $stats['classes'] ?>"><?= $stats['classes'] ?></span>
+                                    <span class="text-[9px] text-slate-400">Rombel</span>
+                                </div>
+                                <div class="w-px h-6 bg-white/10"></div>
+                                <div>
+                                    <span class="block text-sm font-black font-mono text-sky-400 count-up" data-target="<?= $stats['majors'] ?>"><?= $stats['majors'] ?></span>
+                                    <span class="text-[9px] text-slate-400">Program</span>
+                                </div>
+                                <div class="w-px h-6 bg-white/10"></div>
+                                <div>
+                                    <span class="block text-sm font-black font-mono text-emerald-400 count-up" data-target="<?= $stats['teachers'] ?>"><?= $stats['teachers'] ?></span>
+                                    <span class="text-[9px] text-slate-400">Dewan Guru</span>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
                 </div>
 
             </div>
         </div>
     </section>
 
-    <!-- 4. STATISTIK TELEMETRY DOKUMENTER (HORIZONTAL TICKER) -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6 relative z-20">
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-3 bg-white rounded-2xl p-5 shadow-ambient border border-slate-200/90">
-            <div class="p-3 text-center border-r border-slate-100 last:border-0">
+    <!-- 4. STATISTIK TELEMETRY DOKUMENTER (HORIZONTAL LIQUID GLASS TICKER) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-20">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 liquid-glass rounded-3xl p-6 shadow-lift border border-white/80">
+            <div class="p-3 text-center border-r border-slate-200/60 last:border-0">
                 <span class="text-2xl sm:text-3xl font-black text-brand-800 font-mono block"><?= htmlspecialchars($stats['students']) ?></span>
-                <span class="text-xs font-extrabold text-slate-800 mt-0.5 block">Siswa Binaan Aktif</span>
-                <span class="text-[10px] text-slate-400 font-medium">376 Laki-laki &bull; 251 Perempuan</span>
+                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Siswa Binaan Aktif</span>
+                <span class="text-[10px] text-slate-500 font-medium">376 Laki-laki &bull; 251 Perempuan</span>
             </div>
-            <div class="p-3 text-center border-r border-slate-100 last:border-0">
+            <div class="p-3 text-center border-r border-slate-200/60 last:border-0">
                 <span class="text-2xl sm:text-3xl font-black text-takalarGold-600 font-mono block"><?= htmlspecialchars($stats['classes']) ?></span>
-                <span class="text-xs font-extrabold text-slate-800 mt-0.5 block">Rombel Terdaftar</span>
-                <span class="text-[10px] text-slate-400 font-medium">Rata-rata 30-32 Siswa / Kelas</span>
+                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Rombel Terdaftar</span>
+                <span class="text-[10px] text-slate-500 font-medium">Tingkat X, XI, & XII</span>
             </div>
-            <div class="p-3 text-center border-r border-slate-100 last:border-0">
+            <div class="p-3 text-center border-r border-slate-200/60 last:border-0">
                 <span class="text-2xl sm:text-3xl font-black text-emerald-600 font-mono block">100%</span>
-                <span class="text-xs font-extrabold text-slate-800 mt-0.5 block">Akreditasi "A"</span>
-                <span class="text-[10px] text-slate-400 font-medium">BAN-SM Provinsi Sulsel</span>
+                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Akreditasi "A"</span>
+                <span class="text-[10px] text-slate-500 font-medium">BAN-SM Provinsi Sulsel</span>
             </div>
             <div class="p-3 text-center">
                 <span class="text-2xl sm:text-3xl font-black text-indigo-600 font-mono block">16 Sesi</span>
-                <span class="text-xs font-extrabold text-slate-800 mt-0.5 block">Struktur Modul LMS</span>
-                <span class="text-[10px] text-slate-400 font-medium">Terintegrasi E-Rapor Resmi</span>
+                <span class="text-xs font-extrabold text-slate-900 mt-0.5 block">Struktur Modul LMS</span>
+                <span class="text-[10px] text-slate-500 font-medium">Terintegrasi E-Rapor Resmi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4.5 INTERACTIVE ROLE SHOWCASE SECTION (KEUNGGULAN SESUAI PERAN PENGGUNA) -->
+    <section id="keunggulan" class="pt-20 pb-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2 mb-8">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200 text-brand-800 text-[11px] font-mono font-bold uppercase tracking-wider">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-brand-600"></i>
+                <span>Pengalaman Digital Terpadu</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">
+                Dirancang Khusus untuk Setiap Peran Sekolah
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed">
+                Pilih peran di bawah ini untuk melihat fitur utama yang dirancang untuk mempermudah kegiatan akademik harian Anda.
+            </p>
+
+            <!-- Role Selector Pill Switcher -->
+            <div class="flex flex-wrap items-center justify-center gap-2 pt-4">
+                <button onclick="switchRoleShowcase('student')" id="btn-role-student" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-800 text-white shadow-ambient">
+                    👨‍🎓 Siswa Mandiri
+                </button>
+                <button onclick="switchRoleShowcase('teacher')" id="btn-role-teacher" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    👨‍🏫 Dewan Guru
+                </button>
+                <button onclick="switchRoleShowcase('parent')" id="btn-role-parent" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    👨‍👩‍👦 Orang Tua / Wali
+                </button>
+                <button onclick="switchRoleShowcase('admin')" id="btn-role-admin" class="role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200">
+                    🏛️ Tata Usaha / Admin
+                </button>
+            </div>
+        </div>
+
+        <!-- Dynamic Role Content Card (Liquid Glass) -->
+        <div class="liquid-glass rounded-3xl p-6 sm:p-8 border border-white/80 shadow-lift">
+            <!-- 1. Student Content -->
+            <div id="role-panel-student" class="role-panel grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                        <i data-lucide="book-open" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">16 Sesi Pembelajaran & Modul</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Akses modul PDF, materi praktikum, silabus, dan presensi per pertemuan yang terstruktur rapi.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Konsultasi Langsung WhatsApp</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Hubungi wali kelas atau guru mapel secara langsung dengan identitas & topik pertanyaan otomatis.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                        <i data-lucide="printer" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Cetak Rapor Digital Resmi</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Unduh lembar rapor resmi semester ganjil lengkap dengan kop sekolah, rekap nilai, dan pengesahan.</p>
+                </div>
+            </div>
+
+            <!-- 2. Teacher Content -->
+            <div id="role-panel-teacher" class="role-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Presensi Kelas Cepat</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Sistem checklist presensi pertemuan 1–16 dengan opsi Hadir, Izin, Sakit, atau Alpa hanya dalam beberapa detik.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                        <i data-lucide="check-square" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Koreksi & Bobot Kontrak Belajar</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Atur mandiri persentase penilaian (Tugas, Kuis, UTS, UAS) dan berikan skor serta umpan balik kepada siswa.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                        <i data-lucide="clipboard-check" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Presensi Mandiri GPS Dewan Guru</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Catat kehadiran harian dewan guru dengan geotagging radius sekolah dan riwayat jam masuk-pulang.</p>
+                </div>
+            </div>
+
+            <!-- 3. Parent Content -->
+            <div id="role-panel-parent" class="role-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                        <i data-lucide="heart" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Pemantauan Presensi Anak</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Orang tua dapat memantau secara real-time apakah anak hadir, izin, sakit, atau tidak masuk sekolah.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Transparansi Nilai & Tugas</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Lihat perkembangan nilai akademik seluruh mata pelajaran dan tugas yang telah diselesaikan anak.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Komunikasi Wali Kelas</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Akses cepat nomor WhatsApp resmi wali kelas untuk konsultasi perkembangan karakter putra-putri.</p>
+                </div>
+            </div>
+
+            <!-- 4. Admin Content -->
+            <div id="role-panel-admin" class="role-panel hidden grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold">
+                        <i data-lucide="users" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Master Data Akun & Siswa</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Kelola ratusan akun siswa, guru, rombel kelas, serta sinkronisasi nomor WhatsApp kontak guru secara real-time.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold">
+                        <i data-lucide="newspaper" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Mading Digital & CMS Berita</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Publikasikan pengumuman PPDB, artikel prestasi sekolah, dan agenda kegiatan langsung ke portal publik.</p>
+                </div>
+                <div class="p-5 rounded-2xl bg-white/70 border border-slate-100 space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold">
+                        <i data-lucide="activity" class="w-5 h-5"></i>
+                    </div>
+                    <h4 class="font-extrabold text-sm text-slate-900">Monitoring Presensi Guru Real-Time</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Pantau ketertiban absensi seluruh guru dan tenaga pendidik setiap hari kerja dengan radius GPS akurat.</p>
+                </div>
             </div>
         </div>
     </section>
@@ -507,6 +765,32 @@
 
     <script>
         lucide.createIcons();
+
+        // Role Showcase Tab Switcher (Liquid Glass Interactive Switch)
+        function switchRoleShowcase(role) {
+            const roles = ['student', 'teacher', 'parent', 'admin'];
+            roles.forEach(r => {
+                const panel = document.getElementById('role-panel-' + r);
+                const btn = document.getElementById('btn-role-' + r);
+                if (panel) {
+                    if (r === role) {
+                        panel.classList.remove('hidden');
+                        panel.classList.add('animate-spring-pop');
+                    } else {
+                        panel.classList.add('hidden');
+                        panel.classList.remove('animate-spring-pop');
+                    }
+                }
+                if (btn) {
+                    if (r === role) {
+                        btn.className = 'role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-brand-800 text-white shadow-ambient';
+                    } else {
+                        btn.className = 'role-switch-btn px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white text-slate-600 hover:bg-slate-100 border border-slate-200';
+                    }
+                }
+            });
+            if (window.lucide) lucide.createIcons();
+        }
 
         // Animated Number Counters on Scroll
         document.addEventListener("DOMContentLoaded", () => {
