@@ -166,6 +166,9 @@ if (!empty($action)) {
         case 'save_post':
             (new AdminController())->handleSavePost();
             break;
+        case 'save_principal_message':
+            (new AdminController())->handleSavePrincipalMessage();
+            break;
         case 'delete_post':
             (new AdminController())->handleDeletePost();
             break;

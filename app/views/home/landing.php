@@ -899,31 +899,47 @@
     </section>
 
     <!-- 6. SAMBUTAN PIMPINAN SEKOLAH (SEAMLESS DARK LIQUID GLASS) -->
+    <?php $pm = $principalMessage ?? principalMessage(); ?>
     <section id="profil" class="py-20 border-y border-white/10 bg-white/[0.02] text-white relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                 <div class="lg:col-span-4 flex flex-col items-center text-center p-7 rounded-3xl liquid-glass-dark border border-white/15 shadow-2xl">
-                    <div class="w-32 h-32 rounded-3xl bg-gradient-to-tr from-brand-900 via-brand-800 to-sky-700 text-takalarGold-400 flex items-center justify-center font-black text-3xl shadow-[0_0_30px_rgba(37,99,235,0.35)] border border-white/20 mb-4">
-                        KS
-                    </div>
-                    <h4 class="font-extrabold text-sm text-white leading-tight"><?= htmlspecialchars($school['principal_name']) ?></h4>
-                    <p class="text-xs text-takalarGold-400 font-bold mt-1">Kepala UPT SMK Negeri 1 Takalar</p>
-                    <p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: <?= htmlspecialchars($school['principal_nip']) ?></p>
+                    <?php if (!empty($pm['photo_display_url'])): ?>
+                        <img src="<?= htmlspecialchars($pm['photo_display_url']) ?>" alt="<?= htmlspecialchars($pm['principal_name']) ?>" class="w-32 h-32 rounded-3xl object-cover shadow-[0_0_30px_rgba(37,99,235,0.35)] border border-white/20 mb-4">
+                    <?php else: ?>
+                        <div class="w-32 h-32 rounded-3xl bg-gradient-to-tr from-brand-900 via-brand-800 to-sky-700 text-takalarGold-400 flex items-center justify-center font-black text-3xl shadow-[0_0_30px_rgba(37,99,235,0.35)] border border-white/20 mb-4">
+                            KS
+                        </div>
+                    <?php endif; ?>
+                    <h4 class="font-extrabold text-sm text-white leading-tight"><?= htmlspecialchars($pm['principal_name']) ?></h4>
+                    <p class="text-xs text-takalarGold-400 font-bold mt-1"><?= htmlspecialchars($pm['principal_title'] ?? 'Kepala UPT SMK Negeri 1 Takalar') ?></p>
+                    <p class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: <?= htmlspecialchars($pm['principal_nip']) ?></p>
                 </div>
                 <div class="lg:col-span-8 space-y-4">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/15 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-wider border border-brand-400/30 backdrop-blur-md">
-                        <i data-lucide="message-square" class="w-3.5 h-3.5 text-takalarGold-400"></i>
-                        <span>Amanat Pimpinan Sekolah</span>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-500/15 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-wider border border-brand-400/30 backdrop-blur-md">
+                            <i data-lucide="message-square" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                            <span>Amanat Pimpinan Sekolah</span>
+                        </div>
+                        <?php if (!empty($currentUser) && $currentUser['role'] === 'ADMIN'): ?>
+                            <a href="index.php?page=admin_cms&tab=principal" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-takalarGold-300 hover:text-white hover:bg-amber-500/30 text-[11px] font-bold border border-amber-400/30 transition-all shadow-sm group" title="Kelola sambutan dan foto kepala sekolah di CMS">
+                                <i data-lucide="edit-3" class="w-3 h-3 text-takalarGold-400 group-hover:scale-110 transition-transform"></i>
+                                <span>Edit Bagian Ini</span>
+                            </a>
+                        <?php endif; ?>
                     </div>
                     <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight">
-                        Membangun Generasi Vokasi Berdaya Saing Tinggi & Berkarakter Mulia
+                        <?= htmlspecialchars($pm['speech_title']) ?>
                     </h2>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
-                        Selamat datang di portal resmi pembelajaran dan informasi UPT SMK Negeri 1 Takalar. Terletak strategis di kawasan pesisir Galesong, kami bertekad menghadirkan pendidikan vokasi berkualitas unggul yang langsung menjawab kebutuhan DUDI (Dunia Usaha dan Dunia Industri).
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
-                        Dengan implementasi Course & Learning Management System (LMS) terpadu ini, seluruh alur akademik—mulai dari perencanaan 16 sesi pembelajaran, presensi guru & siswa, pengumpulan tugas digital, hingga e-rapor resmi—berjalan secara transparan, tepat waktu, dan akuntabel.
-                    </p>
+                    <?php 
+                    $paragraphs = preg_split('/\r\n\r\n|\n\n/', trim($pm['speech_content'] ?? ''));
+                    foreach ($paragraphs as $para): 
+                        if (empty(trim($para))) continue;
+                    ?>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed text-justify">
+                            <?= nl2br(htmlspecialchars($para)) ?>
+                        </p>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>

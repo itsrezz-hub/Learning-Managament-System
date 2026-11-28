@@ -157,7 +157,7 @@ $roleBadges = [
         </div>
 
         <div>
-            <p class="px-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Informasi Kampus</p>
+            <p class="px-2.5 text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Informasi Instansi</p>
             <div class="px-3.5 py-3 rounded-2xl bg-white/[0.04] border border-white/10 text-[11px] space-y-1 text-slate-300 backdrop-blur-md">
                 <p class="font-bold text-white">SMKN 1 Takalar</p>
                 <p>NPSN: <span class="font-mono text-takalarGold-400 font-semibold">40301565</span></p>

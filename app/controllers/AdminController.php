@@ -73,8 +73,65 @@ class AdminController {
             $calendarSettings['pdf_download_url'] = StorageService::getFileUrl($calendarSettings['official_pdf_url']);
         }
 
-        $pageTitle = "CMS, Berita & Kalender Akademik Sekolah";
+        // Ambil Data Profil & Sambutan Kepala Sekolah
+        $principalMessage = principalMessage();
+
+        $pageTitle = "CMS, Berita, Kalender & Sambutan Sekolah";
         require_once __DIR__ . '/../views/admin/cms.php';
+    }
+
+    /**
+     * Menyimpan perubahan profil dan amanat sambutan Kepala Sekolah
+     */
+    public function handleSavePrincipalMessage() {
+        requireRole('ADMIN');
+        $db = getDB();
+
+        $name = trim($_POST['principal_name'] ?? '');
+        $nip = trim($_POST['principal_nip'] ?? '');
+        $title = trim($_POST['principal_title'] ?? 'Kepala UPT SMK Negeri 1 Takalar');
+        $speechTitle = trim($_POST['speech_title'] ?? '');
+        $speechContent = trim($_POST['speech_content'] ?? '');
+        $removePhoto = !empty($_POST['remove_photo']);
+
+        if (empty($name) || empty($speechTitle) || empty($speechContent)) {
+            setFlash('error', 'Nama Kepala Sekolah, Judul Amanat, dan Isi Sambutan wajib diisi.');
+            header("Location: index.php?page=admin_cms&tab=principal");
+            exit;
+        }
+
+        $photoUrl = null;
+        if (!empty($_FILES['principal_photo']) && $_FILES['principal_photo']['error'] === UPLOAD_ERR_OK) {
+            $upload = StorageService::processUpload($_FILES['principal_photo'], 'principal', 'ADMIN');
+            if ($upload['success']) {
+                $photoUrl = $upload['url'];
+            } else {
+                setFlash('error', 'Gagal upload foto kepala sekolah: ' . $upload['error']);
+                header("Location: index.php?page=admin_cms&tab=principal");
+                exit;
+            }
+        }
+
+        // Cek foto lama
+        $old = $db->query("SELECT photo_url FROM principal_message WHERE id = 1 LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+        $finalPhotoUrl = $old['photo_url'] ?? null;
+        if ($removePhoto) {
+            $finalPhotoUrl = null;
+        } elseif ($photoUrl !== null) {
+            $finalPhotoUrl = $photoUrl;
+        }
+
+        $stmt = $db->prepare("
+            UPDATE principal_message 
+            SET principal_name = ?, principal_nip = ?, principal_title = ?,
+                speech_title = ?, speech_content = ?, photo_url = ?
+            WHERE id = 1
+        ");
+        $stmt->execute([$name, $nip, $title, $speechTitle, $speechContent, $finalPhotoUrl]);
+
+        setFlash('success', 'Profil dan Amanat Sambutan Kepala Sekolah berhasil diperbarui dan langsung tampil di landing page.');
+        header("Location: index.php?page=admin_cms&tab=principal");
+        exit;
     }
 
     public function handleSavePost() {

@@ -37,6 +37,10 @@ $activeTab = $_GET['tab'] ?? 'posts'; // 'posts' or 'calendar'
                         <i data-lucide="calendar" class="w-4 h-4 text-emerald-400"></i>
                         <span>Kalender Akademik (<?= count($calendarEvents) ?>)</span>
                     </button>
+                    <button onclick="switchTab('principal')" id="btn-tab-principal" class="px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 <?= $activeTab === 'principal' ? 'bg-sky-500/25 text-sky-300 border border-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]' : 'text-slate-300 hover:text-white' ?>">
+                        <i data-lucide="user-check" class="w-4 h-4 text-takalarGold-400"></i>
+                        <span>Amanat Kepala Sekolah</span>
+                    </button>
                 </div>
             </div>
 
@@ -522,6 +526,163 @@ $activeTab = $_GET['tab'] ?? 'posts'; // 'posts' or 'calendar'
 
             </div>
 
+            <!-- ==================== TAB 3: AMANAT KEPALA SEKOLAH ==================== -->
+            <div id="tab-content-principal" class="<?= $activeTab === 'principal' ? '' : 'hidden' ?> space-y-6">
+                
+                <!-- Header Card -->
+                <div class="card-bento rounded-3xl p-6 text-white space-y-2">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+                        <div>
+                            <span class="text-xs font-bold text-takalarGold-400 uppercase tracking-widest font-mono flex items-center gap-1.5">
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                                <span>Profil & Sambutan Pimpinan Satuan Pendidikan</span>
+                            </span>
+                            <h3 class="text-lg sm:text-xl font-black text-white tracking-tight mt-0.5">Kelola Amanat Kepala Sekolah (Landing Page)</h3>
+                            <p class="text-xs text-slate-300">Perbarui foto pimpinan, identitas Kepala UPT, judul sambutan, dan narasi amanat yang tampil resmi di halaman depan portal sekolah.</p>
+                        </div>
+                        <a href="index.php#profil" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold border border-white/15 transition-all flex items-center gap-2 self-start sm:self-auto shrink-0 shadow-sm group">
+                            <span>Pratinjau Landing Page</span>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5 text-sky-400 group-hover:translate-x-0.5 transition-transform"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Grid Layout: Live Preview (4 cols) & Editor Form (8 cols) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Kolom Kiri: Live Preview Real-Time di Landing Page -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <div class="p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider block font-mono mb-2 flex items-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i>
+                                <span>Pratinjau Tampilan Saat Ini</span>
+                            </span>
+                            
+                            <!-- Card Preview Mirip Landing Page -->
+                            <div class="p-6 rounded-3xl liquid-glass-dark border border-white/15 shadow-xl flex flex-col items-center text-center space-y-3">
+                                <div id="preview-principal-avatar-container">
+                                    <?php if (!empty($principalMessage['photo_display_url'])): ?>
+                                        <img id="preview-principal-img" src="<?= htmlspecialchars($principalMessage['photo_display_url']) ?>" alt="Foto Kepala Sekolah" class="w-28 h-28 rounded-2xl object-cover shadow-[0_0_25px_rgba(37,99,235,0.35)] border border-white/20">
+                                    <?php else: ?>
+                                        <div id="preview-principal-initials" class="w-28 h-28 rounded-2xl bg-gradient-to-tr from-brand-900 via-brand-800 to-sky-700 text-takalarGold-400 flex items-center justify-center font-black text-2xl shadow-[0_0_25px_rgba(37,99,235,0.35)] border border-white/20">
+                                            KS
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+
+                                <div>
+                                    <h4 id="preview-principal-name" class="font-extrabold text-sm text-white leading-tight"><?= htmlspecialchars($principalMessage['principal_name']) ?></h4>
+                                    <p id="preview-principal-title" class="text-xs text-takalarGold-400 font-bold mt-1"><?= htmlspecialchars($principalMessage['principal_title'] ?? 'Kepala UPT SMK Negeri 1 Takalar') ?></p>
+                                    <p id="preview-principal-nip" class="text-[10px] text-slate-400 font-mono mt-0.5">NIP: <?= htmlspecialchars($principalMessage['principal_nip']) ?></p>
+                                </div>
+
+                                <div class="w-full pt-3 border-t border-white/10 text-left space-y-1.5">
+                                    <span class="text-[10px] font-mono text-sky-400 uppercase tracking-wider font-bold block">Judul Sambutan:</span>
+                                    <h5 id="preview-principal-speech-title" class="text-xs font-black text-white leading-snug"><?= htmlspecialchars($principalMessage['speech_title']) ?></h5>
+                                    <p id="preview-principal-speech-excerpt" class="text-[11px] text-slate-300 leading-relaxed line-clamp-4 mt-1 italic">
+                                        "<?= htmlspecialchars(mb_substr($principalMessage['speech_content'] ?? '', 0, 150)) ?>..."
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kolom Kanan: Form Editor Lengkap -->
+                    <div class="lg:col-span-8">
+                        <div class="card-bento rounded-3xl p-6 sm:p-8 space-y-6 text-white border border-white/20 shadow-2xl">
+                            
+                            <form action="index.php?action=save_principal_message" method="POST" enctype="multipart/form-data" class="space-y-5">
+                                
+                                <!-- 1. Upload Foto Kepala Sekolah -->
+                                <div class="p-5 rounded-2xl bg-white/[0.04] border border-white/10 space-y-3">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                        <label class="block text-xs font-bold text-slate-200 flex items-center gap-2">
+                                            <i data-lucide="camera" class="w-4 h-4 text-takalarGold-400"></i>
+                                            <span>Unggah Foto Resmi Kepala Sekolah</span>
+                                        </label>
+                                        <span class="text-[10px] text-slate-400 font-mono">Format: JPG, PNG, WebP (Maks. 5 MB)</span>
+                                    </div>
+
+                                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                                        <input type="file" name="principal_photo" id="input-principal-photo" accept="image/png,image/jpeg,image/webp" onchange="previewPrincipalUpload(this)" class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30 cursor-pointer">
+                                    </div>
+                                    <p class="text-[11px] text-slate-400">Foto otomatis dikompresi WebP & disimpan ke Cloudflare Object Storage R2 secara instan.</p>
+
+                                    <?php if (!empty($principalMessage['photo_url'])): ?>
+                                        <div class="pt-2 border-t border-white/10 flex items-center gap-2">
+                                            <label class="flex items-center gap-2 text-xs text-rose-300 hover:text-rose-200 cursor-pointer">
+                                                <input type="checkbox" name="remove_photo" value="1" class="rounded bg-white/10 border-white/20 text-rose-500 focus:ring-0">
+                                                <span>Hapus foto saat ini dan gunakan inisial avatar bawaan ("KS")</span>
+                                            </label>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+
+                                <!-- 2. Identitas Pimpinan (Nama, NIP, Jabatan) -->
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5">
+                                            Nama Lengkap & Gelar Pimpinan <span class="text-rose-400">*</span>
+                                        </label>
+                                        <input type="text" name="principal_name" id="input-principal-name" oninput="syncPrincipalPreview()" required value="<?= htmlspecialchars($principalMessage['principal_name']) ?>" placeholder="Contoh: Drs. H. Sahabuddin, M.Pd." class="w-full px-3.5 py-2.5 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-medium text-white focus:border-sky-400 focus:outline-none transition-all">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-300 mb-1.5">
+                                            Nomor Induk Pegawai (NIP)
+                                        </label>
+                                        <input type="text" name="principal_nip" id="input-principal-nip" oninput="syncPrincipalPreview()" value="<?= htmlspecialchars($principalMessage['principal_nip']) ?>" placeholder="Contoh: 196908121995121002" class="w-full px-3.5 py-2.5 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-medium text-white font-mono focus:border-sky-400 focus:outline-none transition-all">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1.5">
+                                        Jabatan / Satuan Pendidikan
+                                    </label>
+                                    <input type="text" name="principal_title" id="input-principal-title" oninput="syncPrincipalPreview()" value="<?= htmlspecialchars($principalMessage['principal_title'] ?? 'Kepala UPT SMK Negeri 1 Takalar') ?>" placeholder="Contoh: Kepala UPT SMK Negeri 1 Takalar" class="w-full px-3.5 py-2.5 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-medium text-white focus:border-sky-400 focus:outline-none transition-all">
+                                </div>
+
+                                <!-- 3. Judul Amanat / Sambutan -->
+                                <div>
+                                    <label class="block text-xs font-bold text-slate-300 mb-1.5">
+                                        Judul Sambutan / Amanat Pimpinan <span class="text-rose-400">*</span>
+                                    </label>
+                                    <input type="text" name="speech_title" id="input-principal-speech-title" oninput="syncPrincipalPreview()" required value="<?= htmlspecialchars($principalMessage['speech_title']) ?>" placeholder="Contoh: Membangun Generasi Vokasi Berdaya Saing Tinggi & Berkarakter Mulia" class="w-full px-3.5 py-2.5 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-bold text-white focus:border-sky-400 focus:outline-none transition-all">
+                                </div>
+
+                                <!-- 4. Isi Lengkap Sambutan -->
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <label class="block text-xs font-bold text-slate-300">
+                                            Isi Narasi Sambutan Kepala Sekolah <span class="text-rose-400">*</span>
+                                        </label>
+                                        <span class="text-[10px] text-slate-400 font-mono">Gunakan spasi baris ganda (Enter 2x) untuk paragraf baru</span>
+                                    </div>
+                                    <textarea name="speech_content" id="input-principal-speech-content" oninput="syncPrincipalPreview()" rows="8" required placeholder="Tuliskan kata sambutan resmi kepala sekolah untuk warga sekolah, taruna, calon peserta didik, dan mitra industri..." class="w-full px-3.5 py-3 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-normal text-white placeholder-slate-400 focus:border-sky-400 focus:outline-none transition-all leading-relaxed custom-scrollbar"><?= htmlspecialchars($principalMessage['speech_content']) ?></textarea>
+                                </div>
+
+                                <!-- Submit Button -->
+                                <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                                    <span class="text-xs text-slate-400 flex items-center gap-1.5">
+                                        <i data-lucide="info" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                                        <span>Perubahan langsung tersimpan dan aktif di portal publik</span>
+                                    </span>
+
+                                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-600 via-amber-500 to-takalarGold-500 hover:from-amber-500 hover:to-takalarGold-400 text-white text-xs font-black shadow-[0_0_20px_rgba(217,119,6,0.35)] flex items-center gap-2 border border-amber-400/40 transition-all active:scale-98">
+                                        <i data-lucide="save" class="w-4 h-4"></i>
+                                        <span>Simpan Sambutan & Profil Pimpinan</span>
+                                    </button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
         </main>
     </div>
 </div>
@@ -809,19 +970,61 @@ $activeTab = $_GET['tab'] ?? 'posts'; // 'posts' or 'calendar'
 function switchTab(tab) {
     const postTab = document.getElementById('tab-content-posts');
     const calTab = document.getElementById('tab-content-calendar');
+    const princTab = document.getElementById('tab-content-principal');
     const btnPosts = document.getElementById('btn-tab-posts');
     const btnCal = document.getElementById('btn-tab-calendar');
+    const btnPrinc = document.getElementById('btn-tab-principal');
 
-    if (tab === 'calendar') {
-        postTab.classList.add('hidden');
-        calTab.classList.remove('hidden');
-        btnCal.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 bg-sky-500/25 text-sky-300 border border-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]';
-        btnPosts.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 text-slate-300 hover:text-white';
-    } else {
-        calTab.classList.add('hidden');
-        postTab.classList.remove('hidden');
-        btnPosts.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 bg-sky-500/25 text-sky-300 border border-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]';
-        btnCal.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 text-slate-300 hover:text-white';
+    const activeClass = 'bg-sky-500/25 text-sky-300 border border-sky-400/30 shadow-[0_0_15px_rgba(56,189,248,0.25)]';
+    const inactiveClass = 'text-slate-300 hover:text-white';
+
+    if (postTab) postTab.classList.toggle('hidden', tab !== 'posts');
+    if (calTab) calTab.classList.toggle('hidden', tab !== 'calendar');
+    if (princTab) princTab.classList.toggle('hidden', tab !== 'principal');
+
+    if (btnPosts) btnPosts.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ' + (tab === 'posts' ? activeClass : inactiveClass);
+    if (btnCal) btnCal.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ' + (tab === 'calendar' ? activeClass : inactiveClass);
+    if (btnPrinc) btnPrinc.className = 'px-4 py-2.5 rounded-xl transition-all flex items-center gap-2 ' + (tab === 'principal' ? activeClass : inactiveClass);
+
+    try {
+        const url = new URL(window.location);
+        url.searchParams.set('tab', tab);
+        window.history.replaceState({}, '', url);
+    } catch(e) {}
+}
+
+function syncPrincipalPreview() {
+    const name = document.getElementById('input-principal-name')?.value || 'Drs. H. Sahabuddin, M.Pd.';
+    const nip = document.getElementById('input-principal-nip')?.value || '';
+    const title = document.getElementById('input-principal-title')?.value || 'Kepala UPT SMK Negeri 1 Takalar';
+    const sTitle = document.getElementById('input-principal-speech-title')?.value || 'Amanat Pimpinan Sekolah';
+    const sContent = document.getElementById('input-principal-speech-content')?.value || '';
+
+    const pName = document.getElementById('preview-principal-name');
+    const pNip = document.getElementById('preview-principal-nip');
+    const pTitle = document.getElementById('preview-principal-title');
+    const pSpeechTitle = document.getElementById('preview-principal-speech-title');
+    const pSpeechExcerpt = document.getElementById('preview-principal-speech-excerpt');
+
+    if (pName) pName.innerText = name;
+    if (pNip) pNip.innerText = nip ? 'NIP: ' + nip : '';
+    if (pTitle) pTitle.innerText = title;
+    if (pSpeechTitle) pSpeechTitle.innerText = sTitle;
+    if (pSpeechExcerpt) {
+        pSpeechExcerpt.innerText = sContent ? '"' + sContent.substring(0, 150) + (sContent.length > 150 ? '...' : '') + '"' : '';
+    }
+}
+
+function previewPrincipalUpload(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const container = document.getElementById('preview-principal-avatar-container');
+            if (container) {
+                container.innerHTML = `<img id="preview-principal-img" src="${e.target.result}" alt="Foto Kepala Sekolah" class="w-28 h-28 rounded-2xl object-cover shadow-[0_0_25px_rgba(37,99,235,0.35)] border border-white/20">`;
+            }
+        };
+        reader.readAsDataURL(input.files[0]);
     }
 }
 

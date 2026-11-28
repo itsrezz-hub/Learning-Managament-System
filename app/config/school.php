@@ -3,6 +3,7 @@
 // Konfigurasi Resmi Entitas Satuan Pendidikan SMK Negeri 1 Takalar
 
 function schoolInfo(): array {
+    $pm = principalMessage();
     return [
         'name'            => 'SMK Negeri 1 Takalar',
         'short_name'      => 'SMKN 1 Takalar',
@@ -21,12 +22,49 @@ function schoolInfo(): array {
         'email'           => 'smknegeri1takalar@gmail.com',
         'website'         => 'http://www.smkn1takalar.sch.id',
         'logo_url'        => 'assets/img/logo_smkn1takalar.png',
-        'principal_name'  => 'Drs. H. Sahabuddin, M.Pd.',
-        'principal_nip'   => '196908121995121002',
+        'principal_name'  => $pm['principal_name'] ?? 'Drs. H. Sahabuddin, M.Pd.',
+        'principal_nip'   => $pm['principal_nip'] ?? '196908121995121002',
         'kop_dept'        => 'PEMERINTAH PROVINSI SULAWESI SELATAN',
         'kop_office'      => 'DINAS PENDIDIKAN &bull; CABANG DINAS WILAYAH VII',
         'kop_school'      => 'UPT SMK NEGERI 1 TAKALAR',
     ];
+}
+
+/**
+ * Mengambil data profil dan amanat sambutan Kepala Sekolah
+ * Tersinkronisasi dengan database dan Cloudflare Storage
+ */
+function principalMessage(): array {
+    static $principal = null;
+    if ($principal !== null) return $principal;
+
+    try {
+        if (function_exists('getDB')) {
+            $db = getDB();
+            $row = $db->query("SELECT * FROM principal_message WHERE id = 1 LIMIT 1")->fetch(PDO::FETCH_ASSOC);
+            if ($row) {
+                if (!empty($row['photo_url']) && class_exists('StorageService')) {
+                    $row['photo_display_url'] = StorageService::getFileUrl($row['photo_url']);
+                } else {
+                    $row['photo_display_url'] = $row['photo_url'] ?: null;
+                }
+                $principal = $row;
+                return $principal;
+            }
+        }
+    } catch (Exception $e) {}
+
+    $principal = [
+        'id'                => 1,
+        'principal_name'    => 'Drs. H. Sahabuddin, M.Pd.',
+        'principal_nip'     => '196908121995121002',
+        'principal_title'   => 'Kepala UPT SMK Negeri 1 Takalar',
+        'photo_url'         => null,
+        'photo_display_url' => null,
+        'speech_title'      => 'Membangun Generasi Vokasi Berdaya Saing Tinggi & Berkarakter Mulia',
+        'speech_content'    => "Selamat datang di portal resmi pembelajaran dan informasi UPT SMK Negeri 1 Takalar. Terletak strategis di kawasan pesisir Galesong, kami bertekad menghadirkan pendidikan vokasi berkualitas unggul yang langsung menjawab kebutuhan DUDI (Dunia Usaha dan Dunia Industri).\n\nDengan implementasi Course & Learning Management System (LMS) terpadu ini, seluruh alur akademik—mulai dari perencanaan 16 sesi pembelajaran, presensi guru & siswa, pengumpulan tugas digital, hingga e-rapor resmi—berjalan secara transparan, tepat waktu, dan akuntabel.",
+    ];
+    return $principal;
 }
 
 /**

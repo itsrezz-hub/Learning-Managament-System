@@ -84,6 +84,7 @@ class HomeController {
         } catch (Exception $e) {}
 
         $currentUser = currentUser();
+        $principalMessage = principalMessage();
 
         require_once __DIR__ . '/../views/home/landing.php';
     }
