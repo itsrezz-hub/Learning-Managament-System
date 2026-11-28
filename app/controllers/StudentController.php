@@ -174,12 +174,47 @@ class StudentController {
             SELECT cs.*,
                    att.status as attendance_status
             FROM class_sessions cs
-            LEFT JOIN attendances att ON att.session_id = cs.id AND att.student_id = ?
+            LEFT JOIN attendances att ON att.session_id = cs.id 
+                                     AND att.class_course_id = cs.class_course_id 
+                                     AND att.student_id = ?
             WHERE cs.class_course_id = ?
             ORDER BY cs.session_number ASC
         ");
         $stmtSessions->execute([$studentId, $courseId]);
         $sessions = $stmtSessions->fetchAll();
+
+        // Rekapitulasi Presensi 16 Pertemuan untuk Siswa (Read-Only)
+        $attSummary = [
+            'total'      => count($sessions),
+            'present'    => 0,
+            'sick'       => 0,
+            'permission' => 0,
+            'absent'     => 0,
+            'unrecorded' => 0,
+            'rate'       => 100
+        ];
+
+        foreach ($sessions as $s) {
+            $st = $s['attendance_status'] ?? null;
+            if ($st === 'PRESENT') {
+                $attSummary['present']++;
+            } elseif ($st === 'SICK') {
+                $attSummary['sick']++;
+            } elseif ($st === 'PERMISSION') {
+                $attSummary['permission']++;
+            } elseif ($st === 'ABSENT') {
+                $attSummary['absent']++;
+            } else {
+                $attSummary['unrecorded']++;
+            }
+        }
+
+        $recordedCount = $attSummary['present'] + $attSummary['sick'] + $attSummary['permission'] + $attSummary['absent'];
+        if ($recordedCount > 0) {
+            $attSummary['rate'] = round(($attSummary['present'] / $recordedCount) * 100);
+        } else {
+            $attSummary['rate'] = 100;
+        }
 
         // Fetch Materials for this course
         $stmtMats = $db->prepare("SELECT * FROM materials WHERE class_course_id = ?");

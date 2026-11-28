@@ -260,6 +260,7 @@ switch ($page) {
         (new StudentController())->courses();
         break;
     case 'course_detail':
+    case 'student_course_detail':
         (new StudentController())->courseDetail();
         break;
 
