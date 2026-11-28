@@ -96,17 +96,44 @@
         }
         
         .card-bento {
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            background: rgba(255, 255, 255, 0.92);
-            border: 1px solid rgba(255, 255, 255, 0.85);
-            box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04), inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(28px) saturate(180%);
+            -webkit-backdrop-filter: blur(28px) saturate(180%);
+            background: rgba(11, 19, 41, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 30px 80px -15px rgba(0, 0, 0, 0.8), inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+            color: #ffffff;
             transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
         }
         .card-bento:hover {
             transform: translateY(-4px);
-            box-shadow: 0 20px 40px -12px rgba(7, 40, 71, 0.12), inset 0 1px 1px 0 rgba(255, 255, 255, 1);
-            border-color: rgba(0, 91, 181, 0.35);
+            box-shadow: 0 35px 90px -12px rgba(0, 0, 0, 0.85), inset 0 1px 1px 0 rgba(255, 255, 255, 0.35);
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        /* Pure Scrollbar Hide Utilities */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+            overflow: hidden !important;
+            overflow-x: hidden !important;
+            overflow-y: hidden !important;
+        }
+        .ticker-bar-container {
+            overflow: hidden !important;
+            overflow-x: hidden !important;
+            overflow-y: hidden !important;
+            scrollbar-width: none !important;
+            -ms-overflow-style: none !important;
+        }
+        .ticker-bar-container::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
         }
 
         .btn-press {
@@ -186,8 +213,8 @@
     </div>
 
     <!-- 1. TOP RUNNING TICKER BAR (SEAMLESS INFINITE MARQUEE DARI KANAN KE KIRI) -->
-    <div class="bg-slate-950/95 text-white text-[11px] py-2 border-b border-white/10 relative z-50 backdrop-blur-md overflow-hidden select-none">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+    <div class="ticker-bar-container no-scrollbar bg-slate-950/95 text-white text-[11px] h-10 border-b border-white/10 relative z-50 backdrop-blur-md select-none flex items-center">
+        <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 flex items-center ticker-bar-container no-scrollbar">
             
             <!-- Fixed Badge di Kiri -->
             <div class="shrink-0 flex items-center gap-2 pr-4 bg-slate-950/95 z-10 shadow-[8px_0_20px_rgba(2,6,23,0.95)]">
@@ -197,8 +224,8 @@
                 </span>
             </div>
 
-            <!-- Running News Marquee Track (Bergerak Mulus dari Kanan ke Kiri) -->
-            <div class="overflow-hidden relative flex-1 mask-gradient-x cursor-pointer" title="Arahkan kursor atau sentuh untuk menjeda warta">
+            <!-- Running News Marquee Track (Bergerak Mulus dari Kanan ke Kiri Tanpa Scrollbar) -->
+            <div class="ticker-bar-container no-scrollbar relative flex-1 mask-gradient-x cursor-pointer flex items-center" title="Arahkan kursor atau sentuh untuk menjeda warta">
                 <div class="animate-marquee-left flex items-center gap-12 font-medium text-slate-200">
                     
                     <!-- Sequence A (Asli) -->
@@ -1145,41 +1172,41 @@
 
     <!-- ==================== MODAL READING BERITA & LAMPIRAN ==================== -->
     <div id="modal-landing-news" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4">
-        <div class="card-bento rounded-3xl max-w-2xl w-full p-6 space-y-5 text-white border border-white/20 shadow-2xl max-h-[90vh] overflow-y-auto custom-scrollbar">
+        <div class="bg-[#0b1329]/95 backdrop-blur-3xl rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-5 text-white border border-white/20 shadow-[0_30px_90px_-20px_rgba(0,0,0,0.9)] max-h-[90vh] overflow-y-auto custom-scrollbar relative">
             
             <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                <span id="news-modal-cat" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 uppercase font-mono">
+                <span id="news-modal-cat" class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/20 text-takalarGold-300 border border-amber-400/30 uppercase font-mono shadow-[0_0_12px_rgba(251,191,36,0.2)]">
                     Pengumuman
                 </span>
-                <button onclick="closeLandingNewsModal()" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/15 text-slate-400 hover:text-white transition-colors">
+                <button onclick="closeLandingNewsModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-all border border-white/15">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
 
             <!-- Cover Image Preview -->
-            <div id="news-modal-cover-container" class="hidden w-full h-64 rounded-2xl overflow-hidden border border-white/15 shadow-inner">
+            <div id="news-modal-cover-container" class="hidden w-full h-64 rounded-2xl overflow-hidden border border-white/15 shadow-inner bg-slate-900/60">
                 <img id="news-modal-cover-img" src="" alt="Cover" class="w-full h-full object-cover">
             </div>
 
             <!-- Meta & Title -->
             <div class="space-y-2">
-                <div class="flex flex-wrap items-center gap-4 text-slate-400 text-xs font-mono">
+                <div class="flex flex-wrap items-center gap-4 text-slate-300 text-xs font-mono">
                     <span id="news-modal-date" class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-sky-400"></i> -</span>
                     <span id="news-modal-author" class="flex items-center gap-1.5"><i data-lucide="user" class="w-3.5 h-3.5 text-takalarGold-400"></i> -</span>
                     <span id="news-modal-views" class="flex items-center gap-1.5"><i data-lucide="eye" class="w-3.5 h-3.5 text-emerald-400"></i> 0 views</span>
                 </div>
-                <h3 id="news-modal-title" class="text-xl sm:text-2xl font-black text-white leading-tight"></h3>
+                <h3 id="news-modal-title" class="text-xl sm:text-2xl font-black text-white leading-tight drop-shadow-sm"></h3>
             </div>
 
             <!-- Full Content -->
-            <div id="news-modal-content" class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-3 whitespace-pre-line py-2 border-y border-white/10">
+            <div id="news-modal-content" class="text-xs sm:text-sm text-slate-200 leading-relaxed space-y-3 whitespace-pre-line py-4 border-y border-white/10 font-normal">
             </div>
 
             <!-- Lampiran Download Box (Jika ada) -->
-            <div id="news-modal-att-container" class="hidden p-4 rounded-2xl bg-sky-950/40 border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
+            <div id="news-modal-att-container" class="hidden p-4 rounded-2xl bg-sky-950/60 border border-sky-400/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center shrink-0">
-                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                        <i data-lucide="file-text" class="w-5 h-5 text-takalarGold-400"></i>
                     </div>
                     <div>
                         <h5 class="text-xs font-bold text-white">Lampiran Dokumen Resmi</h5>
@@ -1193,7 +1220,7 @@
             </div>
 
             <div class="flex justify-end pt-2">
-                <button type="button" onclick="closeLandingNewsModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold border border-white/15">
+                <button type="button" onclick="closeLandingNewsModal()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold border border-white/15 transition-all">
                     Tutup Bacaan
                 </button>
             </div>

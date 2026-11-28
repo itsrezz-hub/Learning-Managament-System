@@ -1,5 +1,6 @@
 <?php
 // app/views/admin/teacher_attendance_monitor.php
+// Monitoring Presensi Dewan Guru Terpadu SMKN 1 Takalar
 if (!defined('APP_INIT')) die('Direct access not permitted');
 require_once __DIR__ . '/../layouts/header.php';
 ?>
@@ -15,48 +16,54 @@ require_once __DIR__ . '/../layouts/header.php';
             <!-- Header -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                    <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">Supervisi & Pengawasan</span>
-                    <h2 class="text-2xl font-black text-slate-900 tracking-tight">Pantauan Presensi Harian Dewan Guru</h2>
-                    <p class="text-xs text-slate-500">Monitoring kehadiran mengajar mandiri guru oleh Kepala Sekolah & Tata Usaha</p>
+                    <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest font-mono flex items-center gap-1.5">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                        <span>Supervisi & Pengawasan</span>
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5">Pantauan Presensi Harian Dewan Guru</h2>
+                    <p class="text-xs text-slate-300">Monitoring kehadiran mengajar mandiri guru oleh Kepala Sekolah & Tata Usaha</p>
                 </div>
 
-                <form method="GET" action="index.php" class="flex items-center gap-2">
+                <form method="GET" action="index.php" class="flex items-center gap-2 self-start sm:self-auto">
                     <input type="hidden" name="page" value="admin_teacher_attendance">
-                    <label class="text-xs font-bold text-slate-600">Pilih Tanggal:</label>
-                    <input type="date" name="date" value="<?= htmlspecialchars($selectedDate) ?>" onchange="this.form.submit()" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-800 shadow-sm">
+                    <label class="text-xs font-bold text-slate-300 font-mono">Pilih Tanggal:</label>
+                    <input type="date" name="date" value="<?= htmlspecialchars($selectedDate) ?>" onchange="this.form.submit()" class="px-3.5 py-2 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-bold text-white shadow-sm focus:border-sky-400">
                 </form>
             </div>
 
-            <!-- Table Card -->
-            <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-slate-100">
+            <!-- Table Card (Dark Liquid Glass) -->
+            <div class="card-bento rounded-3xl p-6 space-y-4 text-white border border-white/20 shadow-2xl">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/10">
                     <div>
-                        <h3 class="text-base font-bold text-slate-900">Rekapitulasi Kehadiran Guru: <?= date('d F Y', strtotime($selectedDate)) ?></h3>
-                        <p class="text-xs text-slate-500">Total <?= count($teacherAttendances) ?> Tenaga Pendidik</p>
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <span>Rekapitulasi Kehadiran Guru: <?= date('d F Y', strtotime($selectedDate)) ?></span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">Total <?= count($teacherAttendances) ?> Guru</span>
+                        </h3>
+                        <p class="text-xs text-slate-400">Status check-in masuk real-time seluruh dewan guru SMKN 1 Takalar</p>
                     </div>
-                    <span id="tatt-count-badge" class="px-3 py-1 bg-slate-100 text-slate-700 font-bold text-xs rounded-full border border-slate-200 self-start sm:self-auto">
+                    <span id="tatt-count-badge" class="px-3 py-1 bg-white/[0.08] text-slate-300 font-bold text-xs rounded-full border border-white/15 self-start sm:self-auto font-mono">
                         Menampilkan <?= count($teacherAttendances) ?> Guru
                     </span>
                 </div>
 
                 <!-- Search & Filter Toolbar -->
-                <div class="bg-slate-50/80 rounded-2xl p-3 border border-slate-200/80 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="bg-white/[0.04] rounded-2xl p-3 border border-white/10 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                        <input type="text" id="tatt-search-input" oninput="filterTeacherAtt()" placeholder="Cari nama dewan guru, NIP, atau bidang mapel..." class="w-full pl-10 pr-9 py-2.5 bg-white border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none transition-all">
-                        <button type="button" id="tatt-search-clear" onclick="clearTattSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
+                        <input type="text" id="tatt-search-input" oninput="filterTeacherAtt()" placeholder="Cari nama dewan guru, NIP, atau bidang mapel..." class="w-full pl-10 pr-9 py-2.5 bg-white/[0.08] border border-white/18 rounded-xl text-xs font-medium text-white placeholder-slate-400 focus:outline-none focus:border-sky-400 transition-all">
+                        <button type="button" id="tatt-search-clear" onclick="clearTattSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-white">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <select id="filter-tatt-status" onchange="filterTeacherAtt()" class="px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                        <select id="filter-tatt-status" onchange="filterTeacherAtt()" class="px-3.5 py-2.5 bg-slate-900/90 border border-white/15 rounded-xl text-xs font-bold text-slate-200 focus:outline-none focus:border-sky-400">
                             <option value="ALL">Semua Status Presensi</option>
                             <option value="HADIR">✓ Sudah Check-In (Hadir)</option>
                             <option value="BELUM">⚠️ Belum Check-In</option>
                         </select>
 
-                        <button type="button" onclick="resetTattFilters()" title="Reset Filter" class="p-2 bg-white hover:bg-slate-100 text-slate-600 rounded-xl border border-slate-200 transition-colors">
+                        <button type="button" onclick="resetTattFilters()" title="Reset Filter" class="p-2 bg-white/10 hover:bg-white/15 text-slate-300 hover:text-white rounded-xl border border-white/10 transition-colors">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         </button>
                     </div>
@@ -65,7 +72,7 @@ require_once __DIR__ . '/../layouts/header.php';
                 <div class="overflow-x-auto">
                     <table class="w-full text-left text-xs">
                         <thead>
-                            <tr class="border-b border-slate-200 text-slate-400 font-bold uppercase tracking-wider">
+                            <tr class="border-b border-white/10 text-slate-400 font-bold uppercase tracking-wider font-mono">
                                 <th class="pb-3 w-10">No</th>
                                 <th class="pb-3">NIP</th>
                                 <th class="pb-3">Nama Dewan Guru</th>
@@ -75,7 +82,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <th class="pb-3">Catatan Mengajar / Ruangan</th>
                             </tr>
                         </thead>
-                        <tbody id="tatt-tbody" class="divide-y divide-slate-100">
+                        <tbody id="tatt-tbody" class="divide-y divide-white/5">
                             <?php if (empty($teacherAttendances)): ?>
                                 <tr>
                                     <td colspan="7" class="py-8 text-center text-slate-400">
@@ -88,9 +95,9 @@ require_once __DIR__ . '/../layouts/header.php';
                             <tr id="tatt-no-results-row" class="hidden">
                                 <td colspan="7" class="py-10 text-center text-slate-400">
                                     <div class="flex flex-col items-center justify-center space-y-2">
-                                        <i data-lucide="search-x" class="w-8 h-8 text-slate-300"></i>
-                                        <span class="font-bold text-slate-700">Tidak ada dewan guru yang cocok dengan filter</span>
-                                        <button type="button" onclick="resetTattFilters()" class="px-3 py-1 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 font-bold text-xs rounded-lg border border-emerald-200">
+                                        <i data-lucide="search-x" class="w-8 h-8 text-slate-500"></i>
+                                        <span class="font-bold text-white">Tidak ada dewan guru yang cocok dengan filter</span>
+                                        <button type="button" onclick="resetTattFilters()" class="px-3 py-1 bg-emerald-500/20 text-emerald-300 hover:bg-emerald-500/30 font-bold text-xs rounded-lg border border-emerald-400/30">
                                             Reset Filter
                                         </button>
                                     </div>
@@ -100,35 +107,35 @@ require_once __DIR__ . '/../layouts/header.php';
                             <?php $no = 1; foreach ($teacherAttendances as $ta): 
                                 $attStatus = !empty($ta['check_in_time']) ? 'HADIR' : 'BELUM';
                             ?>
-                                <tr class="tatt-row hover:bg-slate-50/50"
+                                <tr class="tatt-row hover:bg-white/[0.04] transition-colors"
                                     data-name="<?= htmlspecialchars(strtolower($ta['teacher_name'])) ?>"
                                     data-nip="<?= htmlspecialchars(strtolower($ta['nip'])) ?>"
                                     data-specialty="<?= htmlspecialchars(strtolower($ta['specialty'])) ?>"
                                     data-status="<?= $attStatus ?>">
-                                    <td class="py-3.5 font-semibold text-slate-400"><?= $no++ ?></td>
-                                    <td class="py-3.5 font-mono text-slate-600"><?= htmlspecialchars($ta['nip']) ?></td>
-                                    <td class="py-3.5 font-bold text-slate-900 flex items-center gap-2.5">
-                                        <div class="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[10px]">
+                                    <td class="py-3.5 font-semibold text-slate-400 font-mono"><?= $no++ ?></td>
+                                    <td class="py-3.5 font-mono text-slate-300"><?= htmlspecialchars($ta['nip']) ?></td>
+                                    <td class="py-3.5 font-bold text-white flex items-center gap-2.5">
+                                        <div class="w-7 h-7 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-600 text-takalarGold-300 font-bold flex items-center justify-center text-[10px] shadow-sm">
                                             <?= strtoupper(substr($ta['teacher_name'], 0, 1)) ?>
                                         </div>
                                         <span><?= htmlspecialchars($ta['teacher_name']) ?></span>
                                     </td>
-                                    <td class="py-3.5 text-slate-600"><?= htmlspecialchars($ta['specialty']) ?></td>
-                                    <td class="py-3.5 text-center font-mono font-bold text-emerald-700">
+                                    <td class="py-3.5 text-slate-300"><?= htmlspecialchars($ta['specialty']) ?></td>
+                                    <td class="py-3.5 text-center font-mono font-bold text-emerald-400">
                                         <?= !empty($ta['check_in_time']) ? $ta['check_in_time'] . ' WIB' : '-' ?>
                                     </td>
                                     <td class="py-3.5 text-center">
                                         <?php if (!empty($ta['check_in_time'])): ?>
-                                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-mono">
                                                 HADIR
                                             </span>
                                         <?php else: ?>
-                                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800">
+                                            <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30 font-mono">
                                                 BELUM CHECK-IN
                                             </span>
                                         <?php endif; ?>
                                     </td>
-                                    <td class="py-3.5 text-slate-600 italic">
+                                    <td class="py-3.5 text-slate-300 italic">
                                         <?= htmlspecialchars($ta['notes'] ?? 'Hadir tepat waktu.') ?>
                                     </td>
                                 </tr>
@@ -174,9 +181,7 @@ function filterTeacherAtt() {
     if (badge) badge.innerText = 'Menampilkan ' + visibleCount + ' Guru';
 
     const noResults = document.getElementById('tatt-no-results-row');
-    if (noResults) {
-        noResults.classList.toggle('hidden', visibleCount > 0);
-    }
+    if (noResults) noResults.classList.toggle('hidden', visibleCount > 0);
 }
 
 function clearTattSearch() {
@@ -191,9 +196,5 @@ function resetTattFilters() {
     filterTeacherAtt();
 }
 </script>
-
-        </main>
-    </div>
-</div>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>
