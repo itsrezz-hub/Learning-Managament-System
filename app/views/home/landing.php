@@ -131,6 +131,46 @@
         .animate-float {
             animation: floatSlow 5s ease-in-out infinite;
         }
+
+        /* Seamless Infinite Marquee Ticker (Right to Left) */
+        @keyframes marqueeLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .animate-marquee-left {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: marqueeLeft 34s linear infinite;
+            will-change: transform;
+        }
+        .animate-marquee-left:hover {
+            animation-play-state: paused;
+        }
+        .mask-gradient-x {
+            mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent);
+        }
+
+        /* Smooth Carousel Transitions for 12 Program Keahlian */
+        .jurusan-slide {
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .jurusan-slide.slide-active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            position: relative;
+            pointer-events: auto;
+        }
+        .jurusan-slide.slide-hidden {
+            opacity: 0;
+            transform: translateY(12px) scale(0.98);
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            pointer-events: none;
+            display: none;
+        }
     </style>
 </head>
 <body class="bg-[#030914] text-slate-100 antialiased selection:bg-brand-500 selection:text-white relative overflow-x-hidden min-h-screen">
@@ -145,21 +185,91 @@
         <div class="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:24px_24px]"></div>
     </div>
 
-    <!-- 1. TOP MARITIME TICKER BAR (FROSTED GLASS STRIP) -->
-    <div class="bg-slate-950/90 text-white text-[11px] py-2 px-4 border-b border-white/10 relative z-50 backdrop-blur-md">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-takalarGold-500/20 text-takalarGold-400 font-bold uppercase tracking-wider border border-takalarGold-400/30 text-[10px] font-mono">
-                    <span class="w-1.5 h-1.5 rounded-full bg-takalarGold-400 pulse-dot"></span>
-                    PPDB 2026/2027
+    <!-- 1. TOP RUNNING TICKER BAR (SEAMLESS INFINITE MARQUEE DARI KANAN KE KIRI) -->
+    <div class="bg-slate-950/95 text-white text-[11px] py-2 border-b border-white/10 relative z-50 backdrop-blur-md overflow-hidden select-none">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+            
+            <!-- Fixed Badge di Kiri -->
+            <div class="shrink-0 flex items-center gap-2 pr-4 bg-slate-950/95 z-10 shadow-[8px_0_20px_rgba(2,6,23,0.95)]">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-takalarGold-500/20 text-takalarGold-400 font-bold uppercase tracking-wider border border-takalarGold-400/35 text-[10px] font-mono shadow-[0_0_12px_rgba(251,191,36,0.25)]">
+                    <span class="w-2 h-2 rounded-full bg-takalarGold-400 pulse-dot"></span>
+                    <span>WARTA SEKOLAH</span>
                 </span>
-                <span class="text-slate-300 font-medium truncate">Penerimaan Peserta Didik Baru Telah Dibuka &bull; 12 Program Keahlian Vokasi</span>
             </div>
-            <div class="hidden sm:flex items-center gap-5 text-slate-400 font-mono text-[11px]">
-                <span class="flex items-center gap-1.5"><i data-lucide="phone" class="w-3.5 h-3.5 text-takalarGold-400"></i> <?= htmlspecialchars($school['phone']) ?></span>
-                <span class="flex items-center gap-1.5"><i data-lucide="mail" class="w-3.5 h-3.5 text-takalarGold-400"></i> <?= htmlspecialchars($school['email']) ?></span>
-                <span class="flex items-center gap-1.5 text-emerald-400"><i data-lucide="shield-check" class="w-3.5 h-3.5"></i> NPSN: <?= htmlspecialchars($school['npsn']) ?></span>
+
+            <!-- Running News Marquee Track (Bergerak Mulus dari Kanan ke Kiri) -->
+            <div class="overflow-hidden relative flex-1 mask-gradient-x cursor-pointer" title="Arahkan kursor atau sentuh untuk menjeda warta">
+                <div class="animate-marquee-left flex items-center gap-12 font-medium text-slate-200">
+                    
+                    <!-- Sequence A (Asli) -->
+                    <div class="flex items-center gap-10 shrink-0">
+                        <span class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-takalarGold-300 font-bold text-[10px] border border-amber-400/30">📢 PPDB 2026/2027</span>
+                            <span>Penerimaan Peserta Didik Baru Resmi Dibuka! 12 Program Keahlian Vokasi Industri Maritim, Teknologi & Otomotif.</span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-emerald-300 font-mono">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>Akreditasi "A" (Unggul) BAN-SM &bull; NPSN: <?= htmlspecialchars($school['npsn']) ?></span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-sky-300">
+                            <i data-lucide="anchor" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span>Pusat Keunggulan Kemaritiman Galesong & Kerjasama Praktik Industri (PKL) Nasional</span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-slate-300 font-mono">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                            <span>Layanan Informasi TU: <?= htmlspecialchars($school['phone']) ?> &bull; <?= htmlspecialchars($school['email']) ?></span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-amber-200">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                            <span>Kampus: <?= htmlspecialchars($school['address']) ?>, Galesong, Kab. Takalar</span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-indigo-300 font-mono">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            <span>LMS Terpadu: 16 Sesi Pembelajaran & Cetak E-Rapor Digital Resmi</span>
+                        </span>
+                    </div>
+
+                    <!-- Sequence B (Duplikat untuk Looping Sempurna Tanpa Jeda) -->
+                    <div class="flex items-center gap-10 shrink-0" aria-hidden="true">
+                        <span class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-takalarGold-300 font-bold text-[10px] border border-amber-400/30">📢 PPDB 2026/2027</span>
+                            <span>Penerimaan Peserta Didik Baru Resmi Dibuka! 12 Program Keahlian Vokasi Industri Maritim, Teknologi & Otomotif.</span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-emerald-300 font-mono">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                            <span>Akreditasi "A" (Unggul) BAN-SM &bull; NPSN: <?= htmlspecialchars($school['npsn']) ?></span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-sky-300">
+                            <i data-lucide="anchor" class="w-3.5 h-3.5 text-sky-400"></i>
+                            <span>Pusat Keunggulan Kemaritiman Galesong & Kerjasama Praktik Industri (PKL) Nasional</span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-slate-300 font-mono">
+                            <i data-lucide="phone" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                            <span>Layanan Informasi TU: <?= htmlspecialchars($school['phone']) ?> &bull; <?= htmlspecialchars($school['email']) ?></span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-amber-200">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                            <span>Kampus: <?= htmlspecialchars($school['address']) ?>, Galesong, Kab. Takalar</span>
+                        </span>
+                        <span class="text-takalarGold-400/60 font-black">&bull;</span>
+                        <span class="flex items-center gap-2 text-indigo-300 font-mono">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-indigo-400"></i>
+                            <span>LMS Terpadu: 16 Sesi Pembelajaran & Cetak E-Rapor Digital Resmi</span>
+                        </span>
+                    </div>
+
+                </div>
             </div>
+
         </div>
     </div>
 
@@ -562,9 +672,11 @@
         </div>
     </section>
 
-    <!-- 5. 12 PROGRAM KEAHLIAN BENTO GRID SECTION (DARK LIQUID GLASS) -->
+    <!-- 5. 12 PROGRAM KEAHLIAN BENTO SLIDER CAROUSEL (DARK LIQUID GLASS) -->
     <section id="jurusan" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-14">
+        
+        <!-- Header -->
+        <div class="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500/15 border border-brand-400/30 text-sky-300 text-[11px] font-mono font-bold uppercase tracking-wider backdrop-blur-md">
                 <i data-lucide="layers" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                 <span>Kurikulum Vokasi Industri</span>
@@ -578,37 +690,45 @@
         </div>
 
         <?php
-        $clusters = [
-            'Kemaritiman & Kelautan' => [
+        $slidesData = [
+            0 => [
+                'cluster' => 'Kemaritiman & Kelautan',
                 'icon' => 'anchor',
                 'badge' => 'bg-sky-500/20 text-sky-300 border-sky-400/30',
+                'short' => 'Kemaritiman',
                 'items' => [
                     ['title' => 'Nautika Kapal Penangkap Ikan', 'code' => 'NKPI', 'desc' => 'Navigasi kompas, radar maritim, teknik olah gerak kapal penangkap ikan, dan regulasi keselamatan laut internasional (SOLAS).'],
                     ['title' => 'Agribisnis Perikanan Air Tawar', 'code' => 'APAT', 'desc' => 'Teknologi bioflok modern, pembenihan dan pembesaran ikan ekonomis tinggi, serta formulasi pakan ramah lingkungan.'],
                     ['title' => 'Agribisnis Perikanan', 'code' => 'AGRI-IKAN', 'desc' => 'Manajemen budidaya komoditas pesisir, teknik pasca-panen olahan laut Galesong, dan pemasaran produk maritim.'],
                 ]
             ],
-            'Teknologi Informasi & Komunikasi' => [
+            1 => [
+                'cluster' => 'Teknologi Informasi & Rancang Bangun',
                 'icon' => 'network',
                 'badge' => 'bg-indigo-500/20 text-indigo-300 border-indigo-400/30',
+                'short' => 'Teknologi & Desain',
                 'items' => [
                     ['title' => 'Teknik Komputer dan Jaringan (TKJ)', 'code' => 'TKJ', 'desc' => 'Keamanan siber, konfigurasi firewall Mikrotik/Cisco, VPN tunneling, perakitan perangkat keras, dan topologi WAN.'],
                     ['title' => 'Teknik Jaringan Komputer & Telekomunikasi', 'code' => 'TJKT', 'desc' => 'Administrasi server Linux, penyambungan fiber optic FTTH, arsitektur cloud AWS/GCP, dan infrastruktur transmisi data.'],
+                    ['title' => 'Desain Pemodelan & Informasi Bangunan (DPIB)', 'code' => 'DPIB', 'desc' => 'Perancangan arsitektur CAD 2D/3D, pemodelan BIM Revit, perhitungan estimasi volume RAB, dan survei pemetaan kontur tanah.'],
                 ]
             ],
-            'Teknik Rekayasa, Bangunan & Otomotif' => [
+            2 => [
+                'cluster' => 'Teknik Rekayasa Mesin & Otomotif',
                 'icon' => 'wrench',
                 'badge' => 'bg-amber-500/20 text-takalarGold-300 border-amber-400/30',
+                'short' => 'Mesin & Otomotif',
                 'items' => [
-                    ['title' => 'Desain Pemodelan & Informasi Bangunan (DPIB)', 'code' => 'DPIB', 'desc' => 'Perancangan arsitektur CAD 2D/3D, pemodelan BIM Revit, perhitungan estimasi volume RAB, dan survei pemetaan kontur tanah.'],
                     ['title' => 'Teknik Otomotif', 'code' => 'OTO', 'desc' => 'Diagnostik engine scan komputerisasi, analisis emisi gas buang, perbaikan sistem transmisi hidraulis dan mekanikal alat berat.'],
                     ['title' => 'Teknik Kendaraan Ringan', 'code' => 'TKR', 'desc' => 'Perawatan berkala mesin mobil bensin/diesel EFI, sistem kelistrikan bodi, pengereman ABS, dan overhaul motor bakar.'],
                     ['title' => 'Teknik Sepeda Motor', 'code' => 'TSM', 'desc' => 'Tune-up injeksi PGM-FI, diagnosis kelistrikan modul ECU, servis transmisi CVT matic, dan manajemen bengkel resmi APM.'],
                 ]
             ],
-            'Layanan Kesehatan & Hospitality' => [
+            3 => [
+                'cluster' => 'Layanan Kesehatan & Hospitality Pariwisata',
                 'icon' => 'heart-pulse',
                 'badge' => 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+                'short' => 'Kesehatan & Hotel',
                 'items' => [
                     ['title' => 'Layanan Kesehatan', 'code' => 'KES', 'desc' => 'Pemeriksaan tanda vital dasar, edukasi higienitas sanitasi lingkungan, administrasi farmasi, dan pertolongan pertama (P3K).'],
                     ['title' => 'Layanan Penunjang Keperawatan & Caregiving', 'code' => 'KEP-CARE', 'desc' => 'Pendampingan kebutuhan dasar lansia dan pasien rawat inap, etika keperawatan profesional, serta pemenuhan nutrisi terapi.'],
@@ -618,46 +738,99 @@
         ];
         ?>
 
-        <div class="space-y-12">
-            <?php foreach ($clusters as $clusterName => $c): ?>
-                <div class="space-y-4">
-                    <div class="flex items-center gap-2.5 pb-2.5 border-b border-white/10">
-                        <i data-lucide="<?= $c['icon'] ?>" class="w-4 h-4 text-sky-400"></i>
-                        <h3 class="text-sm font-black text-white uppercase tracking-wider"><?= $clusterName ?></h3>
-                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-lg border <?= $c['badge'] ?>">
-                            <?= count($c['items']) ?> Program
+        <!-- Carousel Toolbar: Cluster Tabs & Navigation Controls -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            
+            <!-- Quick Cluster Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+                <?php foreach ($slidesData as $idx => $s): ?>
+                    <button onclick="goToJurusanSlide(<?= $idx ?>)" id="btn-jurusan-tab-<?= $idx ?>" class="jurusan-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 <?= $idx === 0 ? 'bg-sky-500/25 text-sky-300 border border-sky-400/40 shadow-sm' : 'bg-white/[0.06] text-slate-300 hover:text-white border border-white/10' ?>">
+                        <i data-lucide="<?= $s['icon'] ?>" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                        <span><?= $s['short'] ?> (3)</span>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+
+            <!-- Slide Navigation Controls (Tombol Kiri / Kanan & Dots) -->
+            <div class="flex items-center gap-3 self-end md:self-auto shrink-0">
+                
+                <!-- Tombol Kiri (<) -->
+                <button onclick="prevJurusanSlide()" class="btn-press w-10 h-10 rounded-2xl bg-white/10 hover:bg-sky-500/25 hover:text-sky-300 text-white border border-white/15 flex items-center justify-center transition-all shadow-md group" title="Program Sebelumnya">
+                    <i data-lucide="chevron-left" class="w-5 h-5 group-hover:-translate-x-0.5 transition-transform"></i>
+                </button>
+
+                <!-- Indicator Dots & Counter -->
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/[0.06] border border-white/10 backdrop-blur-md">
+                    <span id="jurusan-counter-label" class="text-[11px] font-mono font-bold text-slate-300">1 / 4</span>
+                    <div class="flex items-center gap-1.5 ml-1">
+                        <?php for ($i = 0; $i < 4; $i++): ?>
+                            <button onclick="goToJurusanSlide(<?= $i ?>)" id="jurusan-dot-<?= $i ?>" class="jurusan-dot w-2 h-2 rounded-full transition-all <?= $i === 0 ? 'w-5 bg-sky-400' : 'bg-white/20 hover:bg-white/40' ?>" title="Ke Slide <?= $i + 1 ?>"></button>
+                        <?php endfor; ?>
+                    </div>
+                </div>
+
+                <!-- Tombol Kanan (>) -->
+                <button onclick="nextJurusanSlide()" class="btn-press w-10 h-10 rounded-2xl bg-white/10 hover:bg-sky-500/25 hover:text-sky-300 text-white border border-white/15 flex items-center justify-center transition-all shadow-md group" title="Program Berikutnya">
+                    <i data-lucide="chevron-right" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <!-- Carousel Content Slides Container (Hanya 3 Ditampilkan Bergantian) -->
+        <div id="jurusan-carousel-container" class="relative overflow-hidden min-h-[380px] transition-all duration-300" onmouseenter="pauseJurusanAutoPlay()" onmouseleave="resumeJurusanAutoPlay()" ontouchstart="pauseJurusanAutoPlay()" ontouchend="resumeJurusanAutoPlay()">
+            
+            <?php foreach ($slidesData as $idx => $s): ?>
+                <div id="jurusan-slide-<?= $idx ?>" class="jurusan-slide space-y-4 <?= $idx === 0 ? 'slide-active' : 'slide-hidden' ?>">
+                    
+                    <!-- Cluster Label Header -->
+                    <div class="flex items-center justify-between pb-2 border-b border-white/10">
+                        <div class="flex items-center gap-2.5">
+                            <i data-lucide="<?= $s['icon'] ?>" class="w-4 h-4 text-sky-400"></i>
+                            <h3 class="text-sm font-black text-white uppercase tracking-wider"><?= $s['cluster'] ?></h3>
+                        </div>
+                        <span class="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-lg border <?= $s['badge'] ?>">
+                            3 Program Keahlian
                         </span>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        <?php foreach ($c['items'] as $m): ?>
-                            <div class="liquid-glass-dark p-6 rounded-3xl flex flex-col justify-between border border-white/15 hover:border-sky-400/40 text-white hover:bg-white/[0.08] transition-all group shadow-xl">
+                    <!-- 3 Cards Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <?php foreach ($s['items'] as $m): ?>
+                            <div class="liquid-glass-dark p-6 rounded-3xl flex flex-col justify-between border border-white/15 hover:border-sky-400/50 text-white hover:bg-white/[0.08] transition-all group shadow-xl">
                                 <div>
-                                    <div class="flex items-center justify-between mb-3">
-                                        <span class="font-mono text-[10px] font-bold px-2.5 py-1 rounded-lg bg-white/10 text-takalarGold-300 border border-white/15">
+                                    <div class="flex items-center justify-between mb-3.5">
+                                        <span class="font-mono text-[10px] font-black px-2.5 py-1 rounded-xl bg-white/10 text-takalarGold-300 border border-white/15 shadow-inner">
                                             <?= $m['code'] ?>
                                         </span>
                                         <span class="text-[10px] text-emerald-400 font-bold flex items-center gap-1 drop-shadow-[0_0_8px_rgba(52,211,153,0.3)]">
-                                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i> Siap Kerja
+                                            <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+                                            <span>Siap Kerja & Kuliah</span>
                                         </span>
                                     </div>
-                                    <h4 class="font-extrabold text-sm text-white leading-snug mb-2 group-hover:text-sky-300 transition-colors">
+                                    <h4 class="font-extrabold text-sm sm:text-base text-white leading-snug mb-2.5 group-hover:text-sky-300 transition-colors">
                                         <?= htmlspecialchars($m['title']) ?>
                                     </h4>
                                     <p class="text-xs text-slate-300 leading-relaxed">
                                         <?= htmlspecialchars($m['desc']) ?>
                                     </p>
                                 </div>
-                                <div class="pt-3.5 mt-3.5 border-t border-white/10 flex items-center justify-between text-[11px] font-bold text-sky-400 group-hover:translate-x-1 transition-transform">
-                                    <span>Kurikulum Merdeka SMK</span>
-                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                <div class="pt-4 mt-4 border-t border-white/10 flex items-center justify-between text-[11px] font-bold text-sky-400 group-hover:translate-x-1 transition-transform">
+                                    <span class="text-slate-400 font-normal">Kurikulum Merdeka SMK</span>
+                                    <span class="flex items-center gap-1 font-bold text-takalarGold-400">
+                                        <span>Lihat Silabus</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                    </span>
                                 </div>
                             </div>
                         <?php endforeach; ?>
                     </div>
+
                 </div>
             <?php endforeach; ?>
+
         </div>
+
     </section>
 
     <!-- 6. SAMBUTAN PIMPINAN SEKOLAH (SEAMLESS DARK LIQUID GLASS) -->
@@ -1031,6 +1204,86 @@
     <script>
         lucide.createIcons();
 
+        // ================= 12 PROGRAM KEAHLIAN CAROUSEL SLIDER =================
+        let currentJurusanSlide = 0;
+        const totalJurusanSlides = 4;
+        let jurusanAutoPlayInterval = null;
+
+        function goToJurusanSlide(idx) {
+            if (idx < 0) idx = totalJurusanSlides - 1;
+            if (idx >= totalJurusanSlides) idx = 0;
+            currentJurusanSlide = idx;
+
+            for (let i = 0; i < totalJurusanSlides; i++) {
+                const slide = document.getElementById('jurusan-slide-' + i);
+                const tabBtn = document.getElementById('btn-jurusan-tab-' + i);
+                const dot = document.getElementById('jurusan-dot-' + i);
+
+                if (slide) {
+                    if (i === idx) {
+                        slide.classList.remove('slide-hidden');
+                        slide.classList.add('slide-active');
+                    } else {
+                        slide.classList.remove('slide-active');
+                        slide.classList.add('slide-hidden');
+                    }
+                }
+
+                if (tabBtn) {
+                    if (i === idx) {
+                        tabBtn.className = 'jurusan-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 bg-sky-500/25 text-sky-300 border border-sky-400/40 shadow-[0_0_15px_rgba(56,189,248,0.2)]';
+                    } else {
+                        tabBtn.className = 'jurusan-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shrink-0 bg-white/[0.06] text-slate-300 hover:text-white border border-white/10';
+                    }
+                }
+
+                if (dot) {
+                    if (i === idx) {
+                        dot.className = 'jurusan-dot w-5 h-2 rounded-full transition-all bg-sky-400 shadow-[0_0_8px_rgba(56,189,248,0.6)]';
+                    } else {
+                        dot.className = 'jurusan-dot w-2 h-2 rounded-full transition-all bg-white/20 hover:bg-white/40';
+                    }
+                }
+            }
+
+            const counter = document.getElementById('jurusan-counter-label');
+            if (counter) {
+                counter.innerText = (idx + 1) + ' / ' + totalJurusanSlides;
+            }
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function nextJurusanSlide() {
+            goToJurusanSlide(currentJurusanSlide + 1);
+        }
+
+        function prevJurusanSlide() {
+            goToJurusanSlide(currentJurusanSlide - 1);
+        }
+
+        function startJurusanAutoPlay() {
+            stopJurusanAutoPlay();
+            jurusanAutoPlayInterval = setInterval(() => {
+                nextJurusanSlide();
+            }, 5500);
+        }
+
+        function stopJurusanAutoPlay() {
+            if (jurusanAutoPlayInterval) {
+                clearInterval(jurusanAutoPlayInterval);
+                jurusanAutoPlayInterval = null;
+            }
+        }
+
+        function pauseJurusanAutoPlay() {
+            stopJurusanAutoPlay();
+        }
+
+        function resumeJurusanAutoPlay() {
+            startJurusanAutoPlay();
+        }
+
         // News Modal Reader
         function openLandingNewsModal(post) {
             const modal = document.getElementById('modal-landing-news');
@@ -1135,8 +1388,9 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // Animated Number Counters on Scroll
+        // Animated Number Counters on Scroll & Auto-Play Initialization
         document.addEventListener("DOMContentLoaded", () => {
+            startJurusanAutoPlay();
             const counters = document.querySelectorAll('.count-up');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
