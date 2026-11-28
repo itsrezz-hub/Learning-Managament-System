@@ -20,22 +20,27 @@ $roleBadge = [
     'PARENT' => ['label' => 'Wali Murid', 'class' => 'bg-purple-50 text-purple-800 border-purple-200/80'],
 ][$currentRole] ?? ['label' => 'Tamu', 'class' => 'bg-slate-50 text-slate-700 border-slate-200'];
 ?>
-<header class="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4 shrink-0 no-print z-30 sticky top-0">
-    <!-- Left: Breadcrumbs & Semester Indicator -->
-    <div class="flex items-center gap-3.5 min-w-0">
+<header class="h-16 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 sm:px-6 lg:px-8 flex items-center justify-between gap-3 sm:gap-4 shrink-0 no-print z-30 sticky top-0">
+    <!-- Left: Mobile Hamburger Toggle & Page Title -->
+    <div class="flex items-center gap-2.5 sm:gap-3.5 min-w-0">
+        <!-- Hamburger Menu Button (Visible only on mobile/tablet < 1024px) -->
+        <button type="button" onclick="toggleSidebar()" aria-label="Buka Menu Navigasi" class="lg:hidden p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80 active:scale-95 transition-all shrink-0 flex items-center justify-center shadow-2xs">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+
         <div class="min-w-0">
             <div class="flex items-center gap-2">
-                <h2 class="text-sm font-extrabold text-slate-900 tracking-tight leading-none truncate"><?= htmlspecialchars($pageTitle ?? 'Portal Akademik') ?></h2>
+                <h2 class="text-xs sm:text-sm font-extrabold text-slate-900 tracking-tight leading-none truncate"><?= htmlspecialchars($pageTitle ?? 'Portal Akademik') ?></h2>
                 <span class="hidden md:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md border text-[10px] font-bold uppercase tracking-wider <?= $roleBadge['class'] ?>">
                     <span class="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>
                     <?= $roleBadge['label'] ?>
                 </span>
             </div>
-            <p class="text-[11px] text-slate-400 font-medium mt-1 truncate">SMK Negeri 1 Takalar &bull; TA 2026/2027 Ganjil</p>
+            <p class="text-[10px] sm:text-[11px] text-slate-400 font-medium mt-1 truncate">SMK Negeri 1 Takalar &bull; TA 2026/2027 Ganjil</p>
         </div>
     </div>
 
-    <!-- Center: Quick Portal Home Shortcut -->
+    <!-- Center: Quick Portal Home Shortcut (Desktop only) -->
     <div class="hidden md:flex items-center gap-2">
         <a href="index.php" target="_blank" class="btn-press flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-brand-500/40 bg-slate-50/70 hover:bg-white text-xs font-semibold text-slate-600 hover:text-brand-700 shadow-crisp transition-all">
             <i data-lucide="globe" class="w-3.5 h-3.5 text-brand-600"></i>
@@ -76,9 +81,9 @@ $roleBadge = [
         </div>
 
         <!-- User Profile Pill -->
-        <div class="flex items-center gap-2 pl-3 border-l border-slate-200">
-            <div class="flex items-center gap-2.5">
-                <div class="w-8 h-8 rounded-lg bg-brand-800 text-takalarGold-400 font-extrabold flex items-center justify-center text-xs shadow-crisp border border-brand-700">
+        <div class="flex items-center gap-2 pl-2.5 sm:pl-3 border-l border-slate-200">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-brand-800 text-takalarGold-400 font-extrabold flex items-center justify-center text-xs shadow-crisp border border-brand-700 shrink-0">
                     <?= strtoupper(substr($user['name'] ?? 'U', 0, 1)) ?>
                 </div>
                 <div class="hidden lg:block text-left">
@@ -87,7 +92,7 @@ $roleBadge = [
                 </div>
             </div>
             
-            <a href="index.php?action=logout" title="Keluar dari Sistem (Logout)" class="btn-press ml-1 p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-all">
+            <a href="index.php?action=logout" title="Keluar dari Sistem (Logout)" class="btn-press ml-0.5 p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 transition-all">
                 <i data-lucide="log-out" class="w-4 h-4"></i>
             </a>
         </div>
@@ -97,7 +102,7 @@ $roleBadge = [
 <script>
 function toggleNotifPopover() {
     const pop = document.getElementById('notif-popover');
-    pop.classList.toggle('hidden');
+    if (pop) pop.classList.toggle('hidden');
 }
 document.addEventListener('click', function(e) {
     const pop = document.getElementById('notif-popover');

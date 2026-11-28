@@ -12,19 +12,32 @@ $roleBadges = [
     'PARENT'  => ['label' => 'Wali Murid', 'color' => 'bg-purple-50 text-purple-800 border-purple-200'],
 ][$role] ?? ['label' => 'Tamu', 'color' => 'bg-slate-50 text-slate-700 border-slate-200'];
 ?>
-<aside class="w-64 bg-white border-r border-slate-200/90 flex flex-col shrink-0 no-print select-none">
+
+<!-- Mobile Sidebar Backdrop Overlay -->
+<div id="sidebar-backdrop" onclick="closeSidebar()" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 transition-opacity duration-300 opacity-0 pointer-events-none lg:hidden"></div>
+
+<!-- Sidebar Component (Responsive Drawer on Mobile, Static on Desktop) -->
+<aside id="app-sidebar" class="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] bg-white border-r border-slate-200/90 flex flex-col shrink-0 no-print select-none transition-transform duration-300 ease-in-out -translate-x-full shadow-2xl lg:translate-x-0 lg:static lg:w-64 lg:z-auto lg:shadow-none">
+    
     <!-- Brand / Logo Header -->
-    <div class="h-16 flex items-center gap-3 px-5 border-b border-slate-100 bg-slate-50/40">
-        <div class="w-9 h-9 rounded-lg p-1 bg-white border border-slate-200/90 shadow-crisp flex items-center justify-center shrink-0">
-            <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMKN 1 Takalar" class="w-7 h-7 object-contain">
+    <div class="h-16 flex items-center justify-between px-5 border-b border-slate-100 bg-slate-50/40 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-lg p-1 bg-white border border-slate-200/90 shadow-crisp flex items-center justify-center shrink-0">
+                <img src="assets/img/logo_smkn1takalar.png" alt="Logo SMKN 1 Takalar" class="w-7 h-7 object-contain">
+            </div>
+            <div class="min-w-0">
+                <h1 class="font-black text-slate-900 text-xs leading-none tracking-tight truncate uppercase">SMKN 1 TAKALAR</h1>
+                <p class="text-[10px] font-bold text-brand-700 mt-1 flex items-center gap-1.5 leading-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
+                    <span>LMS & CMS Terpadu</span>
+                </p>
+            </div>
         </div>
-        <div class="min-w-0">
-            <h1 class="font-black text-slate-900 text-xs leading-none tracking-tight truncate uppercase">SMKN 1 TAKALAR</h1>
-            <p class="text-[10px] font-bold text-brand-700 mt-1 flex items-center gap-1.5 leading-none">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot"></span>
-                <span>LMS & CMS Terpadu</span>
-            </p>
-        </div>
+
+        <!-- Mobile Drawer Close Button -->
+        <button type="button" onclick="closeSidebar()" aria-label="Tutup Menu Navigasi" class="lg:hidden p-1.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-200/70 transition-colors shrink-0">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
     </div>
 
     <!-- Navigation Menu Items -->
@@ -159,7 +172,7 @@ $roleBadges = [
     </div>
 
     <!-- User Profile & Logout Bottom Card -->
-    <div class="p-3 border-t border-slate-200/80 bg-slate-50/60">
+    <div class="p-3 border-t border-slate-200/80 bg-slate-50/60 shrink-0">
         <div class="flex items-center justify-between gap-2.5">
             <div class="flex items-center gap-2 min-w-0">
                 <div class="w-7 h-7 rounded-md bg-brand-800 text-takalarGold-400 font-extrabold flex items-center justify-center text-[11px] shrink-0 border border-brand-700 shadow-crisp">
@@ -178,3 +191,72 @@ $roleBadges = [
         </div>
     </div>
 </aside>
+
+<!-- Universal Mobile Sidebar Drawer Controller -->
+<script>
+window.openSidebar = function() {
+    const sb = document.getElementById('app-sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (sb && bd) {
+        sb.classList.remove('-translate-x-full');
+        sb.classList.add('translate-x-0');
+        bd.classList.remove('opacity-0', 'pointer-events-none');
+        bd.classList.add('opacity-100', 'pointer-events-auto');
+        document.body.classList.add('overflow-hidden');
+    }
+};
+
+window.closeSidebar = function() {
+    const sb = document.getElementById('app-sidebar');
+    const bd = document.getElementById('sidebar-backdrop');
+    if (sb && bd) {
+        sb.classList.remove('translate-x-0');
+        sb.classList.add('-translate-x-full');
+        bd.classList.remove('opacity-100', 'pointer-events-auto');
+        bd.classList.add('opacity-0', 'pointer-events-none');
+        document.body.classList.remove('overflow-hidden');
+    }
+};
+
+window.toggleSidebar = function() {
+    const sb = document.getElementById('app-sidebar');
+    if (sb) {
+        if (sb.classList.contains('translate-x-0')) {
+            window.closeSidebar();
+        } else {
+            window.openSidebar();
+        }
+    }
+};
+
+// Auto-close on navigation link click on mobile devices
+document.addEventListener('DOMContentLoaded', () => {
+    const sb = document.getElementById('app-sidebar');
+    if (sb) {
+        sb.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth < 1024) {
+                    window.closeSidebar();
+                }
+            });
+        });
+    }
+    if (window.lucide) {
+        lucide.createIcons();
+    }
+});
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        window.closeSidebar();
+    }
+});
+
+// Auto-close when resizing to desktop viewport (>= 1024px)
+window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) {
+        window.closeSidebar();
+    }
+});
+</script>
