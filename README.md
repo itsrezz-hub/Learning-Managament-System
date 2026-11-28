@@ -118,10 +118,14 @@ Website telah di-deploy dan aktif 24 jam di cloud hosting gratis InfinityFree:
 
 ### Prasyarat Sistem:
 * **PHP:** Versi 8.2 atau lebih tinggi (ekstensi `pdo_mysql`, `curl`, `mbstring`, `openssl`).
-* **Web Server:** Apache (XAMPP/Laragon) atau Nginx.
+* **Web Server:** Apache (XAMPP / Laragon) atau PHP Built-in Server.
 * **Database:** MySQL 8.0+ atau MariaDB 10.4+.
 
-### Langkah-Langkah:
+---
+
+### 🌟 Metode 1: Web Installer Otomatis / GUI Setup Wizard (Sangat Direkomendasikan)
+
+Sistem EduCore dilengkapi dengan fitur **Auto-Detect Fresh Installation**. Karena berkas penanda `app/config/installed.lock` dan `config.local.php` sengaja diabaikan oleh Git (`.gitignore`), maka **setiap pengguna baru yang mengkloning repositori ini akan langsung dialihkan secara otomatis ke wizard instalasi visual (`install.php`) saat pertama kali membuka web**.
 
 1. **Clone Repositori:**
    ```bash
@@ -129,20 +133,40 @@ Website telah di-deploy dan aktif 24 jam di cloud hosting gratis InfinityFree:
    cd Learning-Managament-System
    ```
 
-2. **Buat Database MySQL:**
-   Buka phpMyAdmin (`http://localhost/phpmyadmin`) atau terminal MySQL, lalu buat database baru:
+2. **Jalankan Server Lokal:**
+   ```bash
+   php -S 127.0.0.1:8000 -t public
+   ```
+
+3. **Buka Browser:**
+   Akses **`http://127.0.0.1:8000`**. Sistem akan mendeteksi instalasi baru dan langsung membuka **Interactive Setup Wizard**:
+   * **Langkah 1 (Cek Sistem):** Memeriksa versi PHP 8.2+ dan ekstensi PDO/cURL/OpenSSL.
+   * **Langkah 2 (Koneksi Database):** Masukkan host (`127.0.0.1`), user (`root`), password, & nama database. Dilengkapi tombol *Tes Koneksi* otomatis.
+   * **Langkah 3 (Profil Sekolah):** Masukkan nama sekolah, NPSN, akreditasi, dan nama Kepala Sekolah.
+   * **Langkah 4 (Akun Super Admin TU):** Buat akun username, email, dan password administrator baru sesuai preferensi Anda.
+   * **Langkah 5 (Pilihan Mode Data):**
+     * **Mode Sample Data:** Menyertakan 627 data siswa Dapodik, 28 rombel, dan 20 guru SMKN 1 Takalar siap pakai.
+     * **Mode Bersih (Clean Slate):** Menyiapkan tabel bersih untuk langsung dipakai sekolah Anda dari nol.
+   * Klik **"Mulai Instalasi Sistem"** &mdash; sistem akan membuat database, konfigurasi `config.local.php`, mengunci status instalasi (`installed.lock`), dan langsung mengarahkan Anda ke Dashboard!
+
+---
+
+### ⚡ Metode 2: Manual Developer Import (CLI Quick Start)
+
+Bagi pengembang yang ingin langsung menggunakan master dataset SMKN 1 Takalar tanpa melalui wizard:
+
+1. **Buat Database MySQL:**
    ```sql
    CREATE DATABASE db_lms_sekolah CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 
-3. **Impor Basis Data Lengkap:**
-   Impor berkas `backups/smkn1takalar_db_export.sql` ke dalam database `db_lms_sekolah` melalui phpMyAdmin atau CLI:
+2. **Impor Basis Data Master:**
    ```bash
    mysql -u root -p db_lms_sekolah < backups/smkn1takalar_db_export.sql
    ```
 
-4. **Konfigurasi Lingkungan Lokal:**
-   Buat berkas konfigurasi lokal di `app/config/config.local.php`:
+3. **Buat File Konfigurasi Lokal:**
+   Salin atau buat file `app/config/config.local.php`:
    ```php
    <?php
    define('DB_HOST', '127.0.0.1');
@@ -152,12 +176,19 @@ Website telah di-deploy dan aktif 24 jam di cloud hosting gratis InfinityFree:
    define('DB_PASS', '');
    ```
 
-5. **Jalankan Server Lokal:**
-   * **Menggunakan Built-in PHP Server:**
-     ```bash
-     php -S 127.0.0.1:8000 -t public
-     ```
-   * Buka browser dan akses: `http://127.0.0.1:8000`
+4. **Kunci Status Instalasi:**
+   Buat file kosong `app/config/installed.lock` agar sistem tidak mengarahkan ke halaman instalasi:
+   ```bash
+   # Windows PowerShell
+   New-Item -ItemType File app/config/installed.lock
+   # Linux / macOS
+   touch app/config/installed.lock
+   ```
+
+5. **Jalankan Server:**
+   ```bash
+   php -S 127.0.0.1:8000 -t public
+   ```
 
 ---
 
