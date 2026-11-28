@@ -28,3 +28,38 @@ function schoolInfo(): array {
         'kop_school'      => 'UPT SMK NEGERI 1 TAKALAR',
     ];
 }
+
+/**
+ * Menghasilkan URL tautan langsung ke WhatsApp dengan nomor guru real-time dari database
+ * dan format pesan terstruktur yang memuat identitas siswa serta perihal konsultasi.
+ */
+function formatWhatsAppUrl(?string $phone, string $teacherName, string $studentName, string $nisn, string $className, ?string $topic = null, ?string $courseName = null): string {
+    $cleanPhone = preg_replace('/[^0-9]/', '', (string)$phone);
+    if (empty($cleanPhone)) {
+        $cleanPhone = '6281241256601'; // Default nomor layanan jika nomor belum diisi
+    } elseif (str_starts_with($cleanPhone, '0')) {
+        $cleanPhone = '62' . substr($cleanPhone, 1);
+    }
+
+    $timeGreeting = 'Halo';
+    $hour = (int)date('H');
+    if ($hour >= 5 && $hour < 11) $timeGreeting = 'Selamat pagi';
+    elseif ($hour >= 11 && $hour < 15) $timeGreeting = 'Selamat siang';
+    elseif ($hour >= 15 && $hour < 18) $timeGreeting = 'Selamat sore';
+    else $timeGreeting = 'Selamat malam';
+
+    $subjectLine = $courseName ? "Mata Pelajaran: {$courseName}" : "Bimbingan Belajar & Konsultasi Akademik";
+    $topicText = $topic ?: "Izin bertanya dan berkonsultasi mengenai pembelajaran di sekolah.";
+
+    $message = "Assalamualaikum Warahmatullahi Wabarakatuh,\n"
+             . "{$timeGreeting} Bapak/Ibu {$teacherName},\n\n"
+             . "Perkenalkan saya peserta didik:\n"
+             . "• Nama: {$studentName}\n"
+             . "• NISN: {$nisn}\n"
+             . "• Kelas: {$className}\n\n"
+             . "Perihal: {$subjectLine}\n"
+             . "Pertanyaan/Catatan: {$topicText}\n\n"
+             . "Mohon bimbingan dan arahan dari Bapak/Ibu guru. Terima kasih banyak.";
+
+    return "https://api.whatsapp.com/send?phone=" . urlencode($cleanPhone) . "&text=" . urlencode($message);
+}

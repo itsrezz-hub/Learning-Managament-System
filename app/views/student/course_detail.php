@@ -1,6 +1,14 @@
 <?php
 // app/views/student/course_detail.php
 if (!defined('APP_INIT')) die('Direct access not permitted');
+
+$teacherName = $course['teacher_name'] ?? 'Guru Pengampu';
+$teacherPhone = $course['teacher_phone'] ?? '';
+$teacherInitials = strtoupper(substr(preg_replace('/^(Drs\.|Dr\.|Hj\.|H\.|Ir\.)\s*/i', '', $teacherName), 0, 2));
+$studentNisn = $studentProfile['nisn'] ?? '-';
+$studentClass = $course['class_name'] ?? ($studentProfile['class_name'] ?? 'Kelas');
+$courseWaUrl = formatWhatsAppUrl($teacherPhone, $teacherName, $user['name'], $studentNisn, $studentClass, 'Konsultasi Materi & Tugas', $course['course_name']);
+
 require_once __DIR__ . '/../layouts/header.php';
 ?>
 
@@ -68,14 +76,27 @@ require_once __DIR__ . '/../layouts/header.php';
                         <p class="text-xs text-slate-600 leading-relaxed">
                             <?= htmlspecialchars($course['description']) ?>
                         </p>
-                        <div class="flex items-center gap-3 pt-2">
-                            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 border border-emerald-200">
-                                MJ
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 border border-emerald-200">
+                                    <?= $teacherInitials ?: 'GP' ?>
+                                </div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-slate-900"><?= htmlspecialchars($teacherName) ?></h4>
+                                    <p class="text-[11px] text-slate-500">NIP: <?= htmlspecialchars($course['teacher_nip'] ?? '-') ?> &bull; <?= htmlspecialchars($course['teacher_specialty'] ?? 'Guru Pengampu') ?></p>
+                                    <?php if ($teacherPhone): ?>
+                                        <p class="text-[10px] font-mono text-emerald-600 font-semibold mt-0.5"><?= htmlspecialchars($teacherPhone) ?></p>
+                                    <?php endif; ?>
+                                </div>
                             </div>
-                            <div>
-                                <h4 class="text-xs font-bold text-slate-900"><?= htmlspecialchars($course['teacher_name']) ?></h4>
-                                <p class="text-[11px] text-slate-500">NIP: <?= htmlspecialchars($course['teacher_nip'] ?? '-') ?> &bull; <?= htmlspecialchars($course['teacher_specialty'] ?? '') ?></p>
-                            </div>
+                            <?php if ($teacherPhone): ?>
+                                <a href="<?= htmlspecialchars($courseWaUrl) ?>" target="_blank" class="btn-press px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-crisp transition-all inline-flex items-center gap-2">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                    <span>Chat Guru Mapel (WA)</span>
+                                </a>
+                            <?php else: ?>
+                                <span class="text-[11px] text-slate-400 italic">Nomor WA guru belum disinkronkan</span>
+                            <?php endif; ?>
                         </div>
                     </div>
 

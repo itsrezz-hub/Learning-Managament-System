@@ -3,8 +3,13 @@
 if (!defined('APP_INIT')) die('Direct access not permitted');
 
 $className = $studentProfile['class_name'] ?? 'XII TJKT 1';
+$studentNisn = $studentProfile['nisn'] ?? '-';
 $homeroomName = $studentProfile['homeroom_teacher_name'] ?? 'Drs. Irwan Syahputra, M.T.';
+$homeroomPhone = $studentProfile['homeroom_teacher_phone'] ?? '081287125572';
+$homeroomNip = $studentProfile['homeroom_teacher_nip'] ?? '-';
 $homeroomInitials = strtoupper(substr(preg_replace('/^(Drs\.|Dr\.|Hj\.|H\.|Ir\.)\s*/i', '', $homeroomName), 0, 2));
+
+$defaultWaUrl = formatWhatsAppUrl($homeroomPhone, $homeroomName, $user['name'], $studentNisn, $className);
 
 require_once __DIR__ . '/../layouts/header.php';
 ?>
@@ -53,9 +58,9 @@ require_once __DIR__ . '/../layouts/header.php';
                         <i data-lucide="printer" class="w-3.5 h-3.5 text-takalarGold-400"></i>
                         <span>Cetak Rapor</span>
                     </a>
-                    <button onclick="openModal('modal-chat')" class="btn-press px-3.5 py-2 rounded-lg bg-takalarGold-500 hover:bg-takalarGold-600 text-slate-950 text-xs font-black shadow-crisp transition-all flex items-center gap-2">
-                        <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
-                        <span>Konsultasi Guru</span>
+                    <button onclick="openModal('modal-whatsapp-consultation')" class="btn-press px-3.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-black shadow-crisp transition-all flex items-center gap-2">
+                        <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                        <span>Konsultasi WhatsApp</span>
                     </button>
                 </div>
             </div>
@@ -289,20 +294,28 @@ require_once __DIR__ . '/../layouts/header.php';
                     
                     <!-- Teacher Contact & Consultation Card -->
                     <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
-                        <h3 class="text-sm font-bold text-slate-900">Wali Kelas & Konsultasi</h3>
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-sm font-bold text-slate-900">Wali Kelas & Konsultasi</h3>
+                            <span class="inline-flex items-center gap-1 text-[10px] bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded-full border border-emerald-200">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> WhatsApp Aktif
+                            </span>
+                        </div>
                         <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 border border-slate-100">
                             <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center shrink-0 border border-emerald-200">
                                 <?= $homeroomInitials ?: 'IS' ?>
                             </div>
-                            <div>
-                                <h4 class="text-xs font-bold text-slate-900 leading-tight"><?= htmlspecialchars($homeroomName) ?></h4>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="text-xs font-bold text-slate-900 leading-tight truncate"><?= htmlspecialchars($homeroomName) ?></h4>
                                 <p class="text-[11px] text-slate-500">Wali Kelas <?= htmlspecialchars($className) ?></p>
-                                <span class="inline-block mt-1 text-[10px] bg-emerald-100 text-emerald-700 font-semibold px-2 py-0.5 rounded-full">Online Sekarang</span>
+                                <p class="text-[11px] font-mono text-emerald-700 font-semibold mt-0.5 flex items-center gap-1">
+                                    <i data-lucide="phone" class="w-3 h-3 text-emerald-600"></i>
+                                    <span><?= htmlspecialchars($homeroomPhone ?: 'Nomor belum diatur') ?></span>
+                                </p>
                             </div>
                         </div>
-                        <button onclick="openModal('modal-chat')" class="w-full py-2.5 rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-bold transition-all flex items-center justify-center gap-2">
+                        <button onclick="openModal('modal-whatsapp-consultation')" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center justify-center gap-2">
                             <i data-lucide="message-circle" class="w-4 h-4"></i>
-                            <span>Kirim Pesan Konsultasi</span>
+                            <span>Hubungi via WhatsApp</span>
                         </button>
                     </div>
 
@@ -397,43 +410,72 @@ require_once __DIR__ . '/../layouts/header.php';
     </div>
 </div>
 
-<!-- 2. Modal: Chat Konsultasi Guru -->
-<div id="modal-chat" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+<!-- 2. Modal: WhatsApp Konsultasi Guru / Wali Kelas -->
+<div id="modal-whatsapp-consultation" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full p-6 space-y-4">
         <div class="flex items-center justify-between pb-3 border-b border-slate-100">
             <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center">
+                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 font-bold flex items-center justify-center border border-emerald-200">
                     <?= $homeroomInitials ?: 'IS' ?>
                 </div>
                 <div>
                     <h3 class="text-sm font-bold text-slate-900"><?= htmlspecialchars($homeroomName) ?></h3>
-                    <p class="text-[11px] text-emerald-600 font-medium">Online &bull; Guru Pembimbing & Wali Kelas</p>
+                    <p class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                        <i data-lucide="message-square" class="w-3 h-3"></i>
+                        <span>Wali Kelas &bull; <?= htmlspecialchars($homeroomPhone ?: 'Nomor HP Sinkron Database') ?></span>
+                    </p>
                 </div>
             </div>
-            <button onclick="closeModal('modal-chat')" class="p-1 rounded-lg text-slate-400 hover:text-slate-600">
+            <button onclick="closeModal('modal-whatsapp-consultation')" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
         </div>
-        <div class="bg-slate-50 rounded-2xl p-4 h-48 overflow-y-auto space-y-3 text-xs custom-scrollbar">
-            <div class="flex items-start gap-2">
-                <div class="w-6 h-6 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px] font-bold shrink-0">
-                    <?= $homeroomInitials ?: 'IS' ?>
-                </div>
-                <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-100 max-w-[80%]">
-                    Halo <?= htmlspecialchars($user['name']) ?>, ada kendala dengan tugas praktikum server atau jaringan di Lab TJKT?
-                </div>
+
+        <div class="p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-2xl text-xs text-emerald-950 flex items-start gap-2.5">
+            <i data-lucide="info" class="w-4 h-4 text-emerald-600 shrink-0 mt-0.5"></i>
+            <div>
+                <span class="font-bold block">Pengalihan Langsung ke WhatsApp Resmi Guru</span>
+                <span class="text-[11px] text-emerald-800 leading-relaxed block mt-0.5">
+                    Sistem secara otomatis menyusun identitas lengkap (Nama, NISN, Kelas) dan perihal konsultasi sehingga dewan guru dapat langsung mengenali dan merespons pertanyaan Anda.
+                </span>
             </div>
-            <div class="flex items-start gap-2 justify-end">
-                <div class="bg-sky-600 text-white p-2.5 rounded-2xl shadow-sm max-w-[80%]">
-                    Selamat pagi pak, konfigurasi virtual host dan SSH key sudah berhasil diuji coba.
+        </div>
+
+        <div class="space-y-3.5 text-xs">
+            <div>
+                <label class="block font-bold text-slate-700 mb-1.5">Pilih Perihal / Topik Konsultasi</label>
+                <select id="wa-topic-select" onchange="updateWhatsAppMessage()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    <option value="Konsultasi Nilai & Tugas Pembelajaran">Konsultasi Nilai & Tugas Pembelajaran</option>
+                    <option value="Pemberitahuan Izin / Sakit / Kendala Presensi">Pemberitahuan Izin / Sakit / Kendala Presensi</option>
+                    <option value="Bimbingan Wali Kelas & Catatan Karakter">Bimbingan Wali Kelas & Catatan Karakter</option>
+                    <option value="Kendala Teknis Materi & Praktikum">Kendala Teknis Materi & Praktikum</option>
+                    <option value="Pertanyaan / Konsultasi Lainnya">Pertanyaan / Konsultasi Lainnya</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-1.5 flex items-center justify-between">
+                    <span>Rincian Pertanyaan / Catatan Tambahan</span>
+                    <span class="text-[10px] text-slate-400 font-normal">Opsional</span>
+                </label>
+                <textarea id="wa-topic-notes" oninput="updateWhatsAppMessage()" rows="2" placeholder="Contoh: Saya ingin menanyakan materi modul pertemuan 5 mengenai routing..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            </div>
+
+            <div>
+                <label class="block font-bold text-slate-700 mb-1">Pratinjau Pesan yang Akan Terkirim</label>
+                <div id="wa-preview-box" class="p-3 bg-slate-900 text-slate-100 rounded-xl text-[11px] font-mono leading-relaxed max-h-36 overflow-y-auto whitespace-pre-line border border-slate-800 custom-scrollbar select-all">
                 </div>
             </div>
         </div>
-        <div class="flex items-center gap-2">
-            <input type="text" placeholder="Ketik pesan konsultasi Anda..." class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-sky-500">
-            <button onclick="alert('Pesan konsultasi terkirim ke dewan guru!')" class="p-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl shadow-md">
-                <i data-lucide="send" class="w-4 h-4"></i>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-slate-100">
+            <button type="button" onclick="closeModal('modal-whatsapp-consultation')" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-all">
+                Tutup
             </button>
+            <a id="wa-direct-btn" href="<?= htmlspecialchars($defaultWaUrl) ?>" target="_blank" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md shadow-emerald-600/20 transition-all flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Buka WhatsApp Sekarang</span>
+            </a>
         </div>
     </div>
 </div>
@@ -564,6 +606,63 @@ function resetStudentTaskFilters() {
     if (filterCat) filterCat.value = 'ALL';
     filterStudentTasks();
 }
+
+// WhatsApp Real-Time Consultation Logic
+const WA_TEACHER_PHONE = '<?= preg_replace('/[^0-9]/', '', $homeroomPhone ?: '') ?>';
+const WA_TEACHER_NAME = <?= json_encode($homeroomName) ?>;
+const WA_STUDENT_NAME = <?= json_encode($user['name']) ?>;
+const WA_STUDENT_NISN = <?= json_encode($studentNisn) ?>;
+const WA_CLASS_NAME = <?= json_encode($className) ?>;
+
+function updateWhatsAppMessage() {
+    const topicSelect = document.getElementById('wa-topic-select');
+    const notesInput = document.getElementById('wa-topic-notes');
+    const previewBox = document.getElementById('wa-preview-box');
+    const directBtn = document.getElementById('wa-direct-btn');
+
+    const topic = topicSelect ? topicSelect.value : 'Konsultasi Siswa';
+    const notes = notesInput ? notesInput.value.trim() : '';
+
+    let cleanPhone = WA_TEACHER_PHONE;
+    if (cleanPhone.startsWith('0')) {
+        cleanPhone = '62' + cleanPhone.substring(1);
+    }
+
+    let text = `Assalamu'alaikum Wr. Wb. / Selamat Pagi/Siang Bapak/Ibu ${WA_TEACHER_NAME},\n\n` +
+               `Perkenalkan saya:\n` +
+               `• Nama: ${WA_STUDENT_NAME}\n` +
+               `• NISN: ${WA_STUDENT_NISN}\n` +
+               `• Kelas: ${WA_CLASS_NAME}\n\n` +
+               `Izin berkonsultasi mengenai:\n` +
+               `*${topic}*\n`;
+
+    if (notes) {
+        text += `\nRincian / Catatan Tambahan:\n"${notes}"\n`;
+    }
+
+    text += `\nMohon arahan dan petunjuk dari Bapak/Ibu guru. Terima kasih banyak.`;
+
+    if (previewBox) {
+        previewBox.textContent = text;
+    }
+
+    if (directBtn) {
+        if (!cleanPhone) {
+            directBtn.removeAttribute('href');
+            directBtn.classList.add('opacity-50', 'pointer-events-none');
+            directBtn.innerHTML = '<i data-lucide="alert-circle" class="w-4 h-4"></i><span>Nomor HP Belum Terdaftar</span>';
+        } else {
+            directBtn.classList.remove('opacity-50', 'pointer-events-none');
+            directBtn.href = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodeURIComponent(text)}`;
+            directBtn.innerHTML = '<i data-lucide="message-circle" class="w-4 h-4"></i><span>Buka WhatsApp Sekarang</span>';
+        }
+        if (window.lucide) lucide.createIcons();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    updateWhatsAppMessage();
+});
 </script>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

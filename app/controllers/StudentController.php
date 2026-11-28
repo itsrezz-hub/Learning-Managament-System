@@ -15,6 +15,7 @@ class StudentController {
         $stmtProfile = $db->prepare("
             SELECT sp.*, c.name as class_name, c.grade_level,
                    u_wali.name as homeroom_teacher_name,
+                   u_wali.phone_number as homeroom_teacher_phone,
                    tp_wali.nip as homeroom_teacher_nip,
                    tp_wali.specialty as homeroom_teacher_specialty
             FROM student_profiles sp
@@ -92,6 +93,7 @@ class StudentController {
         $stmtProfile = $db->prepare("
             SELECT sp.*, c.name as class_name, c.grade_level,
                    u_wali.name as homeroom_teacher_name,
+                   u_wali.phone_number as homeroom_teacher_phone,
                    tp_wali.nip as homeroom_teacher_nip,
                    tp_wali.specialty as homeroom_teacher_specialty
             FROM student_profiles sp
@@ -142,7 +144,7 @@ class StudentController {
         $stmtCC = $db->prepare("
             SELECT cc.*, c.name as course_name, c.code as course_code, c.description,
                    cl.name as class_name,
-                   u.name as teacher_name, u.avatar_url as teacher_avatar, tp.nip as teacher_nip, tp.specialty as teacher_specialty
+                   u.name as teacher_name, u.avatar_url as teacher_avatar, u.phone_number as teacher_phone, tp.nip as teacher_nip, tp.specialty as teacher_specialty
             FROM class_courses cc
             JOIN courses c ON cc.course_id = c.id
             JOIN classes cl ON cc.class_id = cl.id
@@ -159,10 +161,11 @@ class StudentController {
             exit;
         }
 
-        // Student Profile ID
-        $stmtSp = $db->prepare("SELECT id FROM student_profiles WHERE user_id = ?");
+        // Student Profile
+        $stmtSp = $db->prepare("SELECT sp.*, cl.name as class_name FROM student_profiles sp LEFT JOIN classes cl ON sp.class_id = cl.id WHERE sp.user_id = ?");
         $stmtSp->execute([$user['id']]);
-        $studentId = $stmtSp->fetchColumn() ?: 1;
+        $studentProfile = $stmtSp->fetch() ?: ['id' => 1, 'nisn' => '-'];
+        $studentId = (int)($studentProfile['id'] ?? 1);
 
         // Fetch all 16 Sessions (pastikan 16 sesi terinisialisasi)
         ensureClassSessions($courseId);
