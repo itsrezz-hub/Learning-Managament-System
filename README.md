@@ -105,7 +105,7 @@ Monitoring data akademik dan aktivitas operasional sekolah dalam satu dashboard.
 
 Landing page sekolah dengan desain modern, informasi institusi, berita, dan sambutan kepala sekolah.
 
-![Public Portal](docs/screenshots/Screenshot 2026-11-29 020141.jpg)
+![Public Portal](docs/screenshots/gambar.jpg)
 
 ### 03. Vocational Programs
 
