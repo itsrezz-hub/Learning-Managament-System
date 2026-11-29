@@ -14,6 +14,11 @@
     RewriteRule ^(.*)$ index.php [QSA,L]
 </IfModule>
 
+<IfModule mod_mime.c>
+    AddType image/webp .webp
+    AddType image/svg+xml .svg
+</IfModule>
+
 # Matikan penelusuran direktori (Directory Browsing)
 Options -Indexes
 

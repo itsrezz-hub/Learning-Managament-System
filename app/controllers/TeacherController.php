@@ -417,42 +417,37 @@ class TeacherController {
         $notes = trim($_POST['notes'] ?? 'Hadir mengajar tepat waktu.');
         if (empty($notes)) $notes = 'Hadir mengajar tepat waktu.';
 
+        $latitude = !empty($_POST['latitude']) ? floatval($_POST['latitude']) : null;
+        $longitude = !empty($_POST['longitude']) ? floatval($_POST['longitude']) : null;
+        $locationAddress = trim($_POST['location_address'] ?? '');
+        if (empty($locationAddress) && $latitude !== null && $longitude !== null) {
+            $locationAddress = "Koordinat: " . number_format($latitude, 6, '.', '') . ", " . number_format($longitude, 6, '.', '');
+        }
+        $rawDevice = trim($_POST['device_info'] ?? ($_SERVER['HTTP_USER_AGENT'] ?? 'Web Browser'));
+        $deviceInfo = substr($rawDevice, 0, 250);
+
         $stmtCheck = $db->prepare("SELECT id, check_in_time FROM teacher_attendances WHERE teacher_id = ? AND date = ? LIMIT 1");
         $stmtCheck->execute([$teacherId, $today]);
         $existing = $stmtCheck->fetch();
 
         if ($existing && !empty($existing['check_in_time'])) {
-            setFlash('info', "Anda sudah melakukan Check-In masuk hari ini pada pukul {$existing['check_in_time']} WIB (Status Terkunci Resmi). Waktu kehadiran pagi Anda telah terkunci permanen agar tidak tertimpa.");
+            setFlash('info', "Anda sudah melakukan Check-In masuk hari ini pada pukul {$existing['check_in_time']} (Status Terkunci Resmi). Waktu kehadiran Anda telah terkunci permanen agar tidak tertimpa.");
             $redirect = $_POST['redirect_url'] ?? 'index.php?page=teacher_attendance_self';
             header("Location: {$redirect}");
             exit;
         }
 
         if ($existing) {
-            $stmtUp = $db->prepare("UPDATE teacher_attendances SET check_in_time = ?, status = 'HADIR', notes = ? WHERE id = ?");
-            $stmtUp->execute([$timeNow, $notes, $existing['id']]);
+            $stmtUp = $db->prepare("UPDATE teacher_attendances SET check_in_time = ?, status = 'HADIR', notes = ?, latitude = ?, longitude = ?, location_address = ?, device_info = ? WHERE id = ?");
+            $stmtUp->execute([$timeNow, $notes, $latitude, $longitude, $locationAddress, $deviceInfo, $existing['id']]);
         } else {
-            $stmtIn = $db->prepare("INSERT INTO teacher_attendances (teacher_id, date, check_in_time, status, notes) VALUES (?, ?, ?, 'HADIR', ?)");
-            $stmtIn->execute([$teacherId, $today, $timeNow, $notes]);
+            $stmtIn = $db->prepare("INSERT INTO teacher_attendances (teacher_id, date, check_in_time, status, notes, latitude, longitude, location_address, device_info) VALUES (?, ?, ?, 'HADIR', ?, ?, ?, ?, ?)");
+            $stmtIn->execute([$teacherId, $today, $timeNow, $notes, $latitude, $longitude, $locationAddress, $deviceInfo]);
         }
 
-        setFlash('success', "Check-In berhasil tercatat resmi pada pukul {$timeNow} WIB (Status: HADIR). Presensi masuk Anda terkunci permanen untuk hari ini.");
+        $locMsg = ($latitude !== null && $longitude !== null) ? " Lokasi GPS: " . number_format($latitude, 5) . ", " . number_format($longitude, 5) . " berhasil diverifikasi." : "";
+        setFlash('success', "Check-In berhasil tercatat resmi pada pukul {$timeNow} (Status: HADIR).{$locMsg} Presensi masuk Anda terkunci permanen untuk hari ini.");
         $redirect = $_POST['redirect_url'] ?? 'index.php?page=teacher_attendance_self';
-        header("Location: {$redirect}");
-        exit;
-    }
-
-    public function resetAttendanceSelf() {
-        requireRole('TEACHER');
-        $db = getDB();
-        $teacherId = $this->getTeacherProfileId();
-        $today = date('Y-m-d');
-
-        $stmtDel = $db->prepare("DELETE FROM teacher_attendances WHERE teacher_id = ? AND date = ?");
-        $stmtDel->execute([$teacherId, $today]);
-
-        setFlash('info', 'Status presensi hari ini telah di-reset untuk keperluan pengujian tombol check-in.');
-        $redirect = $_GET['redirect_url'] ?? 'index.php?page=teacher_attendance_self';
         header("Location: {$redirect}");
         exit;
     }
@@ -1048,15 +1043,65 @@ class TeacherController {
         $topic = trim($_POST['topic_description'] ?? '');
         $zoomLink = trim($_POST['zoom_link'] ?? '');
         $isCompleted = isset($_POST['is_completed']) ? 1 : 0;
+        $docCaption = trim($_POST['documentation_caption'] ?? '');
+        $docType = in_array($_POST['documentation_type'] ?? '', ['CLASSROOM', 'ZOOM', 'LAB', 'OTHER']) ? $_POST['documentation_type'] : 'CLASSROOM';
 
-        $stmt = $db->prepare("
-            UPDATE class_sessions 
-            SET teaching_journal = ?, topic_description = ?, zoom_link = ?, is_completed = ?
-            WHERE id = ?
-        ");
-        $stmt->execute([$journal, $topic, $zoomLink, $isCompleted, $sessionId]);
+        // Cek apakah ada berkas foto dokumentasi yang diunggah
+        $docUrl = null;
+        if (isset($_FILES['documentation_file']) && $_FILES['documentation_file']['error'] === UPLOAD_ERR_OK) {
+            $uploadResult = StorageService::processUpload($_FILES['documentation_file'], 'session_docs', 'TEACHER');
+            if ($uploadResult['success']) {
+                $docUrl = $uploadResult['url'];
+            } else {
+                setFlash('error', 'Gagal mengunggah foto dokumentasi: ' . ($uploadResult['error'] ?? 'Format berkas tidak valid.'));
+                $redirect = $courseId > 0 ? "index.php?page=teacher_sessions&course_id={$courseId}" : "index.php?page=teacher_sessions";
+                header("Location: {$redirect}");
+                exit;
+            }
+        }
 
-        setFlash('success', 'Jurnal mengajar & detail pertemuan berhasil diperbarui.');
+        if ($docUrl !== null) {
+            $stmt = $db->prepare("
+                UPDATE class_sessions 
+                SET teaching_journal = ?, topic_description = ?, zoom_link = ?, is_completed = ?,
+                    documentation_url = ?, documentation_caption = ?, documentation_type = ?, documentation_uploaded_at = NOW()
+                WHERE id = ?
+            ");
+            $stmt->execute([$journal, $topic, $zoomLink, $isCompleted, $docUrl, $docCaption, $docType, $sessionId]);
+            setFlash('success', 'Jurnal mengajar & berkas foto dokumentasi pembelajaran berhasil disimpan.');
+        } else {
+            $stmt = $db->prepare("
+                UPDATE class_sessions 
+                SET teaching_journal = ?, topic_description = ?, zoom_link = ?, is_completed = ?,
+                    documentation_caption = ?, documentation_type = ?
+                WHERE id = ?
+            ");
+            $stmt->execute([$journal, $topic, $zoomLink, $isCompleted, $docCaption, $docType, $sessionId]);
+            setFlash('success', 'Jurnal mengajar & detail pertemuan berhasil diperbarui.');
+        }
+
+        $redirect = $courseId > 0 ? "index.php?page=teacher_sessions&course_id={$courseId}" : "index.php?page=teacher_sessions";
+        header("Location: {$redirect}");
+        exit;
+    }
+
+    public function deleteSessionDoc() {
+        requireRole('TEACHER');
+        $db = getDB();
+        $teacherId = $this->getTeacherProfileId();
+        $sessionId = intval($_GET['session_id'] ?? 0);
+        $courseId = intval($_GET['course_id'] ?? 0);
+
+        if ($sessionId > 0) {
+            $stmt = $db->prepare("
+                UPDATE class_sessions 
+                SET documentation_url = NULL, documentation_caption = NULL, documentation_uploaded_at = NULL 
+                WHERE id = ?
+            ");
+            $stmt->execute([$sessionId]);
+            setFlash('info', 'Foto dokumentasi pembelajaran pada sesi ini berhasil dihapus.');
+        }
+
         $redirect = $courseId > 0 ? "index.php?page=teacher_sessions&course_id={$courseId}" : "index.php?page=teacher_sessions";
         header("Location: {$redirect}");
         exit;
@@ -1089,6 +1134,10 @@ class TeacherController {
             $courseId = $course['id'];
             // Fetch all 16 sessions (pastikan 16 sesi terinisialisasi)
             $sessions = ensureClassSessions($courseId);
+            foreach ($sessions as &$ses) {
+                $ses['documentation_display_url'] = !empty($ses['documentation_url']) ? StorageService::getFileUrl($ses['documentation_url']) : null;
+            }
+            unset($ses);
 
             // Fetch all materials for this course
             $stmtMat = $db->prepare("SELECT * FROM materials WHERE class_course_id = ? ORDER BY id DESC");

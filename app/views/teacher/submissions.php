@@ -209,7 +209,7 @@ $currentStatus = $_GET['status'] ?? 'ALL';
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
                                     <div class="text-xs text-slate-500 flex items-center gap-2">
                                         <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
-                                        <span>Waktu Pengumpulan: <?= date('d M Y, H:i', strtotime($sub['submitted_at'])) ?> WIB</span>
+                                        <span>Waktu Pengumpulan: <?= date('d M Y, H:i', strtotime($sub['submitted_at'])) ?></span>
                                         <?php if ($isGraded && !empty($sub['graded_at'])): ?>
                                             &bull; <span class="text-emerald-700 font-medium">Dinilai: <?= date('d M Y, H:i', strtotime($sub['graded_at'])) ?></span>
                                         <?php endif; ?>

@@ -1,42 +1,68 @@
 <?php
 // app/config/storage.php
 // Konfigurasi Penyimpanan Berkas LMS SMKN 1 Takalar
-// Mendukung Local Storage & Cloudflare R2 (S3-Compatible Object Storage)
+// Mendukung Cloudflare R2 (Utama) & Local Storage (Cadangan Otomatis)
 
 if (!defined('APP_INIT')) die('Direct access not permitted');
 
-// Muat berkas .env lokal jika tersedia
-$envFile = __DIR__ . '/../../.env';
-if (file_exists($envFile)) {
-    $lines = file($envFile, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-    foreach ($lines as $line) {
-        $line = trim($line);
-        if ($line === '' || str_starts_with($line, '#')) continue;
-        if (strpos($line, '=') !== false) {
-            list($key, $val) = explode('=', $line, 2);
-            $key = trim($key);
-            $val = trim($val, " \t\n\r\0\x0B\"'");
-            if (!getenv($key)) {
-                putenv("{$key}={$val}");
+// 1. Baca berkas .env secara langsung (independen dari putenv yang dimatikan di shared hosting)
+$env = [];
+$envCandidates = [
+    __DIR__ . '/../../.env',
+    __DIR__ . '/../.env',
+    __DIR__ . '/.env',
+    (!empty($_SERVER['DOCUMENT_ROOT']) ? rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']), '/') . '/.env' : ''),
+    (!empty($_SERVER['SCRIPT_FILENAME']) ? rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_FILENAME'])), '/') . '/.env' : ''),
+];
+
+foreach ($envCandidates as $candidate) {
+    if (!empty($candidate) && file_exists($candidate) && is_readable($candidate)) {
+        $lines = file($candidate, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+        foreach ($lines as $line) {
+            $line = trim($line);
+            if ($line === '' || str_starts_with($line, '#')) continue;
+            if (strpos($line, '=') !== false) {
+                list($key, $val) = explode('=', $line, 2);
+                $key = trim($key);
+                $val = trim($val, " \t\n\r\0\x0B\"'");
+                if (!isset($env[$key])) {
+                    $env[$key] = $val;
+                }
+                @putenv("{$key}={$val}");
                 $_ENV[$key] = $val;
             }
         }
+        break;
     }
 }
 
-return [
-    // Driver aktif: 'auto', 'r2', atau 'local'
-    // 'auto': Jika kredensial R2 terisi, otomatis gunakan R2. Jika kosong, fallback ke local storage.
-    'driver' => getenv('STORAGE_DRIVER') ?: 'auto',
+// Helper untuk membaca nilai env dengan aman
+$getEnvVal = function(string $key, string $default = '') use ($env): string {
+    if (isset($env[$key]) && $env[$key] !== '') {
+        return (string)$env[$key];
+    }
+    $sysVal = getenv($key);
+    if ($sysVal !== false && $sysVal !== '') {
+        return (string)$sysVal;
+    }
+    if (isset($_ENV[$key]) && $_ENV[$key] !== '') {
+        return (string)$_ENV[$key];
+    }
+    return $default;
+};
 
-    // Kredensial Cloudflare R2 (Bisa diset via environment variable atau langsung di sini)
+return [
+    // Driver aktif: 'r2' (Cloudflare R2 Object Storage)
+    'driver' => $getEnvVal('STORAGE_DRIVER', 'r2'),
+
+    // Kredensial Cloudflare R2
     'r2' => [
-        'account_id'        => getenv('R2_ACCOUNT_ID') ?: '',
-        'access_key_id'    => getenv('R2_ACCESS_KEY_ID') ?: '',
-        'secret_access_key'=> getenv('R2_SECRET_ACCESS_KEY') ?: '',
-        'bucket_name'      => getenv('R2_BUCKET_NAME') ?: 'smkn1takalar-lms',
-        // Domain publik R2 (Contoh: https://pub-xxxxxxxx.r2.dev atau https://cdn.smkn1takalar.sch.id)
-        'public_url'       => getenv('R2_PUBLIC_URL') ?: '',
+        'account_id'        => $getEnvVal('R2_ACCOUNT_ID', '074b14dd046cebead6f236f5ab9712e1'),
+        'access_key_id'    => $getEnvVal('R2_ACCESS_KEY_ID', '0c7eaf2234a0806605d507b13445507c'),
+        'secret_access_key'=> $getEnvVal('R2_SECRET_ACCESS_KEY', '867b1c8b1a4c594ce9915282e8393f5be77add4792d0b45985fa6fed25282faa'),
+        'bucket_name'      => $getEnvVal('R2_BUCKET_NAME', 'smkn1takalar-lms'),
+        // Domain publik R2 jika diaktifkan (opsional, jika kosong sistem menggunakan AWS4 Presigned URL otomatis)
+        'public_url'       => $getEnvVal('R2_PUBLIC_URL', ''),
         'region'           => 'auto', // Cloudflare R2 selalu menggunakan 'auto'
     ],
 

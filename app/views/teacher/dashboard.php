@@ -122,7 +122,7 @@ require_once __DIR__ . '/../layouts/header.php';
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Presensi Harian Dewan Guru</span>
                         <h4 class="text-sm font-bold text-slate-900">
-                            <?= !empty($todayAttendance['check_in_time']) ? "✓ Sudah Check-In: Pukul {$todayAttendance['check_in_time']} WIB (Status: HADIR)" : "Belum melakukan Check-In hari ini" ?>
+                            <?= !empty($todayAttendance['check_in_time']) ? "✓ Sudah Check-In: Pukul {$todayAttendance['check_in_time']} (Status: HADIR)" : "Belum melakukan Check-In hari ini" ?>
                         </h4>
                         <p class="text-xs text-slate-500">Presensi masuk mandiri dipantau langsung oleh Kepala Sekolah & Staf Tata Usaha.</p>
                     </div>
@@ -184,7 +184,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                     </div>
                                     <h4 class="text-sm font-bold text-slate-900"><?= htmlspecialchars($q['assignment_title']) ?></h4>
                                     <p class="text-xs text-slate-500 flex items-center gap-2">
-                                        <span>Dikirim: <?= date('d M Y, H:i', strtotime($q['submitted_at'])) ?> WIB</span>
+                                        <span>Dikirim: <?= date('d M Y, H:i', strtotime($q['submitted_at'])) ?></span>
                                         <?php if (!empty($q['file_url'])): ?>
                                             &bull; <a href="<?= htmlspecialchars($q['file_url']) ?>" target="_blank" class="text-sky-600 hover:underline flex items-center gap-1 font-medium"><i data-lucide="paperclip" class="w-3.5 h-3.5"></i> Lihat Berkas</a>
                                         <?php endif; ?>

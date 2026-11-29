@@ -149,7 +149,7 @@ Pusat kendali seluruh aktivitas administrasi dan pengelolaan sistem.
 - Student enrollment management.
 - Automatic class promotion engine.
 - Graduation and alumni management.
-- Monitoring presensi guru.
+- Monitoring presensi guru & radar GPS real-time (koordinat latitude/longitude dan preview interaktif Google Maps).
 - School CMS management.
 - Institutional configuration.
 
@@ -158,10 +158,10 @@ Pusat kendali seluruh aktivitas administrasi dan pengelolaan sistem.
 Ruang kerja digital bagi tenaga pendidik untuk mengelola aktivitas pembelajaran.
 
 **Features:**
-- Teacher daily check-in.
+- Teacher daily check-in dengan geolokasi GPS otomatis & peta interaktif Google Maps.
 - Automatic attendance timestamp.
 - Activity and classroom notes.
-- 16 structured learning sessions per subject.
+- 16 structured learning sessions per subject dengan unggah foto bukti dokumentasi KBM (tatap muka kelas / Zoom) dan pratinjau Lightbox layar penuh.
 - Learning materials management.
 - Syllabus and teaching module uploads.
 - Practical worksheets (Jobsheet).
@@ -179,6 +179,7 @@ Ruang belajar digital yang memungkinkan siswa mengakses kebutuhan akademik secar
 - Personal academic dashboard.
 - Weekly class schedules.
 - Teacher and classroom information.
+- Inspeksi bukti KBM dan materi 16 sesi pertemuan.
 - Digital learning materials.
 - Jobsheet downloads.
 - Online assignment submission.

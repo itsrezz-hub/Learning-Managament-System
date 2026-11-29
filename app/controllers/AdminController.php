@@ -31,7 +31,8 @@ class AdminController {
         $today = date('Y-m-d');
         $stmtTAtt = $db->query("
             SELECT tp.*, u.name as teacher_name, u.avatar_url,
-                   ta.check_in_time, ta.check_out_time, ta.status as att_status, ta.notes
+                   ta.check_in_time, ta.check_out_time, ta.status as att_status, ta.notes,
+                   ta.latitude, ta.longitude, ta.location_address, ta.device_info
             FROM teacher_profiles tp
             JOIN users u ON tp.user_id = u.id
             LEFT JOIN teacher_attendances ta ON ta.teacher_id = tp.id AND ta.date = '{$today}'
@@ -998,7 +999,8 @@ class AdminController {
 
         $stmtTAtt = $db->prepare("
             SELECT tp.*, u.name as teacher_name, u.email as teacher_email, u.phone_number,
-                   ta.check_in_time, ta.check_out_time, ta.status as att_status, ta.notes
+                   ta.check_in_time, ta.check_out_time, ta.status as att_status, ta.notes,
+                   ta.latitude, ta.longitude, ta.location_address, ta.device_info
             FROM teacher_profiles tp
             JOIN users u ON tp.user_id = u.id
             LEFT JOIN teacher_attendances ta ON ta.teacher_id = tp.id AND ta.date = ?
@@ -1345,7 +1347,7 @@ class AdminController {
             $confCourse = $conflictTeacher['course_name'];
             $confTime = substr($conflictTeacher['start_time'], 0, 5) . ' - ' . substr($conflictTeacher['end_time'], 0, 5);
             $teacherName = $conflictTeacher['teacher_name'];
-            setFlash('error', "Jadwal Bentrok (Guru): {$teacherName} sudah memiliki jadwal mengajar mapel '{$confCourse}' di kelas {$confClass} pada hari {$scheduleDay} pukul {$confTime} WIB. Silakan atur jam lain atau pilih pengajar yang bersedia.");
+            setFlash('error', "Jadwal Bentrok (Guru): {$teacherName} sudah memiliki jadwal mengajar mapel '{$confCourse}' di kelas {$confClass} pada hari {$scheduleDay} pukul {$confTime}. Silakan atur jam lain atau pilih pengajar yang bersedia.");
             header("Location: index.php?page=admin_class_detail&id={$classId}");
             exit;
         }
@@ -1370,7 +1372,7 @@ class AdminController {
                 $confClass = $conflictRoom['class_name'];
                 $confCourse = $conflictRoom['course_name'];
                 $confTime = substr($conflictRoom['start_time'], 0, 5) . ' - ' . substr($conflictRoom['end_time'], 0, 5);
-                setFlash('error', "Jadwal Bentrok (Ruangan): Ruangan/Lab '{$room}' sudah digunakan oleh kelas {$confClass} untuk mapel '{$confCourse}' pada hari {$scheduleDay} pukul {$confTime} WIB. Silakan pilih ruangan lain.");
+                setFlash('error', "Jadwal Bentrok (Ruangan): Ruangan/Lab '{$room}' sudah digunakan oleh kelas {$confClass} untuk mapel '{$confCourse}' pada hari {$scheduleDay} pukul {$confTime}. Silakan pilih ruangan lain.");
                 header("Location: index.php?page=admin_class_detail&id={$classId}");
                 exit;
             }
@@ -1396,7 +1398,7 @@ class AdminController {
             $confCourse = $conflictClass['course_name'];
             $confTime = substr($conflictClass['start_time'], 0, 5) . ' - ' . substr($conflictClass['end_time'], 0, 5);
             $confTeacher = $conflictClass['teacher_name'];
-            setFlash('error', "Jadwal Bentrok (Kelas): Kelas ini sudah memiliki jadwal belajar mapel '{$confCourse}' bersama {$confTeacher} pada hari {$scheduleDay} pukul {$confTime} WIB.");
+            setFlash('error', "Jadwal Bentrok (Kelas): Kelas ini sudah memiliki jadwal belajar mapel '{$confCourse}' bersama {$confTeacher} pada hari {$scheduleDay} pukul {$confTime}.");
             header("Location: index.php?page=admin_class_detail&id={$classId}");
             exit;
         }

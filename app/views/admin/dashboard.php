@@ -127,12 +127,20 @@ require_once __DIR__ . '/../layouts/header.php';
                                     </div>
                                 </div>
 
-                                <div class="flex items-center gap-3 text-xs">
+                                <div class="flex items-center gap-2 text-xs">
                                     <?php if (!empty($ta['check_in_time'])): ?>
                                         <div class="text-right">
-                                            <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] inline-block">
-                                                HADIR &bull; Masuk: <?= $ta['check_in_time'] ?>
-                                            </span>
+                                            <div class="flex items-center gap-1.5 justify-end">
+                                                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[11px] inline-block font-mono">
+                                                    HADIR &bull; <?= $ta['check_in_time'] ?>
+                                                </span>
+                                                <?php if (!empty($ta['latitude']) && !empty($ta['longitude'])): ?>
+                                                    <a href="https://www.google.com/maps?q=<?= $ta['latitude'] ?>,<?= $ta['longitude'] ?>" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-[10px] inline-flex items-center gap-1 border border-sky-300 font-mono transition-colors" title="Buka Titik GPS di Google Maps">
+                                                        <i data-lucide="map-pin" class="w-3 h-3 text-sky-600"></i>
+                                                        <span>Maps ↗</span>
+                                                    </a>
+                                                <?php endif; ?>
+                                            </div>
                                             <span class="block text-[10px] text-slate-400 mt-0.5"><?= htmlspecialchars($ta['notes'] ?? '-') ?></span>
                                         </div>
                                     <?php else: ?>

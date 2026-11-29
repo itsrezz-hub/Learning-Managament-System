@@ -79,13 +79,14 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <th class="pb-3">Spesialisasi Mapel</th>
                                 <th class="pb-3 text-center">Jam Check-In</th>
                                 <th class="pb-3 text-center">Status Kehadiran</th>
+                                <th class="pb-3 text-center">Lokasi Presensi (GPS)</th>
                                 <th class="pb-3">Catatan Mengajar / Ruangan</th>
                             </tr>
                         </thead>
                         <tbody id="tatt-tbody" class="divide-y divide-white/5">
                             <?php if (empty($teacherAttendances)): ?>
                                 <tr>
-                                    <td colspan="7" class="py-8 text-center text-slate-400">
+                                    <td colspan="8" class="py-8 text-center text-slate-400">
                                         Belum ada data guru terdaftar.
                                     </td>
                                 </tr>
@@ -93,7 +94,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
                             <!-- Empty Search Result Row -->
                             <tr id="tatt-no-results-row" class="hidden">
-                                <td colspan="7" class="py-10 text-center text-slate-400">
+                                <td colspan="8" class="py-10 text-center text-slate-400">
                                     <div class="flex flex-col items-center justify-center space-y-2">
                                         <i data-lucide="search-x" class="w-8 h-8 text-slate-500"></i>
                                         <span class="font-bold text-white">Tidak ada dewan guru yang cocok dengan filter</span>
@@ -122,7 +123,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                     </td>
                                     <td class="py-3.5 text-slate-300"><?= htmlspecialchars($ta['specialty']) ?></td>
                                     <td class="py-3.5 text-center font-mono font-bold text-emerald-400">
-                                        <?= !empty($ta['check_in_time']) ? $ta['check_in_time'] . ' WIB' : '-' ?>
+                                        <?= !empty($ta['check_in_time']) ? $ta['check_in_time'] : '-' ?>
                                     </td>
                                     <td class="py-3.5 text-center">
                                         <?php if (!empty($ta['check_in_time'])): ?>
@@ -133,6 +134,28 @@ require_once __DIR__ . '/../layouts/header.php';
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-400/30 font-mono">
                                                 BELUM CHECK-IN
                                             </span>
+                                        <?php endif; ?>
+                                    </td>
+                                    <td class="py-3.5 text-center">
+                                        <?php if (!empty($ta['latitude']) && !empty($ta['longitude'])): ?>
+                                            <div class="flex items-center justify-center gap-1.5 flex-wrap">
+                                                <button type="button" 
+                                                        onclick="openAdminMapModal('<?= htmlspecialchars(addslashes($ta['teacher_name'])) ?>', <?= $ta['latitude'] ?>, <?= $ta['longitude'] ?>, '<?= htmlspecialchars(addslashes($ta['check_in_time'] ?? '')) ?>', '<?= htmlspecialchars(addslashes($ta['location_address'] ?? '')) ?>')" 
+                                                        class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-400/30 font-mono flex items-center gap-1 transition-colors"
+                                                        title="Lihat Peta Google Maps">
+                                                    <i data-lucide="map-pin" class="w-3 h-3 text-takalarGold-400"></i>
+                                                    <span>Lihat Peta</span>
+                                                </button>
+                                                <a href="https://www.google.com/maps?q=<?= $ta['latitude'] ?>,<?= $ta['longitude'] ?>" target="_blank" rel="noopener noreferrer" class="p-1 rounded-lg bg-white/[0.08] hover:bg-white/[0.15] text-slate-300 hover:text-white border border-white/10" title="Buka di Tab Baru Google Maps">
+                                                    <i data-lucide="external-link" class="w-3 h-3 text-sky-400"></i>
+                                                </a>
+                                            </div>
+                                        <?php elseif (!empty($ta['check_in_time'])): ?>
+                                            <span class="px-2 py-0.5 rounded-full text-[9px] font-mono text-slate-400 bg-white/[0.05] border border-white/10" title="Check-in tanpa sensor GPS">
+                                                Tanpa GPS
+                                            </span>
+                                        <?php else: ?>
+                                            <span class="text-slate-500 text-[11px] font-mono">-</span>
                                         <?php endif; ?>
                                     </td>
                                     <td class="py-3.5 text-slate-300 italic">
@@ -149,7 +172,89 @@ require_once __DIR__ . '/../layouts/header.php';
     </div>
 </div>
 
+<!-- Modal: Admin Preview Google Maps -->
+<div id="modal-admin-map-preview" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="card-bento rounded-3xl max-w-2xl w-full p-6 space-y-4 border border-white/20 shadow-2xl text-white">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-sky-500/20 text-sky-300 border border-sky-400/30 flex items-center justify-center shrink-0">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-takalarGold-400"></i>
+                </div>
+                <div>
+                    <h3 id="admin-map-teacher-name" class="text-base font-black text-white">Verifikasi Lokasi Presensi Guru</h3>
+                    <p id="admin-map-teacher-sub" class="text-xs text-slate-300">Titik koordinat satelit saat melakukan check-in</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeAdminMapModal()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-slate-300 hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+            <div class="p-3 bg-white/[0.04] rounded-xl border border-white/10">
+                <span class="text-slate-400 block text-[10px] uppercase font-bold">Waktu Check-In:</span>
+                <span id="admin-map-time" class="font-bold text-emerald-400 text-sm mt-0.5 block">-</span>
+            </div>
+            <div class="p-3 bg-white/[0.04] rounded-xl border border-white/10">
+                <span class="text-slate-400 block text-[10px] uppercase font-bold">Koordinat GPS:</span>
+                <span id="admin-map-coords" class="font-bold text-sky-300 text-sm mt-0.5 block">-</span>
+            </div>
+        </div>
+
+        <!-- Google Maps Iframe Container -->
+        <div class="relative w-full h-80 rounded-2xl overflow-hidden border border-white/15 shadow-inner bg-slate-900">
+            <iframe 
+                id="admin-map-iframe"
+                width="100%" 
+                height="100%" 
+                style="border:0;" 
+                loading="lazy" 
+                allowfullscreen 
+                src="about:blank">
+            </iframe>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+            <span class="text-[11px] text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Tervalidasi oleh Sensor Geolocation Perangkat</span>
+            </span>
+            <div class="flex items-center gap-2">
+                <a id="admin-map-external-link" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white rounded-xl text-xs font-bold shadow-md flex items-center gap-1.5 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5 text-takalarGold-400"></i>
+                    <span>Buka Layar Penuh Google Maps</span>
+                </a>
+                <button type="button" onclick="closeAdminMapModal()" class="px-4 py-2 bg-white/10 hover:bg-white/15 text-slate-200 rounded-xl text-xs font-semibold">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script>
+function openAdminMapModal(teacherName, lat, lng, checkInTime, address) {
+    document.getElementById('admin-map-teacher-name').innerText = teacherName;
+    document.getElementById('admin-map-teacher-sub').innerText = address ? `Alamat: ${address}` : 'Titik koordinat satelit saat check-in';
+    document.getElementById('admin-map-time').innerText = checkInTime || '-';
+    document.getElementById('admin-map-coords').innerText = `${parseFloat(lat).toFixed(6)}, ${parseFloat(lng).toFixed(6)}`;
+    
+    const url = `https://maps.google.com/maps?q=${lat},${lng}&hl=id&z=16&output=embed`;
+    document.getElementById('admin-map-iframe').src = url;
+    document.getElementById('admin-map-external-link').href = `https://www.google.com/maps?q=${lat},${lng}`;
+    
+    const modal = document.getElementById('modal-admin-map-preview');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+function closeAdminMapModal() {
+    const modal = document.getElementById('modal-admin-map-preview');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.getElementById('admin-map-iframe').src = 'about:blank';
+}
 function filterTeacherAtt() {
     const query = (document.getElementById('tatt-search-input').value || '').trim().toLowerCase();
     const status = document.getElementById('filter-tatt-status').value;

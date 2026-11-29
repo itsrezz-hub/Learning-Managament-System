@@ -179,7 +179,7 @@ require_once __DIR__ . '/../layouts/header.php';
 
                                         <div class="pt-3 mt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
                                             <span class="font-mono text-[10px] text-slate-300">
-                                                <?= htmlspecialchars($c['start_time'] ? substr($c['start_time'], 0, 5) : '08:00') ?> - <?= htmlspecialchars($c['end_time'] ? substr($c['end_time'], 0, 5) : '10:00') ?> WITA
+                                                <?= htmlspecialchars($c['start_time'] ? substr($c['start_time'], 0, 5) : '08:00') ?> - <?= htmlspecialchars($c['end_time'] ? substr($c['end_time'], 0, 5) : '10:00') ?>
                                             </span>
                                             <a href="index.php?page=course_detail&id=<?= $c['id'] ?>" class="font-bold text-sky-400 hover:text-sky-300 inline-flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
                                                 <span>Buka 16 Sesi</span>
@@ -251,7 +251,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                         <h4 class="text-sm font-bold text-white"><?= htmlspecialchars($task['title']) ?></h4>
                                         <p class="text-xs text-slate-300 flex items-center gap-1.5 font-mono">
                                             <i data-lucide="clock" class="w-3.5 h-3.5 text-sky-400"></i>
-                                            <span>Tenggat: <?= date('d M Y, H:i', strtotime($task['due_date'])) ?> WIB</span>
+                                            <span>Tenggat: <?= date('d M Y, H:i', strtotime($task['due_date'])) ?></span>
                                         </p>
                                     </div>
 

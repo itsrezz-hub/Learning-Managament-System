@@ -304,10 +304,11 @@ class StorageService {
             error_log("StorageService: Gagal R2, fallback ke lokal: " . ($r2Result['error'] ?? ''));
         }
 
-        // Simpan ke Local Storage (Fallback atau Mode Offline)
-        $targetDir = __DIR__ . '/../../public/uploads/' . trim($folder, '/') . '/';
+        // Dapatkan direktori penyimpanan uploads secara dinamis (mendukung shared hosting htdocs dan lokal)
+        $baseUploadDir = self::getUploadsBasePath();
+        $targetDir = rtrim($baseUploadDir, '/') . '/' . trim($folder, '/') . '/';
         if (!is_dir($targetDir)) {
-            mkdir($targetDir, 0777, true);
+            @mkdir($targetDir, 0777, true);
         }
 
         $targetPath = $targetDir . $uniqueName;
@@ -321,6 +322,17 @@ class StorageService {
         }
 
         if ($saved) {
+            // Cermin berkas ke direktori alternatif (public/uploads <-> uploads) agar selalu dapat diakses
+            $altDir = str_contains($targetDir, '/public/uploads/')
+                ? str_replace('/public/uploads/', '/uploads/', $targetDir)
+                : str_replace('/uploads/', '/public/uploads/', $targetDir);
+            if (!is_dir($altDir)) {
+                @mkdir($altDir, 0777, true);
+            }
+            if (is_dir($altDir)) {
+                @copy($targetPath, $altDir . $uniqueName);
+            }
+
             $localUrl = 'uploads/' . trim($folder, '/') . '/' . $uniqueName;
             return [
                 'success'       => true,
@@ -332,6 +344,38 @@ class StorageService {
         }
 
         return ['success' => false, 'error' => 'Gagal memindahkan berkas ke folder penyimpanan server.'];
+    }
+
+    /**
+     * Dapatkan path fisik direktori uploads yang aktif di server
+     */
+    public static function getUploadsBasePath(): string {
+        // 1. Cek dari folder script entry point (web request)
+        if (!empty($_SERVER['SCRIPT_FILENAME'])) {
+            $webRoot = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_FILENAME'])), '/');
+            if (is_dir($webRoot . '/uploads')) {
+                return $webRoot . '/uploads';
+            }
+        }
+
+        // 2. Cek DOCUMENT_ROOT jika tersedia
+        if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+            $docRoot = rtrim(str_replace('\\', '/', $_SERVER['DOCUMENT_ROOT']), '/');
+            if (is_dir($docRoot . '/uploads')) {
+                return $docRoot . '/uploads';
+            }
+        }
+
+        // 3. Fallback struktur direktori proyek
+        $projectRoot = rtrim(str_replace('\\', '/', dirname(__DIR__, 2)), '/');
+        if (is_dir($projectRoot . '/uploads')) {
+            return $projectRoot . '/uploads';
+        }
+        if (is_dir($projectRoot . '/public/uploads')) {
+            return $projectRoot . '/public/uploads';
+        }
+
+        return $projectRoot . '/uploads';
     }
 
     /**
@@ -354,6 +398,11 @@ class StorageService {
 
             // Jika belum ada public URL, buat Presigned GET URL otomatis!
             return self::createPresignedGetUrl($storedUrl, $expiresSeconds);
+        }
+
+        // Normalisasi path jika tersimpan dengan prefix 'public/'
+        if (str_starts_with($storedUrl, 'public/uploads/')) {
+            $storedUrl = substr($storedUrl, 7);
         }
 
         return $storedUrl;

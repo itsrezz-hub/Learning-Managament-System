@@ -58,7 +58,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         <?= htmlspecialchars($course['course_name']) ?>
                     </h1>
                     <p class="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-                        Silabus terstruktur 16 pertemuan akademik &bull; Ruang <?= htmlspecialchars($course['room_name'] ?? 'Ruang Teori') ?> &bull; <?= htmlspecialchars($course['schedule_day'] ?? 'Senin') ?>, <?= htmlspecialchars($course['start_time'] ? substr($course['start_time'], 0, 5) : '08:00') ?> - <?= htmlspecialchars($course['end_time'] ? substr($course['end_time'], 0, 5) : '10:00') ?> WITA
+                        Silabus terstruktur 16 pertemuan akademik &bull; Ruang <?= htmlspecialchars($course['room_name'] ?? 'Ruang Teori') ?> &bull; <?= htmlspecialchars($course['schedule_day'] ?? 'Senin') ?>, <?= htmlspecialchars($course['start_time'] ? substr($course['start_time'], 0, 5) : '08:00') ?> - <?= htmlspecialchars($course['end_time'] ? substr($course['end_time'], 0, 5) : '10:00') ?>
                     </p>
                 </div>
 
@@ -247,36 +247,36 @@ require_once __DIR__ . '/../layouts/header.php';
                 </div>
 
                 <!-- Search & Multi-Type Filter Toolbar -->
-                <div class="bg-white rounded-3xl p-4 border border-slate-200 shadow-xs flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+                <div class="card-bento rounded-3xl p-4 border border-white/10 shadow-md flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                     <div class="relative flex-1">
                         <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-                        <input type="text" id="st-session-search-input" oninput="filterStudentSessions()" placeholder="Cari materi kuliah, topik pertemuan, atau penugasan praktikum..." class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-medium focus:ring-2 focus:ring-sky-500 focus:bg-white focus:outline-none transition-all">
-                        <button type="button" id="st-session-search-clear" onclick="clearStudentSessionSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
+                        <input type="text" id="st-session-search-input" oninput="filterStudentSessions()" placeholder="Cari materi kuliah, topik pertemuan, atau penugasan praktikum..." class="w-full pl-10 pr-9 py-2.5 bg-white/[0.06] border border-white/15 rounded-2xl text-xs font-medium text-white placeholder-slate-400 focus:ring-2 focus:ring-sky-500 focus:bg-white/10 focus:outline-none transition-all">
+                        <button type="button" id="st-session-search-clear" onclick="clearStudentSessionSearch()" class="hidden absolute right-3 top-2.5 text-slate-400 hover:text-white">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <select id="filter-st-session-completed" onchange="filterStudentSessions()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <select id="filter-st-session-completed" onchange="filterStudentSessions()" class="px-3 py-2.5 bg-slate-900 border border-white/15 rounded-2xl text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="ALL">Semua Sesi</option>
                             <option value="YES">✓ Selesai</option>
                             <option value="NO">⏳ Terjadwal</option>
                         </select>
 
-                        <select id="filter-st-session-content" onchange="filterStudentSessions()" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        <select id="filter-st-session-content" onchange="filterStudentSessions()" class="px-3 py-2.5 bg-slate-900 border border-white/15 rounded-2xl text-xs font-bold text-white focus:outline-none focus:ring-2 focus:ring-sky-500">
                             <option value="ALL">Semua Jenis Konten</option>
                             <option value="MATERIAL">Ada Modul Materi PDF</option>
                             <option value="ASSIGNMENT">Ada Tugas / Kuis</option>
                         </select>
 
-                        <button type="button" onclick="resetStudentSessionFilters()" title="Reset Filter" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-2xl transition-colors">
+                        <button type="button" onclick="resetStudentSessionFilters()" title="Reset Filter" class="p-2.5 bg-white/10 hover:bg-white/15 text-slate-300 border border-white/10 rounded-2xl transition-colors">
                             <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
                         </button>
                     </div>
                 </div>
 
                 <!-- Empty State jika pencarian sesi nihil -->
-                <div id="st-session-no-results" class="hidden bg-white rounded-3xl p-12 text-center border border-slate-200 shadow-xs max-w-md mx-auto space-y-3">
+                <div id="st-session-no-results" class="hidden card-bento rounded-3xl p-12 text-center border border-white/10 shadow-md max-w-md mx-auto space-y-3">
                     <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
                         <i data-lucide="search-x" class="w-6 h-6"></i>
                     </div>
@@ -300,7 +300,7 @@ require_once __DIR__ . '/../layouts/header.php';
                         $matTitles = implode(' ', array_column($sesMats, 'title'));
                         $asgTitles = implode(' ', array_column($sesAsg, 'title'));
                     ?>
-                        <div class="st-session-card bg-white rounded-3xl p-6 border <?= $isCompleted ? 'border-emerald-200/80 bg-emerald-50/10' : 'border-slate-200' ?> shadow-sm space-y-4"
+                        <div class="st-session-card card-bento rounded-3xl p-6 border <?= $isCompleted ? 'border-emerald-500/40 bg-emerald-950/20' : 'border-white/10' ?> shadow-md space-y-4"
                              data-number="<?= $ses['session_number'] ?>"
                              data-title="<?= htmlspecialchars(strtolower($ses['title'])) ?>"
                              data-topic="<?= htmlspecialchars(strtolower($ses['topic_description'] ?? '')) ?>"
@@ -311,23 +311,23 @@ require_once __DIR__ . '/../layouts/header.php';
                              data-assignments="<?= htmlspecialchars(strtolower($asgTitles)) ?>">
                             
                             <!-- Session Header -->
-                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
                                 <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-2xl <?= $isCompleted ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700' ?> font-black text-sm flex items-center justify-center shrink-0">
+                                    <div class="w-10 h-10 rounded-2xl <?= $isCompleted ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-600/30' : 'bg-white/10 text-slate-300 border border-white/15' ?> font-black text-sm flex items-center justify-center shrink-0">
                                         <?= $ses['session_number'] ?>
                                     </div>
                                     <div>
                                         <div class="flex items-center gap-2">
-                                            <span class="text-xs font-bold text-slate-800"><?= htmlspecialchars($ses['title']) ?></span>
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold <?= $isCompleted ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600' ?>">
+                                            <span class="text-xs font-bold text-white"><?= htmlspecialchars($ses['title']) ?></span>
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold <?= $isCompleted ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-white/10 text-slate-300 border border-white/10' ?>">
                                                 <?= $isCompleted ? 'Selesai' : 'Terjadwal' ?>
                                             </span>
                                         </div>
-                                        <p class="text-[11px] text-slate-500 mt-0.5 flex items-center gap-2">
+                                        <p class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2">
                                             <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
                                             <span>Tanggal: <?= date('d F Y', strtotime($ses['date'])) ?></span>
                                             <?php if (!empty($ses['zoom_link'])): ?>
-                                                <a href="<?= htmlspecialchars($ses['zoom_link']) ?>" target="_blank" class="text-blue-600 hover:text-blue-800 font-semibold flex items-center gap-1 hover:underline">
+                                                <a href="<?= htmlspecialchars($ses['zoom_link']) ?>" target="_blank" class="text-sky-400 hover:text-sky-300 font-semibold flex items-center gap-1 hover:underline">
                                                     &bull; <i data-lucide="video" class="w-3.5 h-3.5"></i> Link Tatap Muka
                                                 </a>
                                             <?php endif; ?>
@@ -338,31 +338,31 @@ require_once __DIR__ . '/../layouts/header.php';
                                 <!-- Attendance Status Badge for this session (Read-Only) -->
                                 <div class="flex items-center gap-1.5 shrink-0">
                                     <?php if ($ses['attendance_status'] === 'PRESENT'): ?>
-                                        <span class="px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-1.5 shadow-2xs" title="Terverifikasi hadir oleh guru (Read-Only)">
-                                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-600"></i>
+                                        <span class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Terverifikasi hadir oleh guru (Read-Only)">
+                                            <i data-lucide="check-circle" class="w-3.5 h-3.5 text-emerald-400"></i>
                                             <span>Kehadiran: <strong>HADIR</strong></span>
-                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-emerald-500/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
+                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-emerald-400/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
                                         </span>
                                     <?php elseif ($ses['attendance_status'] === 'PERMISSION'): ?>
-                                        <span class="px-3 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold flex items-center gap-1.5 shadow-2xs" title="Tercatat izin oleh guru (Read-Only)">
-                                            <i data-lucide="info" class="w-3.5 h-3.5 text-sky-600"></i>
+                                        <span class="px-3 py-1.5 rounded-full bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Tercatat izin oleh guru (Read-Only)">
+                                            <i data-lucide="info" class="w-3.5 h-3.5 text-sky-400"></i>
                                             <span>Kehadiran: <strong>IZIN</strong></span>
-                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-sky-500/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
+                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-sky-400/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
                                         </span>
                                     <?php elseif ($ses['attendance_status'] === 'SICK'): ?>
-                                        <span class="px-3 py-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold flex items-center gap-1.5 shadow-2xs" title="Tercatat sakit oleh guru (Read-Only)">
-                                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-600"></i>
+                                        <span class="px-3 py-1.5 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Tercatat sakit oleh guru (Read-Only)">
+                                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 text-amber-400"></i>
                                             <span>Kehadiran: <strong>SAKIT</strong></span>
-                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-amber-500/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
+                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-amber-400/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
                                         </span>
                                     <?php elseif ($ses['attendance_status'] === 'ABSENT'): ?>
-                                        <span class="px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-800 text-xs font-bold flex items-center gap-1.5 shadow-2xs" title="Tercatat alpha oleh guru (Read-Only)">
-                                            <i data-lucide="x-circle" class="w-3.5 h-3.5 text-rose-600"></i>
+                                        <span class="px-3 py-1.5 rounded-full bg-rose-500/20 border border-rose-400/30 text-rose-300 text-xs font-bold flex items-center gap-1.5 shadow-sm" title="Tercatat alpha oleh guru (Read-Only)">
+                                            <i data-lucide="x-circle" class="w-3.5 h-3.5 text-rose-400"></i>
                                             <span>Kehadiran: <strong>ALPHA</strong></span>
-                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-rose-500/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
+                                            <i data-lucide="lock" class="w-2.5 h-2.5 text-rose-400/70 ml-0.5" title="Terkunci (Hanya Guru Pengampu yang dapat mengubah)"></i>
                                         </span>
                                     <?php else: ?>
-                                        <span class="px-3 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-slate-500 text-xs font-medium flex items-center gap-1.5 shadow-2xs" title="Belum diabsen oleh guru untuk pertemuan ini">
+                                        <span class="px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-slate-400 text-xs font-medium flex items-center gap-1.5 shadow-sm" title="Belum diabsen oleh guru untuk pertemuan ini">
                                             <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
                                             <span>Presensi: <strong>Belum Diabsen</strong></span>
                                             <i data-lucide="lock" class="w-2.5 h-2.5 text-slate-400 ml-0.5"></i>
@@ -373,36 +373,74 @@ require_once __DIR__ . '/../layouts/header.php';
 
                             <!-- Topic Description & Teaching Journal (Jurnal Mengajar Guru) -->
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                                <div class="bg-white/[0.04] p-3.5 rounded-2xl border border-white/10">
                                     <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Capaian & Topik Materi:</span>
-                                    <p class="text-slate-700 leading-relaxed"><?= htmlspecialchars($ses['topic_description']) ?></p>
+                                    <p class="text-slate-200 leading-relaxed"><?= htmlspecialchars($ses['topic_description']) ?></p>
                                 </div>
-                                <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
-                                    <span class="text-[10px] uppercase font-bold text-sky-600 block mb-1">Jurnal Mengajar Guru:</span>
-                                    <p class="text-slate-700 leading-relaxed"><?= htmlspecialchars($ses['teaching_journal'] ?? 'Belum ada catatan jurnal mengajar.') ?></p>
+                                <div class="bg-white/[0.04] p-3.5 rounded-2xl border border-white/10">
+                                    <span class="text-[10px] uppercase font-bold text-sky-400 block mb-1">Jurnal Mengajar Guru:</span>
+                                    <p class="text-slate-200 leading-relaxed"><?= htmlspecialchars($ses['teaching_journal'] ?? 'Belum ada catatan jurnal mengajar.') ?></p>
                                 </div>
                             </div>
+
+                            <!-- Bukti Dokumentasi Pembelajaran Sesi (Jika Ada) -->
+                            <?php if (!empty($ses['documentation_display_url'])): ?>
+                                <div class="bg-white/[0.03] rounded-2xl p-3.5 border border-white/10 flex flex-col sm:flex-row items-start sm:items-center gap-3.5">
+                                    <div class="relative group cursor-pointer shrink-0 overflow-hidden rounded-xl border border-white/20 shadow-sm w-full sm:w-32 h-20 bg-slate-900"
+                                         onclick="openStudentImageLightbox('<?= htmlspecialchars($ses['documentation_display_url']) ?>', '<?= htmlspecialchars(addslashes($ses['documentation_caption'] ?? 'Dokumentasi Pembelajaran')) ?>', 'Pertemuan <?= $ses['session_number'] ?>: <?= htmlspecialchars(addslashes($ses['title'])) ?>')">
+                                        <img src="<?= htmlspecialchars($ses['documentation_display_url']) ?>" 
+                                             data-raw-src="<?= htmlspecialchars($ses['documentation_display_url']) ?>" 
+                                             onerror="if(!this.dataset.fallback){this.dataset.fallback=1; this.src='index.php?action=view_file&file=' + encodeURIComponent(this.getAttribute('data-raw-src'));}"
+                                             alt="Dokumentasi KBM" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                                        <div class="absolute inset-0 bg-slate-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
+                                            <i data-lucide="zoom-in" class="w-4 h-4 drop-shadow-md"></i>
+                                        </div>
+                                    </div>
+                                    <div class="space-y-1 text-xs flex-1 min-w-0">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold font-mono <?= $ses['documentation_type'] === 'ZOOM' ? 'bg-sky-500/20 text-sky-300 border border-sky-400/30' : ($ses['documentation_type'] === 'LAB' ? 'bg-purple-500/20 text-purple-300 border border-purple-400/30' : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30') ?>">
+                                                <?= $ses['documentation_type'] === 'ZOOM' ? 'Tatap Maya (Zoom)' : ($ses['documentation_type'] === 'LAB' ? 'Praktikum Bengkel/Lab' : 'Tatap Muka di Kelas') ?>
+                                            </span>
+                                            <span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-400/30 flex items-center gap-1 font-mono">
+                                                <i data-lucide="check-circle-2" class="w-3 h-3 text-emerald-400"></i> Bukti KBM Guru Terverifikasi
+                                            </span>
+                                            <?php if (!empty($ses['documentation_uploaded_at'])): ?>
+                                                <span class="text-[10px] text-slate-400 font-mono">
+                                                    Diunggah: <?= date('d M Y, H:i', strtotime($ses['documentation_uploaded_at'])) ?>
+                                                </span>
+                                            <?php endif; ?>
+                                        </div>
+                                        <p class="font-bold text-white text-xs">
+                                            <?= htmlspecialchars($ses['documentation_caption'] ?? 'Foto dokumentasi kegiatan belajar mengajar') ?>
+                                        </p>
+                                        <button type="button" onclick="openStudentImageLightbox('<?= htmlspecialchars($ses['documentation_display_url']) ?>', '<?= htmlspecialchars(addslashes($ses['documentation_caption'] ?? 'Dokumentasi Pembelajaran')) ?>', 'Pertemuan <?= $ses['session_number'] ?>: <?= htmlspecialchars(addslashes($ses['title'])) ?>')" class="text-[11px] font-bold text-indigo-400 hover:text-indigo-300 flex items-center gap-1 mt-0.5 hover:underline">
+                                            <i data-lucide="eye" class="w-3 h-3"></i>
+                                            <span>Lihat Foto Dokumentasi Ukuran Penuh</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
 
                             <!-- Materials & Assignments for this Session -->
                             <?php if (!empty($sesMats) || !empty($sesAsg) || !empty($ses['zoom_link'])): ?>
                             <div class="pt-2 flex flex-col sm:flex-row gap-4">
                                 <?php if (!empty($sesMats) || !empty($ses['zoom_link'])): ?>
                                     <div class="flex-1 space-y-2">
-                                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Materi Perkuliahan & Tautan:</span>
+                                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Materi Perkuliahan & Tautan:</span>
                                         
                                         <!-- Tautan Tatap Muka Online dari Guru jika ada -->
                                         <?php if (!empty($ses['zoom_link'])): ?>
-                                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-blue-50/70 border border-blue-200/80 text-xs">
+                                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-sky-500/10 border border-sky-400/20 text-xs">
                                                 <div class="flex items-center gap-2.5 truncate">
-                                                    <div class="w-7 h-7 rounded-lg bg-blue-600 text-white flex items-center justify-center shrink-0">
+                                                    <div class="w-7 h-7 rounded-lg bg-sky-600 text-white flex items-center justify-center shrink-0 shadow-sm">
                                                         <i data-lucide="video" class="w-4 h-4"></i>
                                                     </div>
                                                     <div class="truncate">
-                                                        <span class="font-bold text-blue-950 block truncate">Tautan Tatap Muka Online (Zoom / Meet)</span>
-                                                        <span class="text-[10px] text-blue-600 truncate"><?= htmlspecialchars($ses['zoom_link']) ?></span>
+                                                        <span class="font-bold text-white block truncate">Tautan Tatap Muka Online (Zoom / Meet)</span>
+                                                        <span class="text-[10px] text-sky-400 truncate"><?= htmlspecialchars($ses['zoom_link']) ?></span>
                                                     </div>
                                                 </div>
-                                                <a href="<?= htmlspecialchars($ses['zoom_link']) ?>" target="_blank" class="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold shrink-0 flex items-center gap-1 shadow-xs transition-colors">
+                                                <a href="<?= htmlspecialchars($ses['zoom_link']) ?>" target="_blank" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded-lg text-xs font-bold shrink-0 flex items-center gap-1 shadow-sm transition-colors">
                                                     <span>Buka Link</span>
                                                     <i data-lucide="external-link" class="w-3 h-3"></i>
                                                 </a>
@@ -410,12 +448,12 @@ require_once __DIR__ . '/../layouts/header.php';
                                         <?php endif; ?>
 
                                         <?php foreach ($sesMats as $mat): ?>
-                                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
                                                 <div class="flex items-center gap-2 truncate">
-                                                    <i data-lucide="file" class="w-4 h-4 text-sky-600 shrink-0"></i>
-                                                    <span class="font-medium text-slate-800 truncate"><?= htmlspecialchars($mat['title']) ?></span>
+                                                    <i data-lucide="file" class="w-4 h-4 text-sky-400 shrink-0"></i>
+                                                    <span class="font-medium text-white truncate"><?= htmlspecialchars($mat['title']) ?></span>
                                                 </div>
-                                                <a href="<?= htmlspecialchars($mat['file_url']) ?>" target="_blank" class="px-2 py-1 bg-white hover:bg-sky-50 text-sky-600 rounded-lg text-xs font-bold border border-slate-200 shrink-0">
+                                                <a href="<?= htmlspecialchars($mat['file_url']) ?>" target="_blank" class="px-2 py-1 bg-white/10 hover:bg-white/20 text-sky-300 rounded-lg text-xs font-bold border border-white/10 shrink-0 transition-colors">
                                                     <?= (strpos($mat['file_url'], 'http') === 0 && !preg_match('/\.(pdf|zip|docx|pptx)$/i', $mat['file_url'])) ? 'Buka Tautan' : 'Unduh' ?>
                                                 </a>
                                             </div>
@@ -425,19 +463,19 @@ require_once __DIR__ . '/../layouts/header.php';
 
                                 <?php if (!empty($sesAsg)): ?>
                                     <div class="flex-1 space-y-2">
-                                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block">Tugas Sesi Ini:</span>
+                                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Tugas Sesi Ini:</span>
                                         <?php foreach ($sesAsg as $asg): ?>
-                                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 text-xs">
+                                            <div class="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
                                                 <div class="truncate">
-                                                    <span class="font-bold text-slate-900 block truncate"><?= htmlspecialchars($asg['title']) ?></span>
-                                                    <span class="text-[10px] text-slate-500">Tenggat: <?= date('d M Y', strtotime($asg['due_date'])) ?></span>
+                                                    <span class="font-bold text-white block truncate"><?= htmlspecialchars($asg['title']) ?></span>
+                                                    <span class="text-[10px] text-slate-400">Tenggat: <?= date('d M Y', strtotime($asg['due_date'])) ?></span>
                                                 </div>
                                                 <?php if ($asg['sub_status'] === 'GRADED'): ?>
-                                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 font-bold text-xs shrink-0">Nilai: <?= $asg['sub_score'] ?></span>
+                                                    <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-bold text-xs shrink-0 font-mono">Nilai: <?= $asg['sub_score'] ?></span>
                                                 <?php elseif ($asg['sub_status'] === 'SUBMITTED'): ?>
-                                                    <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-bold text-xs shrink-0">Sudah Dikumpul</span>
+                                                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/30 font-bold text-xs shrink-0">Sudah Dikumpul</span>
                                                 <?php else: ?>
-                                                    <button onclick="openSubmitModal(<?= $asg['id'] ?>, '<?= htmlspecialchars(addslashes($asg['title'])) ?>', <?= $asg['requires_file'] ?? 1 ?>)" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-700 text-white rounded-lg font-bold text-xs shrink-0">Kumpulkan</button>
+                                                    <button onclick="openSubmitModal(<?= $asg['id'] ?>, '<?= htmlspecialchars(addslashes($asg['title'])) ?>', <?= $asg['requires_file'] ?? 1 ?>)" class="px-2.5 py-1 bg-sky-600 hover:bg-sky-500 text-white rounded-lg font-bold text-xs shrink-0 shadow-sm transition-colors">Kumpulkan</button>
                                                 <?php endif; ?>
                                             </div>
                                         <?php endforeach; ?>
@@ -653,6 +691,74 @@ function resetStudentSessionFilters() {
     document.getElementById('filter-st-session-content').value = 'ALL';
     filterStudentSessions();
 }
+
+function openStudentImageLightbox(imgUrl, caption, title) {
+    const img = document.getElementById('st-lightbox-img');
+    const titleEl = document.getElementById('st-lightbox-title');
+    const capEl = document.getElementById('st-lightbox-caption');
+    const linkEl = document.getElementById('st-lightbox-open-external');
+    if (img) {
+        img.dataset.retry = "";
+        img.onerror = function() {
+            if (!this.dataset.retry) {
+                this.dataset.retry = "1";
+                this.src = 'index.php?action=view_file&file=' + encodeURIComponent(imgUrl);
+            }
+        };
+        img.src = imgUrl;
+    }
+    if (titleEl) titleEl.innerText = title || 'Dokumentasi Pembelajaran';
+    if (capEl) capEl.innerText = caption || 'Bukti pelaksanaan kegiatan belajar mengajar';
+    if (linkEl) {
+        linkEl.href = imgUrl;
+        linkEl.onclick = function() {
+            if (img && img.dataset.retry === "1") {
+                this.href = 'index.php?action=view_file&file=' + encodeURIComponent(imgUrl);
+            }
+        };
+    }
+    const modal = document.getElementById('modal-student-image-lightbox');
+    if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+    if (window.lucide) lucide.createIcons();
+}
+
+function closeStudentImageLightbox() {
+    const modal = document.getElementById('modal-student-image-lightbox');
+    if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+    }
+}
 </script>
+
+<!-- Modal: Lightbox Zoom Preview Foto Dokumentasi untuk Siswa -->
+<div id="modal-student-image-lightbox" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-50 hidden items-center justify-center p-4" onclick="if(event.target === this) closeStudentImageLightbox()">
+    <div class="relative max-w-4xl w-full flex flex-col items-center">
+        <!-- Close Button -->
+        <button onclick="closeStudentImageLightbox()" class="absolute -top-12 right-0 p-2 text-white/80 hover:text-white rounded-full bg-white/10 hover:bg-white/20 transition-colors">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+
+        <!-- Image Container -->
+        <div class="w-full max-h-[80vh] flex items-center justify-center overflow-hidden rounded-2xl bg-black/40 border border-white/10 shadow-2xl p-1">
+            <img id="st-lightbox-img" src="" alt="Dokumentasi Pembelajaran" class="max-h-[78vh] w-auto max-w-full object-contain rounded-xl">
+        </div>
+
+        <!-- Caption & Details -->
+        <div class="w-full mt-3 px-4 py-3 bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+            <div>
+                <h4 id="st-lightbox-title" class="text-sm font-bold"></h4>
+                <p id="st-lightbox-caption" class="text-xs text-white/80 mt-0.5 font-medium"></p>
+            </div>
+            <a id="st-lightbox-open-external" href="#" target="_blank" class="px-3 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-white text-xs font-bold shrink-0 flex items-center gap-1.5 transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>Buka Ukuran Penuh</span>
+            </a>
+        </div>
+    </div>
+</div>
 
 <?php require_once __DIR__ . '/../layouts/footer.php'; ?>

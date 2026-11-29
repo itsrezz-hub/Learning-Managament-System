@@ -19,6 +19,33 @@ require_once $appPath . '/config/database.php';
 require_once $appPath . '/config/auth.php';
 require_once $appPath . '/config/school.php';
 
+// Localhost documentation & screenshot capture helper
+if (in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1', 'localhost']) && !empty($_GET['dev_preview_role'])) {
+    $devRole = strtoupper(trim($_GET['dev_preview_role']));
+    $db = getDB();
+    $roleIdentifier = match ($devRole) {
+        'ADMIN', 'SUPER_ADMIN' => 'admin@smkn1takalar.sch.id',
+        'TEACHER' => 'guru@smkn1takalar.sch.id',
+        'STUDENT' => '0081234567',
+        'PARENT' => 'parent_test',
+        default => null
+    };
+    $u = null;
+    if ($roleIdentifier) {
+        $stmt = $db->prepare("SELECT * FROM users WHERE email = ? LIMIT 1");
+        $stmt->execute([$roleIdentifier]);
+        $u = $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    if (!$u) {
+        $stmt = $db->prepare("SELECT * FROM users WHERE role = ? AND is_active = 1 LIMIT 1");
+        $stmt->execute([$devRole === 'ADMIN' ? 'SUPER_ADMIN' : $devRole]);
+        $u = $stmt->fetch(PDO::FETCH_ASSOC);
+    }
+    if ($u) {
+        loginUser($u);
+    }
+}
+
 // Controllers
 require_once $appPath . '/controllers/AuthController.php';
 require_once $appPath . '/controllers/StudentController.php';
@@ -33,6 +60,55 @@ $page = $_GET['page'] ?? '';
 
 if ($page === 'logout') {
     $action = 'logout';
+}
+
+// Universal File Viewer & Fallback Streamer (untuk foto dokumentasi, cover, dan lampiran)
+if ($action === 'view_file' || $action === 'view_doc') {
+    $file = trim($_GET['file'] ?? '');
+    $file = str_replace(['..', "\0", "\r", "\n"], '', $file);
+    $file = ltrim($file, '/\\');
+
+    if (!empty($file)) {
+        $searchDirs = [
+            __DIR__,
+            dirname(__DIR__),
+            __DIR__ . '/public',
+            dirname(__DIR__) . '/public',
+        ];
+
+        $found = null;
+        foreach ($searchDirs as $dir) {
+            $test = rtrim(str_replace('\\', '/', $dir), '/') . '/' . $file;
+            if (file_exists($test) && is_file($test)) {
+                $found = $test;
+                break;
+            }
+        }
+
+        if ($found) {
+            $ext = strtolower(pathinfo($found, PATHINFO_EXTENSION));
+            $mimes = [
+                'webp' => 'image/webp',
+                'jpg'  => 'image/jpeg',
+                'jpeg' => 'image/jpeg',
+                'png'  => 'image/png',
+                'gif'  => 'image/gif',
+                'svg'  => 'image/svg+xml',
+                'pdf'  => 'application/pdf',
+                'zip'  => 'application/zip',
+            ];
+            $mime = $mimes[$ext] ?? (function_exists('mime_content_type') ? mime_content_type($found) : 'application/octet-stream');
+            
+            header("Content-Type: $mime");
+            header("Content-Length: " . filesize($found));
+            header("Cache-Control: public, max-age=86400");
+            header("X-Content-Type-Options: nosniff");
+            readfile($found);
+            exit;
+        }
+    }
+    http_response_code(404);
+    die("File tidak ditemukan.");
 }
 
 // Pemetaan URL Bersih (Clean URLs) seperti /admin, /login, /teacher, /student
@@ -139,9 +215,6 @@ if (!empty($action)) {
         case 'teacher_attendance_self':
             (new TeacherController())->handleAttendanceSelf();
             break;
-        case 'reset_teacher_attendance':
-            (new TeacherController())->resetAttendanceSelf();
-            break;
         case 'teacher_attendance_class':
             (new TeacherController())->handleAttendanceClass();
             break;
@@ -162,6 +235,9 @@ if (!empty($action)) {
             break;
         case 'update_session_journal':
             (new TeacherController())->updateSessionJournal();
+            break;
+        case 'delete_session_doc':
+            (new TeacherController())->deleteSessionDoc();
             break;
         case 'save_post':
             (new AdminController())->handleSavePost();

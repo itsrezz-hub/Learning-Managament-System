@@ -252,7 +252,7 @@ require_once __DIR__ . '/../layouts/header.php';
                                         <?= htmlspecialchars($cc['teacher_name']) ?>
                                     </td>
                                     <td class="py-3.5 font-medium text-slate-700">
-                                        <?= htmlspecialchars($cc['schedule_day'] ?: 'Senin') ?>, <?= substr($cc['start_time'] ?? '08:00', 0, 5) ?> - <?= substr($cc['end_time'] ?? '10:00', 0, 5) ?> WIB
+                                        <?= htmlspecialchars($cc['schedule_day'] ?: 'Senin') ?>, <?= substr($cc['start_time'] ?? '08:00', 0, 5) ?> - <?= substr($cc['end_time'] ?? '10:00', 0, 5) ?>
                                     </td>
                                     <td class="py-3.5 text-slate-500">
                                         <?= htmlspecialchars($cc['room'] ?: 'Ruang Teori') ?>

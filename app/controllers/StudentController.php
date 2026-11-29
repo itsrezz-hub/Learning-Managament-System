@@ -187,6 +187,10 @@ class StudentController {
         ");
         $stmtSessions->execute([$studentId, $courseId]);
         $sessions = $stmtSessions->fetchAll();
+        foreach ($sessions as &$s) {
+            $s['documentation_display_url'] = !empty($s['documentation_url']) ? StorageService::getFileUrl($s['documentation_url']) : null;
+        }
+        unset($s);
 
         // Rekapitulasi Presensi 16 Pertemuan untuk Siswa (Read-Only)
         $attSummary = [
